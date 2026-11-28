@@ -15,9 +15,9 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "southern
 def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Forty-four Southern California fall plans" in html
-    assert 'dateModified": "2026-11-27"' in html
-    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 45))
+    assert "Forty-six Southern California fall plans" in html
+    assert 'dateModified": "2026-11-28"' in html
+    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 47))
 
     for expected in (
         'id="pershing-square-holiday-ice-rink"',
@@ -97,6 +97,10 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "visitlongbeach.com/events/annual-events/belmont-shore-christmas-parade",
         'id="long-beach-christmas-tree-lighting"',
         "visitlongbeach.com/events/annual-events/tree-lighting",
+        'id="long-beach-el-dorado-winter-wonderland"',
+        "visitlongbeach.com/events/winter-wonderland-at-el-dorado-frontier",
+        'id="beverly-hills-holidays-at-greystone"',
+        "beverlyhills.org/1463/Holidays-at-Greystone---December-5-6-and",
         "Best for:",
         "/directory?city=Burbank",
         "/directory?city=Pasadena",
@@ -228,7 +232,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Forty-four Southern California fall plans" in response.text
+        assert "Forty-six Southern California fall plans" in response.text
 
     image = client.get("/assets/articles/southern-california-september-events-2026.png")
     assert image.status_code == 200
@@ -239,8 +243,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated November 27 · Fall guide" in response.text
-        assert "Forty-four Southern California fall plans, ranked." in response.text
+        assert "Updated November 28 · Fall guide" in response.text
+        assert "Forty-six Southern California fall plans, ranked." in response.text
         for current in (
             "Old Pasadena Holiday Passport",
             "Air and Space Center, Pershing Square rink, NightTales",
@@ -259,6 +263,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Winter Fest OC",
             "Anime Circuit",
             "Belmont Shore Small Business Saturday",
+            "Winter Wonderland at El Dorado Frontier",
+            "Holidays at Greystone",
             "Santa Monica's Candy Cane Drive",
             "Anaheim's Nutcracker Holiday Village",
             "West Hollywood's Winter Wonderland",
@@ -353,7 +359,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     )
     assert general
     for current in (
-        "Forty-four Southern California fall plans",
+        "Forty-six Southern California fall plans",
         "Holiday Ice Rink at Pershing Square",
         "NightTales",
         "Samuel Oschin Air and Space Center",
@@ -377,11 +383,13 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Winter Fest OC",
         "free November 28 Anime Circuit",
         "November 28 Belmont Shore Small Business Saturday",
+        "November 28-December 30 Winter Wonderland at El Dorado Frontier",
         "free December 4 mayoral tree lighting",
         "free December 5 mayoral tree lighting",
         "Monuments of Stillness",
         "Holidays at the Disneyland Resort",
         "nightly holiday lights",
+        "December 5-6 and 12-13 Holidays at Greystone",
         "December 5 Candy Cane Drive",
         "December 6 Nutcracker Holiday Village",
         "December 12 Winter Wonderland",
@@ -524,6 +532,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#long-beach-turkey-trot" not in long_beach
     assert "Small Business Saturday" in long_beach
     assert "#belmont-shore-small-business-saturday" in long_beach
+    assert "Winter Wonderland at El Dorado Frontier" in long_beach
+    assert "#long-beach-el-dorado-winter-wonderland" in long_beach
     assert "Belmont Shore Christmas Parade" in long_beach
     assert "#belmont-shore-christmas-parade" in long_beach
     assert "Christmas Tree Lighting" in long_beach
