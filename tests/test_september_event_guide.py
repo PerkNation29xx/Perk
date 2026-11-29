@@ -16,7 +16,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Forty-six Southern California fall plans" in html
-    assert 'dateModified": "2026-11-28"' in html
+    assert 'dateModified": "2026-11-29"' in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 47))
 
     for expected in (
@@ -30,10 +30,10 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "visitpasadena.com/events/old-pasadena-holiday-passport",
         'id="la-kings-holiday-ice-festival"',
         "lalive.com/events/detail/holiday-ice-26-27",
-        'id="home-alone-in-concert"',
-        "laphil.com/tickets-and-events/festivals-and-highlights/deck-the-hall-holiday-concerts",
-        'id="glendale-post-turkey-harvest-hike"',
-        "Calendar/Event/56130/17",
+        'id="west-hollywood-world-aids-day"',
+        "westhollywooddesigndistrict.com/events",
+        'id="long-beach-peppermint-lounge"',
+        "queenmary.com/seasonal-events",
         'id="hollywood-christmas-parade"',
         "thehollywoodchristmasparade.org/road-closures-2026",
         'id="bob-baker-nutcracker"',
@@ -71,10 +71,10 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "ocfair.com/event/winter-fest-oc-2026",
         'id="pasadena-south-lake-holidayfest"',
         "southlakeavenue.org/holiday-shop-dine-win-on-south-lake-avenue",
-        'id="anime-circuit-anaheim"',
-        "anaheimgardenwalk.com/event/44117-anime-circuit",
-        'id="belmont-shore-small-business-saturday"',
-        "belmontshore.org/events/small-business-saturday-shop-the-shore",
+        'id="pasadena-holiday-look-in-home-tour"',
+        "visitpasadena.com/events/holiday-look-in-home-tour",
+        'id="burbank-winter-arts-festival"',
+        "burbankca.gov/calendar/-/calendar/event/4512304/0",
         'id="pasadena-mayor-tree-lighting"',
         "cityofpasadena.net/event/mayors-annual-holiday-tree-lighting-ceremony",
         'id="burbank-mayor-tree-lighting"',
@@ -243,26 +243,26 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated November 28 · Fall guide" in response.text
+        assert "Updated November 29 · Fall guide" in response.text
         assert "Forty-six Southern California fall plans, ranked." in response.text
         for current in (
             "Old Pasadena Holiday Passport",
             "Air and Space Center, Pershing Square rink, NightTales",
             "Has the myth been shattered",
             "LA Kings Holiday Ice Festival",
-            "Home Alone",
-            "Walt Disney Concert Hall live score · Nov 27-28",
+            "World AIDS Day",
+            "Free West Hollywood commemoration · Dec 1",
             "Hollywood Christmas Parade",
             "Free Hollywood parade route · Nov 29",
             "Bob Baker",
             "A Christmas Carol",
-            "Post-Turkey Harvest Hike",
             "Wild Creatures Walk",
             "South Lake Holidayfest",
             "Frost on Fifth",
             "Winter Fest OC",
-            "Anime Circuit",
-            "Belmont Shore Small Business Saturday",
+            "Peppermint Lounge",
+            "Holiday Look-In-Home Tour",
+            "Burbank's Winter Arts Festival",
             "Winter Wonderland at El Dorado Frontier",
             "Holidays at Greystone",
             "Santa Monica's Candy Cane Drive",
@@ -342,6 +342,10 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Little Women",
             "Holiday Craft Fair",
             "Turkey Trot",
+            "Home Alone",
+            "Post-Turkey Harvest Hike",
+            "Anime Circuit",
+            "Belmont Shore Small Business Saturday",
         ):
             assert expired not in response.text
 
@@ -365,11 +369,11 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Samuel Oschin Air and Space Center",
         "Old Pasadena Holiday Passport",
         "LA Kings Holiday Ice Festival",
-        "Home Alone in Concert",
+        "free December 1 World AIDS Day Reading of Names",
+        "December 3-30 Peppermint Lounge",
         "Hollywood Christmas Parade",
         "Bob Baker's November 28-January 3 Nutcracker",
         "A Noise Within's November 28-December 24 A Christmas Carol",
-        "Post-Turkey Harvest Hike",
         "Wild Creatures Walk",
         "South Lake Holidayfest",
         "Frost on Fifth",
@@ -381,8 +385,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Enchanted Forest of Light",
         "LA Auto Show",
         "Winter Fest OC",
-        "free November 28 Anime Circuit",
-        "November 28 Belmont Shore Small Business Saturday",
+        "December 5-6 Holiday Look-In-Home Tour",
+        "December 12-13 Winter Arts Festival",
         "November 28-December 30 Winter Wonderland at El Dorado Frontier",
         "free December 4 mayoral tree lighting",
         "free December 5 mayoral tree lighting",
@@ -470,6 +474,10 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Rose Bowl Turkey Trot",
         "Turkey Trot Los Angeles",
         "Long Beach Turkey Trot",
+        "Home Alone in Concert",
+        "Post-Turkey Harvest Hike",
+        "Anime Circuit",
+        "Belmont Shore Small Business Saturday",
     ):
         assert expired not in general
 
@@ -478,10 +486,12 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "CTN Animation Expo" not in burbank
     assert "Mayor's Tree Lighting" in burbank
     assert "Wild Creatures Walk" in burbank
+    assert "Winter Arts Festival" in burbank
     assert "#burbank-wild-creatures-walk" in burbank
     assert "#burbank-art-association-fall-show" not in burbank
     assert "#ctn-animation-expo-burbank" not in burbank
     assert "#burbank-mayor-tree-lighting" in burbank
+    assert "#burbank-winter-arts-festival" in burbank
     assert "Winter Wine Walk" not in burbank
     assert "Holiday in the Park" not in burbank
     assert "#burbank-holiday-in-the-park" not in burbank
@@ -501,6 +511,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#pasadena-mayor-tree-lighting" in pasadena
     assert "South Lake Holidayfest" in pasadena
     assert "#pasadena-south-lake-holidayfest" in pasadena
+    assert "Holiday Look-In-Home Tour" in pasadena
+    assert "#pasadena-holiday-look-in-home-tour" in pasadena
     assert "Strange Science" not in pasadena
     assert "Second Sundays" not in pasadena
     assert "USC Pacific Asia Museum" not in pasadena
@@ -516,8 +528,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "Clothing Swap and Repair Café" not in glendale
     assert "#glendale-clothing-swap-repair-cafe" not in glendale
     assert "Artifacts from an Unborn Empire" in glendale
-    assert "Post-Turkey Harvest Hike" in glendale
-    assert "#glendale-post-turkey-harvest-hike" in glendale
+    assert "Post-Turkey Harvest Hike" not in glendale
+    assert "#glendale-post-turkey-harvest-hike" not in glendale
     assert "City Hall tree lighting" in glendale
     assert "#glendale-holiday-tree-lighting" in glendale
     assert "Montrose-Glendale Christmas Parade" in glendale
@@ -530,8 +542,10 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#khmer-town-night-market-long-beach" not in long_beach
     assert "Long Beach Turkey Trot" not in long_beach
     assert "#long-beach-turkey-trot" not in long_beach
-    assert "Small Business Saturday" in long_beach
-    assert "#belmont-shore-small-business-saturday" in long_beach
+    assert "Peppermint Lounge" in long_beach
+    assert "#long-beach-peppermint-lounge" in long_beach
+    assert "Small Business Saturday" not in long_beach
+    assert "#belmont-shore-small-business-saturday" not in long_beach
     assert "Winter Wonderland at El Dorado Frontier" in long_beach
     assert "#long-beach-el-dorado-winter-wonderland" in long_beach
     assert "Belmont Shore Christmas Parade" in long_beach
