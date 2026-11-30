@@ -15,9 +15,9 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "southern
 def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Forty-six Southern California fall plans" in html
-    assert 'dateModified": "2026-11-29"' in html
-    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 47))
+    assert "Forty-five Southern California holiday and winter plans" in html
+    assert 'dateModified": "2026-11-30"' in html
+    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 46))
 
     for expected in (
         'id="pershing-square-holiday-ice-rink"',
@@ -26,24 +26,22 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         'id="samuel-oschin-air-space-center"',
         "californiasciencecenter.org/visit/get-reservations-tickets",
         "302922833",
-        'id="old-pasadena-holiday-passport"',
-        "visitpasadena.com/events/old-pasadena-holiday-passport",
+        'id="la-county-holiday-tree-lighting"',
+        "musiccenter.org/tickets-free-events/holidays-at-the-music-center",
         'id="la-kings-holiday-ice-festival"',
         "lalive.com/events/detail/holiday-ice-26-27",
         'id="west-hollywood-world-aids-day"',
         "westhollywooddesigndistrict.com/events",
         'id="long-beach-peppermint-lounge"',
         "queenmary.com/seasonal-events",
-        'id="hollywood-christmas-parade"',
-        "thehollywoodchristmasparade.org/road-closures-2026",
+        'id="marina-lights"',
+        "visitmdr.com/events-marina-del-rey/marina-lights",
         'id="bob-baker-nutcracker"',
         "bobbakermarionettetheater.com/around-town/nutcracker-sierra-madre-playhouse-2026",
         'id="a-christmas-carol-pasadena"',
         "anoisewithin.org/play/a-christmas-carol-5",
         'id="nhm-nighttales"',
         "nhm.org/calendar/nighttales-museum-experience",
-        'id="burbank-wild-creatures-walk"',
-        "calendar/event/4420482/0",
         'id="santa-monica-held-in-trust"',
         "4v0naphs6kscmrssg0n2ejrsce/202611041100",
         'id="santa-monica-swiss-winter-village"',
@@ -60,8 +58,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "descansogardens.org/enchanted",
         'id="enchant-christmas-arcadia"',
         "visitpasadena.com/blog/the-best-holiday-shows-performances-and-christmas-festivities",
-        'id="la-auto-show"',
-        "laconventioncenter.com/events/detail/la-auto-show-2026",
+        'id="la-master-chorale-holiday-concert"',
+        "lamasterchorale.org/show-details/candy-canes-carols-and-cheer",
         'id="la-zoo-lights"',
         "lazoo.org/plan-your-visit/special-experiences/zoolights",
         "lazoo.org/plan-your-visit/special-experiences/zoo-lights-faqs",
@@ -209,6 +207,10 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "Rose Bowl Turkey Trot",
         "Turkey Trot Los Angeles",
         "Long Beach Turkey Trot",
+        "Old Pasadena Holiday Passport",
+        "Hollywood Christmas Parade",
+        "Burbank Wild Creatures Walk",
+        "LA Auto Show",
     ):
         assert expired not in html
 
@@ -232,7 +234,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Forty-six Southern California fall plans" in response.text
+        assert "Forty-five Southern California holiday and winter plans" in response.text
 
     image = client.get("/assets/articles/southern-california-september-events-2026.png")
     assert image.status_code == 200
@@ -243,20 +245,20 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated November 29 · Fall guide" in response.text
-        assert "Forty-six Southern California fall plans, ranked." in response.text
+        assert "Updated November 30 · Holiday guide" in response.text
+        assert "Forty-five Southern California holiday and winter plans, ranked." in response.text
         for current in (
-            "Old Pasadena Holiday Passport",
-            "Air and Space Center, Pershing Square rink, NightTales",
+            "L.A. County Tree Lighting",
+            "Free Downtown LA kickoff · Nov 30",
+            "Marina Lights",
+            "Los Angeles Master Chorale",
+            "Air and Space Center, Pershing Square rink, and NightTales",
             "Has the myth been shattered",
             "LA Kings Holiday Ice Festival",
             "World AIDS Day",
             "Free West Hollywood commemoration · Dec 1",
-            "Hollywood Christmas Parade",
-            "Free Hollywood parade route · Nov 29",
             "Bob Baker",
             "A Christmas Carol",
-            "Wild Creatures Walk",
             "South Lake Holidayfest",
             "Frost on Fifth",
             "Winter Fest OC",
@@ -274,7 +276,6 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Held in Trust",
             "Enchanted Forest of Light",
             "Swiss Winter Village",
-            "LA Auto Show",
         ):
             assert current in response.text
         for expired in (
@@ -346,6 +347,10 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Post-Turkey Harvest Hike",
             "Anime Circuit",
             "Belmont Shore Small Business Saturday",
+            "Old Pasadena Holiday Passport",
+            "Hollywood Christmas Parade",
+            "Wild Creatures Walk",
+            "LA Auto Show",
         ):
             assert expired not in response.text
 
@@ -363,18 +368,18 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     )
     assert general
     for current in (
-        "Forty-six Southern California fall plans",
+        "Forty-five Southern California holiday and winter plans",
         "Holiday Ice Rink at Pershing Square",
         "NightTales",
         "Samuel Oschin Air and Space Center",
-        "Old Pasadena Holiday Passport",
+        "free November 30 L.A. County Holiday Tree Lighting",
+        "December 1-31 Marina Lights",
         "LA Kings Holiday Ice Festival",
         "free December 1 World AIDS Day Reading of Names",
         "December 3-30 Peppermint Lounge",
-        "Hollywood Christmas Parade",
+        "December 5 Los Angeles Master Chorale holiday concert",
         "Bob Baker's November 28-January 3 Nutcracker",
         "A Noise Within's November 28-December 24 A Christmas Carol",
-        "Wild Creatures Walk",
         "South Lake Holidayfest",
         "Frost on Fifth",
         "L.A. Zoo Lights",
@@ -383,7 +388,6 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Held in Trust",
         "Swiss Winter Village",
         "Enchanted Forest of Light",
-        "LA Auto Show",
         "Winter Fest OC",
         "December 5-6 Holiday Look-In-Home Tour",
         "December 12-13 Winter Arts Festival",
@@ -478,6 +482,10 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Post-Turkey Harvest Hike",
         "Anime Circuit",
         "Belmont Shore Small Business Saturday",
+        "Old Pasadena Holiday Passport",
+        "Hollywood Christmas Parade",
+        "Wild Creatures Walk",
+        "LA Auto Show",
     ):
         assert expired not in general
 
@@ -485,9 +493,9 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "Art Association Fall Show" not in burbank
     assert "CTN Animation Expo" not in burbank
     assert "Mayor's Tree Lighting" in burbank
-    assert "Wild Creatures Walk" in burbank
+    assert "Wild Creatures Walk" not in burbank
     assert "Winter Arts Festival" in burbank
-    assert "#burbank-wild-creatures-walk" in burbank
+    assert "#burbank-wild-creatures-walk" not in burbank
     assert "#burbank-art-association-fall-show" not in burbank
     assert "#ctn-animation-expo-burbank" not in burbank
     assert "#burbank-mayor-tree-lighting" in burbank
@@ -501,8 +509,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "Halloween Skatefest" not in burbank
 
     pasadena = _public_review_live_query_response("What current events are covered in Pasadena?", "home_local_guide")
-    assert "Old Pasadena Holiday Passport" in pasadena
-    assert "#old-pasadena-holiday-passport" in pasadena
+    assert "Old Pasadena Holiday Passport" not in pasadena
+    assert "#old-pasadena-holiday-passport" not in pasadena
     assert "A Christmas Carol" in pasadena
     assert "#a-christmas-carol-pasadena" in pasadena
     assert "Bob Baker" in pasadena
