@@ -15,9 +15,9 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "southern
 def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Forty-five Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-11-30"' in html
-    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 46))
+    assert "Forty-six Southern California holiday and winter plans" in html
+    assert 'dateModified": "2026-12-01"' in html
+    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 47))
 
     for expected in (
         'id="pershing-square-holiday-ice-rink"',
@@ -26,8 +26,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         'id="samuel-oschin-air-space-center"',
         "californiasciencecenter.org/visit/get-reservations-tickets",
         "302922833",
-        'id="la-county-holiday-tree-lighting"',
-        "musiccenter.org/tickets-free-events/holidays-at-the-music-center",
+        'id="long-beach-heritage-holidays"',
+        "lbheritage.org/bembridge-house",
         'id="la-kings-holiday-ice-festival"',
         "lalive.com/events/detail/holiday-ice-26-27",
         'id="west-hollywood-world-aids-day"',
@@ -45,7 +45,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         'id="santa-monica-held-in-trust"',
         "4v0naphs6kscmrssg0n2ejrsce/202611041100",
         'id="santa-monica-swiss-winter-village"',
-        "santamonica.com/event/swiss-winter-village",
+        "santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca",
+        "closed Tuesday, December 1 because of the forecast major storm",
         'id="anaheim-disneyland-holidays"',
         "disneyland.disney.go.com/events-tours/holidays-at-the-disneyland-resort",
         'id="santa-monica-frost-on-fifth"',
@@ -83,6 +84,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "anaheim.net/2767/Nutcracker-Holiday-Village-Tree-Lighting",
         'id="west-hollywood-winter-wonderland"',
         "weho.org/Home/Components/Calendar/Event/32185",
+        'id="west-hollywood-winter-ice-rink"',
+        "weho.org/community/recreation-services/ice-rink",
         'id="glendale-holiday-tree-lighting"',
         "Calendar/Event/55141/18",
         "Calendar/Event/55143/11798",
@@ -211,6 +214,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "Hollywood Christmas Parade",
         "Burbank Wild Creatures Walk",
         "LA Auto Show",
+        "L.A. County Holiday Tree Lighting",
     ):
         assert expired not in html
 
@@ -234,7 +238,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Forty-five Southern California holiday and winter plans" in response.text
+        assert "Forty-six Southern California holiday and winter plans" in response.text
 
     image = client.get("/assets/articles/southern-california-september-events-2026.png")
     assert image.status_code == 200
@@ -245,11 +249,11 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated November 30 · Holiday guide" in response.text
-        assert "Forty-five Southern California holiday and winter plans, ranked." in response.text
+        assert "Updated December 1 · Holiday guide" in response.text
+        assert "Forty-six Southern California holiday and winter plans, ranked." in response.text
         for current in (
-            "L.A. County Tree Lighting",
-            "Free Downtown LA kickoff · Nov 30",
+            "Heritage Holidays",
+            "Long Beach historic-home tours · Dec 1, 8 &amp; 13",
             "Marina Lights",
             "Los Angeles Master Chorale",
             "Air and Space Center, Pershing Square rink, and NightTales",
@@ -276,6 +280,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Held in Trust",
             "Enchanted Forest of Light",
             "Swiss Winter Village",
+            "WeHo Winter Ice Rink",
+            "closed December 1 for the forecast storm",
         ):
             assert current in response.text
         for expired in (
@@ -351,6 +357,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Hollywood Christmas Parade",
             "Wild Creatures Walk",
             "LA Auto Show",
+            "L.A. County Tree Lighting",
+            "Free Downtown LA kickoff · Nov 30",
         ):
             assert expired not in response.text
 
@@ -368,14 +376,14 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     )
     assert general
     for current in (
-        "Forty-five Southern California holiday and winter plans",
+        "Forty-six Southern California holiday and winter plans",
         "Holiday Ice Rink at Pershing Square",
         "NightTales",
         "Samuel Oschin Air and Space Center",
-        "free November 30 L.A. County Holiday Tree Lighting",
         "December 1-31 Marina Lights",
         "LA Kings Holiday Ice Festival",
         "free December 1 World AIDS Day Reading of Names",
+        "Long Beach Heritage's December 1, 8, and 13 Bembridge House holiday tours",
         "December 3-30 Peppermint Lounge",
         "December 5 Los Angeles Master Chorale holiday concert",
         "Bob Baker's November 28-January 3 Nutcracker",
@@ -401,12 +409,14 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "December 5 Candy Cane Drive",
         "December 6 Nutcracker Holiday Village",
         "December 12 Winter Wonderland",
+        "December 11-January 3 Winter Ice Rink",
         "December 2 City Hall tree lighting",
         "December 5 Montrose-Glendale Christmas Parade",
         "December 3 Tree Lighting",
         "December 5 Snow Festival",
         "December 5 Belmont Shore Christmas Parade",
         "December 7 downtown tree lighting",
+        "closed December 1 for the forecast storm",
     ):
         assert current in general
     for expired in (
@@ -486,6 +496,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Hollywood Christmas Parade",
         "Wild Creatures Walk",
         "LA Auto Show",
+        "L.A. County Holiday Tree Lighting",
     ):
         assert expired not in general
 

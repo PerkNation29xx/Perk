@@ -811,12 +811,12 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
     {
         "category": "Events, concerts, festivals, arts, sports, and local culture",
         "city": "Southern California",
-        "title": "Forty-five Southern California holiday and winter plans",
-        "timing": "November 12, 2026-April 4, 2027",
+        "title": "Forty-six Southern California holiday and winter plans",
+        "timing": "December 1, 2026-April 4, 2027",
         "route": "/articles/southern-california-september-events-2026",
         "details": (
-            "Ranked guide to the free November 30 L.A. County Holiday Tree Lighting, December 1-31 Marina Lights, the November 12-January 3 Holiday Ice Rink at Pershing Square, Natural History Museum's Spider Pavilion and November 12-January 10 NightTales experience, the newly open Samuel Oschin Air and Space Center, the November 27-January 3 LA Kings Holiday Ice Festival at L.A. LIVE, the free December 1 World AIDS Day Reading of Names in West Hollywood, the December 3-30 Peppermint Lounge on the Queen Mary, the December 5 Los Angeles Master Chorale holiday concert, Bob Baker's November 28-January 3 Nutcracker, A Noise Within's November 28-December 24 A Christmas Carol, Santa Monica's November 5-January 18 Frost on Fifth rink, the November 20-January 10 L.A. Zoo Lights, and The Broad's free November 21-April 4 Has the myth been shattered exhibition. "
-            "Also covers Costa Mesa's November 27-January 3 Winter Fest OC; Anaheim's December 6 Nutcracker Holiday Village and November 13-January 6 Holidays at the Disneyland Resort; Long Beach's November 28-December 30 Winter Wonderland at El Dorado Frontier, December 5 Belmont Shore Christmas Parade, and free ticketed December 7 downtown tree lighting; Pasadena's free December 4 mayoral tree lighting, December 5 South Lake Holidayfest, and December 5-6 Holiday Look-In-Home Tour; Burbank's free December 5 mayoral tree lighting and December 12-13 Winter Arts Festival; Glendale's free December 2 City Hall tree lighting and toy drive plus the December 5 Montrose-Glendale Christmas Parade; Arcadia's free December 3 Tree Lighting and December 5 Snow Festival; Santa Monica's free December 5 Candy Cane Drive; West Hollywood's free December 12 Winter Wonderland; Arcadia's November 20-December 27 Enchant Christmas; Descanso Gardens' November 22-January 9 Enchanted Forest of Light; Beverly Hills' December 5-6 and 12-13 Holidays at Greystone, long-run Monuments of Stillness sculpture walk, and nightly holiday lights; the Lucas Museum; Pasadena's Route 66 exhibition; Santa Monica's Swiss Winter Village, Held in Trust, and Portraits: Faces and Waves exhibitions; The Huntington's Laura Aguilar exhibition; the Academy Museum's The Horror Show; and Glendale's Artifacts from an Unborn Empire."
+            "Ranked guide to December 1-31 Marina Lights, the November 12-January 3 Holiday Ice Rink at Pershing Square, Natural History Museum's Spider Pavilion and November 12-January 10 NightTales experience, the newly open Samuel Oschin Air and Space Center, the November 27-January 3 LA Kings Holiday Ice Festival at L.A. LIVE, the free December 1 World AIDS Day Reading of Names in West Hollywood, Long Beach Heritage's December 1, 8, and 13 Bembridge House holiday tours, the December 3-30 Peppermint Lounge on the Queen Mary, the December 5 Los Angeles Master Chorale holiday concert, Bob Baker's November 28-January 3 Nutcracker, A Noise Within's November 28-December 24 A Christmas Carol, Santa Monica's November 5-January 18 Frost on Fifth rink, the November 20-January 10 L.A. Zoo Lights, and The Broad's free November 21-April 4 Has the myth been shattered exhibition. "
+            "Also covers Costa Mesa's November 27-January 3 Winter Fest OC; Anaheim's December 6 Nutcracker Holiday Village and November 13-January 6 Holidays at the Disneyland Resort; Long Beach's November 28-December 30 Winter Wonderland at El Dorado Frontier, December 5 Belmont Shore Christmas Parade, and free ticketed December 7 downtown tree lighting; Pasadena's free December 4 mayoral tree lighting, December 5 South Lake Holidayfest, and December 5-6 Holiday Look-In-Home Tour; Burbank's free December 5 mayoral tree lighting and December 12-13 Winter Arts Festival; Glendale's free December 2 City Hall tree lighting and toy drive plus the December 5 Montrose-Glendale Christmas Parade; Arcadia's free December 3 Tree Lighting and December 5 Snow Festival; Santa Monica's free December 5 Candy Cane Drive; West Hollywood's December 11-January 3 Winter Ice Rink and free December 12 Winter Wonderland; Arcadia's November 20-December 27 Enchant Christmas; Descanso Gardens' November 22-January 9 Enchanted Forest of Light; Beverly Hills' December 5-6 and 12-13 Holidays at Greystone, long-run Monuments of Stillness sculpture walk, and nightly holiday lights; the Lucas Museum; Pasadena's Route 66 exhibition; Santa Monica's Swiss Winter Village, which is closed December 1 for the forecast storm, plus Held in Trust and Portraits: Faces and Waves exhibitions; The Huntington's Laura Aguilar exhibition; the Academy Museum's The Horror Show; and Glendale's Artifacts from an Unborn Empire."
         ),
     },
 
@@ -903,11 +903,11 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
     {
         "category": "Concerts, coastal art, wellness, movies, markets, and local history",
         "city": "Santa Monica",
-        "title": "Santa Monica November 2026 coastal events guide",
-        "timing": "November 24, 2026-March 20, 2027",
+        "title": "Santa Monica December 2026 coastal events guide",
+        "timing": "December 1, 2026-March 20, 2027",
         "route": "/articles/santa-monica-august-2026-guide",
         "details": (
-            "Six current plans covering Frost on Fifth, the free December 5 Candy Cane Drive, the Held in Trust city-art exhibition, Swiss Winter Village at the Pier, the Portraits: Faces and Waves photography exhibition, and the Pico farmers market."
+            "Six current plans covering Frost on Fifth, the free December 5 Candy Cane Drive, the Held in Trust city-art exhibition, Swiss Winter Village at the Pier with its December 1 storm closure, the Portraits: Faces and Waves photography exhibition, and the Pico farmers market."
         ),
     },
     {
@@ -2001,9 +2001,9 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_long_beach:
         return "\n".join(
             (
-                "The current PerkNation holiday guide includes the Peppermint Lounge on selected December 3-30 dates, Winter Wonderland at El Dorado Frontier from November 28-December 30, the Belmont Shore Christmas Parade on December 5, and the free ticketed downtown Christmas Tree Lighting on December 7.",
-                "Peppermint Lounge is a 21-and-older Queen Mary nightlife option; Winter Wonderland is a ticketed train-and-lights outing with a date-specific schedule; the December 5 parade is free but requires a crowd and transportation plan; the December 7 tree lighting is free but requires a ticket, with the final ticket batch scheduled for November 30 at 10 a.m.",
-                "Open /articles/southern-california-september-events-2026#long-beach-peppermint-lounge, #long-beach-el-dorado-winter-wonderland, #belmont-shore-christmas-parade, or #long-beach-christmas-tree-lighting for official-source and practical guidance; each includes links into 208 Long Beach listings.",
+                "The current PerkNation holiday guide includes Long Beach Heritage's ticketed Bembridge House holiday tours on December 1, 8, and 13, the Peppermint Lounge on selected December 3-30 dates, Winter Wonderland at El Dorado Frontier from November 28-December 30, the Belmont Shore Christmas Parade on December 5, and the free ticketed downtown Christmas Tree Lighting on December 7.",
+                "The Bembridge House tours are small-group historic-home visits with reservations recommended; Peppermint Lounge is a 21-and-older Queen Mary nightlife option; Winter Wonderland is a ticketed train-and-lights outing with a date-specific schedule; the December 5 parade is free but requires a crowd and transportation plan; the December 7 tree lighting is free but requires a ticket.",
+                "Open /articles/southern-california-september-events-2026#long-beach-heritage-holidays, #long-beach-peppermint-lounge, #long-beach-el-dorado-winter-wonderland, #belmont-shore-christmas-parade, or #long-beach-christmas-tree-lighting for official-source and practical guidance; each includes links into 208 Long Beach listings.",
                 "For retrospective festival coverage, /articles/vans-warped-tour-long-beach-2026 includes official videos, emerging-artist portraits, and local waterfront context.",
             )
         )
@@ -2019,11 +2019,11 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_santa_monica and not wants_restaurants:
         return "\n".join(
             (
-                "The current PerkNation Santa Monica guide ranks six November, December, and flexible long-run plans:",
+                "The current PerkNation Santa Monica guide ranks six December and flexible long-run plans:",
                 "- Frost on Fifth runs November 5-January 18 at Fifth Street and Arizona Avenue, with weekday afternoon-evening hours and noon openings on weekends and holidays; reserve a dated skating ticket.",
                 "- The free December 5 Candy Cane Drive brings Santa, police officers, and firefighters to Douglas, Christine Reed, Virginia Avenue, and Clover parks in four short time windows.",
                 "- Held in Trust brings 16 Southern California artists from the city's Art Bank Collection together through March 20, Wednesday-Saturday from 11 a.m.-5 p.m., except city holidays.",
-                "- Swiss Winter Village runs at the Pier from November 18-January 3 with more than 60 chalets, seasonal food, local creations, and an ice rink; compare ticket products before traveling.",
+                "- Swiss Winter Village runs at the Pier from November 18-January 3 with more than 60 chalets, seasonal food, local creations, and an ice rink, but the city says it is closed December 1 for the forecast major storm; choose a later date and recheck operating status before traveling.",
                 "- The free Portraits: Faces and Waves exhibition offers a flexible Beach House Gallery stop through March 27, while the Pico farmers market remains a repeatable Saturday morning option.",
                 "Open /articles/santa-monica-august-2026-guide for rankings, best-for notes, transit, official sources, and directory links.",
             )
