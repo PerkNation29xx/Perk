@@ -15,14 +15,14 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Santa Monica has six current plans" in html
-    assert 'dateModified": "2026-12-01"' in html
+    assert 'dateModified": "2026-12-02"' in html
     assert "6 ranked plans" in html
     for expected in (
         "Held in Trust",
         "4v0naphs6kscmrssg0n2ejrsce/202611041100",
         "Swiss Winter Village",
         "santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca",
-        "closed Tuesday, December 1 because of the forecast major storm",
+        "published schedule resumes December 2",
         "Portraits: Faces and Waves",
         "Pico Farmers Market",
         "Frost on Fifth",
@@ -91,7 +91,7 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 1 · Santa Monica" in response.text
+        assert "Updated December 2 · Santa Monica" in response.text
         assert "Six current Santa Monica plans, ranked." in response.text
         assert "Renegade Craft" not in response.text
         assert "Held in Trust" in response.text
@@ -123,7 +123,7 @@ def test_santa_monica_public_answer_is_current_and_scoped() -> None:
     assert "Renegade Craft" not in answer
     assert "Held in Trust" in answer
     assert "Swiss Winter Village" in answer
-    assert "closed December 1 for the forecast major storm" in answer
+    assert "published schedule resumes December 2" in answer
     assert "Veterans Day" not in answer
     assert "Art in Motion" not in answer
     assert "Regent Santa Monica Beach" not in answer
