@@ -16,7 +16,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Forty-seven Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-02"' in html
+    assert 'dateModified": "2026-12-03"' in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 48))
 
     for expected in (
@@ -46,7 +46,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "4v0naphs6kscmrssg0n2ejrsce/202611041100",
         'id="santa-monica-swiss-winter-village"',
         "santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca",
-        "published schedule resumes December 2",
+        "current notice limits the weather closure to December 1",
         'id="anaheim-disneyland-holidays"',
         "disneyland.disney.go.com/events-tours/holidays-at-the-disneyland-resort",
         'id="santa-monica-frost-on-fifth"',
@@ -88,9 +88,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "weho.org/community/recreation-services/ice-rink",
         'id="la-county-holiday-celebration"',
         "musiccenter.org/tickets-free-events/tmc-arts/l-a-county-holiday-celebration",
-        'id="glendale-holiday-tree-lighting"',
-        "Calendar/Event/55141/18",
-        "Calendar/Event/55143/11798",
+        'id="cal-heights-neighborhood-tree-lighting"',
+        "visitlongbeach.com/events/cal-heights-neighborhood-tree-lighting",
         'id="arcadia-tree-lighting"',
         'id="arcadia-snow-festival"',
         "arcadiaca.gov/government/recreation/events.php",
@@ -218,6 +217,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "LA Auto Show",
         "L.A. County Holiday Tree Lighting",
         "World AIDS Day Reading of Names",
+        "Glendale Holiday Tree Lighting and toy drive",
     ):
         assert expired not in html
 
@@ -252,11 +252,11 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 2 · Holiday guide" in response.text
+        assert "Updated December 3 · Holiday guide" in response.text
         assert "Forty-seven Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "Heritage Holidays",
-            "Long Beach historic-home tours · Dec 8 &amp; 13",
+            "Free Cal Heights neighborhood celebration · Dec 3",
             "Marina Lights",
             "Los Angeles Master Chorale",
             "Air and Space Center, Pershing Square rink, and NightTales",
@@ -285,7 +285,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Enchanted Forest of Light",
             "Swiss Winter Village",
             "WeHo Winter Ice Rink",
-            "scheduled for regular hours after its one-day storm closure",
+            "notice lists its closure only for December 1",
         ):
             assert current in response.text
         for expired in (
@@ -365,6 +365,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Free Downtown LA kickoff · Nov 30",
             "World AIDS Day",
             "Free West Hollywood commemoration · Dec 1",
+            "Glendale's City Hall tree lighting",
         ):
             assert expired not in response.text
 
@@ -383,6 +384,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert general
     for current in (
         "Forty-seven Southern California holiday and winter plans",
+        "free December 3 Cal Heights Neighborhood Tree Lighting",
         "Holiday Ice Rink at Pershing Square",
         "NightTales",
         "Samuel Oschin Air and Space Center",
@@ -417,13 +419,12 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "December 6 Nutcracker Holiday Village",
         "December 12 Winter Wonderland",
         "December 11-January 3 Winter Ice Rink",
-        "December 2 City Hall tree lighting",
         "December 5 Montrose-Glendale Christmas Parade",
         "December 3 Tree Lighting",
         "December 5 Snow Festival",
         "December 5 Belmont Shore Christmas Parade",
         "December 7 downtown tree lighting",
-        "scheduled for regular hours after its one-day storm closure",
+        "city notice lists the closure only for December 1",
     ):
         assert current in general
     for expired in (
@@ -556,14 +557,16 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "Artifacts from an Unborn Empire" in glendale
     assert "Post-Turkey Harvest Hike" not in glendale
     assert "#glendale-post-turkey-harvest-hike" not in glendale
-    assert "City Hall tree lighting" in glendale
-    assert "#glendale-holiday-tree-lighting" in glendale
+    assert "City Hall tree lighting" not in glendale
+    assert "#glendale-holiday-tree-lighting" not in glendale
     assert "Montrose-Glendale Christmas Parade" in glendale
     assert "#montrose-glendale-christmas-parade" in glendale
     assert "Forest Lawn Glendale" not in glendale
     assert "Jewel City" not in glendale
 
     long_beach = _public_review_live_query_response("What current events are covered in Long Beach?", "home_local_guide")
+    assert "Cal Heights Neighborhood Tree Lighting" in long_beach
+    assert "#cal-heights-neighborhood-tree-lighting" in long_beach
     assert "Khmer Town Night Market" not in long_beach
     assert "#khmer-town-night-market-long-beach" not in long_beach
     assert "Long Beach Turkey Trot" not in long_beach
