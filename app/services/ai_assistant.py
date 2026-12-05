@@ -780,7 +780,7 @@ def _home_local_guide_context(*, db: Optional[Session]) -> str:
             "- Union, Agnes, Fishwives, Perle, Bone Kettle, Osawa, Panda Inn, and Pez Coastal Kitchen are Pasadena restaurant recommendations, not discount offers unless another promo says so.",
             "",
             "Editorial/review coverage currently surfaced for PerkNation readers:",
-            "- Fashion guide: remaining CMC holiday sample-sale Fridays on December 4, 11, and 18, Fashion District shopping, and completed Miami Fashion Week and LA Market Week as season context.",
+            "- Fashion guide: remaining CMC holiday sample-sale Fridays on December 11 and 18, Fashion District shopping, and completed Miami Fashion Week and LA Market Week as season context.",
             "- Events coverage: the ranked 31-plan November Southern California guide and all 32 NFL team schedules organized by AFC and NFC, with Chargers, Rams, and 49ers featured.",
             "- Restaurant coverage: current local directory listings, Pasadena restaurant picks, and broader dining discovery.",
             "",
@@ -803,7 +803,7 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
         "timing": "November 14-December 18, 2026",
         "route": "/articles/la-fashion-events-2026",
         "details": (
-            "The remaining public CMC holiday sample-sale Fridays are December 4, 11, and 18. "
+            "The remaining public CMC holiday sample-sale Fridays are December 11 and 18. "
             "Completed Miami Fashion Week, Los Angeles Market Week, New York, London, Milan, and Paris dates remain in the article only as clearly labeled season context."
         ),
     },
@@ -811,12 +811,12 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
     {
         "category": "Events, concerts, festivals, arts, sports, and local culture",
         "city": "Southern California",
-        "title": "Forty-seven Southern California holiday and winter plans",
-        "timing": "December 4, 2026-April 4, 2027",
+        "title": "Forty-eight Southern California holiday and winter plans",
+        "timing": "December 5, 2026-April 4, 2027",
         "route": "/articles/southern-california-september-events-2026",
         "details": (
             "Ranked guide to Rancho Los Alamitos' December 4-5 Rancho Voices holiday program, Pasadena's December 4-6 International Gem and Jewelry Show, December 1-31 Marina Lights, the December 12 Marina del Rey Holiday Boat Parade, the free December 20 L.A. County Holiday Celebration, the November 12-January 3 Holiday Ice Rink at Pershing Square, Natural History Museum's Spider Pavilion and November 12-January 10 NightTales experience, the newly open Samuel Oschin Air and Space Center, the November 27-January 3 LA Kings Holiday Ice Festival at L.A. LIVE, Long Beach Heritage's remaining December 8 and 13 Bembridge House holiday tours, the December 3-30 Peppermint Lounge on the Queen Mary, the December 5 Los Angeles Master Chorale holiday concert, Bob Baker's November 28-January 3 Nutcracker, A Noise Within's November 28-December 24 A Christmas Carol, Santa Monica's November 5-January 18 Frost on Fifth rink, the November 20-January 10 L.A. Zoo Lights, and The Broad's free November 21-April 4 Has the myth been shattered exhibition. "
-            "Also covers Costa Mesa's November 27-January 3 Winter Fest OC; Anaheim's December 6 Nutcracker Holiday Village and November 13-January 6 Holidays at the Disneyland Resort; Long Beach's November 28-December 30 Winter Wonderland at El Dorado Frontier, December 5 Belmont Shore Christmas Parade, and free ticketed December 7 downtown tree lighting; Pasadena's free December 4 mayoral tree lighting, December 5 South Lake Holidayfest, and December 5-6 Holiday Look-In-Home Tour; Burbank's free December 5 mayoral tree lighting and December 12-13 Winter Arts Festival; Glendale's December 5 Montrose-Glendale Christmas Parade; Arcadia's free December 5 Snow Festival; Santa Monica's free December 5 Candy Cane Drive; West Hollywood's December 11-January 3 Winter Ice Rink and free December 12 Winter Wonderland; Arcadia's November 20-December 27 Enchant Christmas; Descanso Gardens' November 22-January 9 Enchanted Forest of Light; Beverly Hills' December 5-6 and 12-13 Holidays at Greystone, long-run Monuments of Stillness sculpture walk, and nightly holiday lights; the Lucas Museum; Pasadena's Route 66 exhibition; Santa Monica's Swiss Winter Village, whose city notice lists the closure only for December 1 and publishes Thursday-Sunday hours of 11 a.m.-10 p.m., plus Held in Trust and Portraits: Faces and Waves exhibitions; The Huntington's Laura Aguilar exhibition; the Academy Museum's The Horror Show; and Glendale's Artifacts from an Unborn Empire."
+            "Also covers Costa Mesa's November 27-January 3 Winter Fest OC; Anaheim's December 6 Nutcracker Holiday Village and November 13-January 6 Holidays at the Disneyland Resort; Long Beach's November 28-December 30 Winter Wonderland at El Dorado Frontier, December 5 Belmont Shore Christmas Parade, and free ticketed December 7 downtown tree lighting; Pasadena's December 5 South Lake Holidayfest and December 5-6 Holiday Look-In-Home Tour; Burbank's free December 5 mayoral tree lighting and December 12-13 Winter Arts Festival; Glendale's December 5 Montrose-Glendale Christmas Parade; Arcadia's free December 5 Snow Festival; Santa Monica's free December 5 Candy Cane Drive and free December 6 Holiday Art Fair + Open Studios; West Hollywood's December 11-January 3 Winter Ice Rink and free December 12 Winter Wonderland; Arcadia's November 20-December 27 Enchant Christmas; Descanso Gardens' November 22-January 9 Enchanted Forest of Light; Beverly Hills' December 5-6 and 12-13 Holidays at Greystone, free December 7 Menorah Lighting, long-run Monuments of Stillness sculpture walk, and nightly holiday lights; the Lucas Museum; Pasadena's Route 66 exhibition; Santa Monica's Swiss Winter Village, whose city notice lists the closure only for December 1 and publishes Thursday-Sunday hours of 11 a.m.-10 p.m., plus Held in Trust and Portraits: Faces and Waves exhibitions; The Huntington's Laura Aguilar exhibition; the Academy Museum's The Horror Show; and Glendale's Artifacts from an Unborn Empire."
         ),
     },
 
@@ -904,10 +904,10 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
         "category": "Concerts, coastal art, wellness, movies, markets, and local history",
         "city": "Santa Monica",
         "title": "Santa Monica December 2026 coastal events guide",
-        "timing": "December 3, 2026-March 20, 2027",
+        "timing": "December 5, 2026-March 20, 2027",
         "route": "/articles/santa-monica-august-2026-guide",
         "details": (
-            "Six current plans covering Frost on Fifth, the free December 5 Candy Cane Drive, the Held in Trust city-art exhibition, Swiss Winter Village at the Pier after its one-day storm closure, the Portraits: Faces and Waves photography exhibition, and the Pico farmers market."
+            "Seven current plans covering Frost on Fifth, the free December 5 Candy Cane Drive, the free December 6 Holiday Art Fair + Open Studios, the Held in Trust city-art exhibition, Swiss Winter Village at the Pier after its one-day storm closure, the Portraits: Faces and Waves photography exhibition, and the Pico farmers market."
         ),
     },
     {
@@ -2019,9 +2019,10 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_santa_monica and not wants_restaurants:
         return "\n".join(
             (
-                "The current PerkNation Santa Monica guide ranks six December and flexible long-run plans:",
+                "The current PerkNation Santa Monica guide ranks seven December and flexible long-run plans:",
                 "- Frost on Fifth runs November 5-January 18 at Fifth Street and Arizona Avenue, with weekday afternoon-evening hours and noon openings on weekends and holidays; reserve a dated skating ticket.",
                 "- The free December 5 Candy Cane Drive brings Santa, police officers, and firefighters to Douglas, Christine Reed, Virginia Avenue, and Clover parks in four short time windows.",
+                "- The free December 6 Holiday Art Fair + Open Studios lets visitors meet working artists, shop original art and handmade gifts, make a holiday craft, hear live mariachi music, and enjoy treats at the Airport Arts Center.",
                 "- Held in Trust brings 16 Southern California artists from the city's Art Bank Collection together through March 20, Wednesday-Saturday from 11 a.m.-5 p.m., except city holidays.",
                 "- Swiss Winter Village runs at the Pier from November 18-January 3 with more than 60 chalets, seasonal food, local creations, and an ice rink; the city's current notice lists the closure only for December 1 and publishes Thursday hours of 11 a.m.-10 p.m., but recheck operating status before traveling.",
                 "- The free Portraits: Faces and Waves exhibition offers a flexible Beach House Gallery stop through March 27, while the Pico farmers market remains a repeatable Saturday morning option.",
@@ -2033,7 +2034,7 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
         return "\n".join(
             (
                 "Remaining public dates in the PerkNation 2026 Fashion Week guide:",
-                "- CMC holiday sample-sale Fridays: December 4, 11, and 18.",
+                "- CMC holiday sample-sale Fridays: December 11 and 18.",
                 "Choose a CMC sample sale for public shopping access. "
                 "Completed Miami Fashion Week and Completed Los Angeles Market Week, plus New York, London, Milan, and Paris dates, are labeled as season context. Read the rankings, access notes, and official-source links at "
                 "/articles/la-fashion-events-2026.",
@@ -2059,8 +2060,8 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_pasadena and not wants_restaurants:
         return "\n".join(
             (
-                "The current PerkNation holiday guide includes the December 4-6 International Gem and Jewelry Show, A Noise Within's November 28-December 24 A Christmas Carol, Bob Baker's November 28-January 3 Nutcracker in nearby Sierra Madre, the free December 4 Mayor's Holiday Tree Lighting, free December 5 South Lake Holidayfest, the December 5-6 Holiday Look-In-Home Tour, Pasadena Museum of History's Where History Meets the Road Route 66 exhibition, and The Huntington's Laura Aguilar: Day of the Dead exhibition.",
-                "Use the full guide for ranked best-for and practical notes: open /articles/southern-california-september-events-2026#pasadena-international-gem-jewelry-show for show hours, admission, age, parking, and transit guidance; #a-christmas-carol-pasadena for the age rule, runtime, and effects advisory; #bob-baker-nutcracker for the long-run marionette production; #pasadena-mayor-tree-lighting for the city celebration; #pasadena-south-lake-holidayfest for live music, family activities, and shop-local guidance; #pasadena-holiday-look-in-home-tour for the architecture tour's age and ticket rules; #pasadena-route-66-exhibition for a flexible history visit; or #laura-aguilar-day-of-the-dead for photography. Browse /directory?city=Pasadena for 563 local listings.",
+                "The current PerkNation holiday guide includes the December 4-6 International Gem and Jewelry Show, A Noise Within's November 28-December 24 A Christmas Carol, Bob Baker's November 28-January 3 Nutcracker in nearby Sierra Madre, free December 5 South Lake Holidayfest, the December 5-6 Holiday Look-In-Home Tour, Pasadena Museum of History's Where History Meets the Road Route 66 exhibition, and The Huntington's Laura Aguilar: Day of the Dead exhibition.",
+                "Use the full guide for ranked best-for and practical notes: open /articles/southern-california-september-events-2026#pasadena-international-gem-jewelry-show for show hours, admission, age, parking, and transit guidance; #a-christmas-carol-pasadena for the age rule, runtime, and effects advisory; #bob-baker-nutcracker for the long-run marionette production; #pasadena-south-lake-holidayfest for live music, family activities, and shop-local guidance; #pasadena-holiday-look-in-home-tour for the architecture tour's age and ticket rules; #pasadena-route-66-exhibition for a flexible history visit; or #laura-aguilar-day-of-the-dead for photography. Browse /directory?city=Pasadena for 563 local listings.",
             )
         )
 

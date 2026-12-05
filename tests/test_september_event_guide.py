@@ -15,9 +15,9 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "southern
 def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Forty-seven Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-04"' in html
-    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 48))
+    assert "Forty-eight Southern California holiday and winter plans" in html
+    assert 'dateModified": "2026-12-05"' in html
+    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 49))
 
     for expected in (
         'id="pershing-square-holiday-ice-rink"',
@@ -74,8 +74,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "visitpasadena.com/events/holiday-look-in-home-tour",
         'id="burbank-winter-arts-festival"',
         "burbankca.gov/calendar/-/calendar/event/4512304/0",
-        'id="pasadena-mayor-tree-lighting"',
-        "cityofpasadena.net/event/mayors-annual-holiday-tree-lighting-ceremony",
+        'id="santa-monica-holiday-art-fair"',
+        "4h8qacvh79nxz2y3f548k0e44g/202612061300",
         'id="burbank-mayor-tree-lighting"',
         "burbankca.gov/calendar/-/calendar/event/3887566/0",
         'id="santa-monica-candy-cane-drive"',
@@ -104,6 +104,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "visitlongbeach.com/events/winter-wonderland-at-el-dorado-frontier",
         'id="beverly-hills-holidays-at-greystone"',
         "beverlyhills.org/1463/Holidays-at-Greystone---December-5-6-and",
+        'id="beverly-hills-menorah-lighting"',
         "Best for:",
         "/directory?city=Burbank",
         "/directory?city=Pasadena",
@@ -221,6 +222,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "Glendale Holiday Tree Lighting and toy drive",
         "Cal Heights Neighborhood Tree Lighting",
         "Arcadia Tree Lighting",
+        "Pasadena Mayor's Holiday Tree Lighting",
+        "mayors-annual-holiday-tree-lighting-ceremony",
     ):
         assert expired not in html
 
@@ -244,7 +247,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Forty-seven Southern California holiday and winter plans" in response.text
+        assert "Forty-eight Southern California holiday and winter plans" in response.text
 
     image = client.get("/assets/articles/southern-california-september-events-2026.png")
     assert image.status_code == 200
@@ -255,8 +258,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 4 · Holiday guide" in response.text
-        assert "Forty-seven Southern California holiday and winter plans, ranked." in response.text
+        assert "Updated December 5 · Holiday guide" in response.text
+        assert "Forty-eight Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "Heritage Holidays",
             "Historic Long Beach holiday program · Dec 4-5",
@@ -280,9 +283,11 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Winter Wonderland at El Dorado Frontier",
             "Holidays at Greystone",
             "Santa Monica's Candy Cane Drive",
+            "Holiday Art Fair",
             "Anaheim's Nutcracker Holiday Village",
+            "Beverly Hills' Menorah Lighting",
             "West Hollywood's Winter Wonderland",
-            "tree lightings in Pasadena, Burbank, and Long Beach",
+            "tree lightings in Burbank and Long Beach",
             "Arcadia's Snow Festival",
             "Montrose-Glendale and Belmont Shore Christmas parades",
             "Held in Trust",
@@ -373,6 +378,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Free Cal Heights neighborhood celebration · Dec 3",
             "Cal Heights Neighborhood Tree Lighting",
             "Arcadia Tree Lighting",
+            "Pasadena's City Hall tree lighting",
         ):
             assert expired not in response.text
 
@@ -390,7 +396,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     )
     assert general
     for current in (
-        "Forty-seven Southern California holiday and winter plans",
+        "Forty-eight Southern California holiday and winter plans",
         "December 4-5 Rancho Voices holiday program",
         "December 4-6 International Gem and Jewelry Show",
         "Holiday Ice Rink at Pershing Square",
@@ -417,13 +423,13 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "December 5-6 Holiday Look-In-Home Tour",
         "December 12-13 Winter Arts Festival",
         "November 28-December 30 Winter Wonderland at El Dorado Frontier",
-        "free December 4 mayoral tree lighting",
         "free December 5 mayoral tree lighting",
         "Monuments of Stillness",
         "Holidays at the Disneyland Resort",
         "nightly holiday lights",
         "December 5-6 and 12-13 Holidays at Greystone",
         "December 5 Candy Cane Drive",
+        "December 6 Holiday Art Fair + Open Studios",
         "December 6 Nutcracker Holiday Village",
         "December 12 Winter Wonderland",
         "December 11-January 3 Winter Ice Rink",
@@ -431,6 +437,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "December 5 Snow Festival",
         "December 5 Belmont Shore Christmas Parade",
         "December 7 downtown tree lighting",
+        "December 7 Menorah Lighting",
         "city notice lists the closure only for December 1",
     ):
         assert current in general
@@ -514,6 +521,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "L.A. County Holiday Tree Lighting",
         "Cal Heights Neighborhood Tree Lighting",
         "December 3 Tree Lighting",
+        "free December 4 mayoral tree lighting",
     ):
         assert expired not in general
 
@@ -543,8 +551,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#a-christmas-carol-pasadena" in pasadena
     assert "Bob Baker" in pasadena
     assert "#bob-baker-nutcracker" in pasadena
-    assert "Mayor's Holiday Tree Lighting" in pasadena
-    assert "#pasadena-mayor-tree-lighting" in pasadena
+    assert "Mayor's Holiday Tree Lighting" not in pasadena
+    assert "#pasadena-mayor-tree-lighting" not in pasadena
     assert "South Lake Holidayfest" in pasadena
     assert "#pasadena-south-lake-holidayfest" in pasadena
     assert "Holiday Look-In-Home Tour" in pasadena
