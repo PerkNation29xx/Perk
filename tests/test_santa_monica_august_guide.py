@@ -14,9 +14,9 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "santa-mo
 def test_santa_monica_guide_is_current_and_reader_facing() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Santa Monica has seven current plans" in html
-    assert 'dateModified": "2026-12-05"' in html
-    assert "7 ranked plans" in html
+    assert "Santa Monica has six current plans" in html
+    assert 'dateModified": "2026-12-06"' in html
+    assert "6 ranked plans" in html
     for expected in (
         "Held in Trust",
         "4v0naphs6kscmrssg0n2ejrsce/202611041100",
@@ -27,8 +27,6 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
         "Pico Farmers Market",
         "Frost on Fifth",
         "downtownsm.com/holiday-happenings",
-        "Candy Cane Drive",
-        "santa-claus-is-coming-to-town-december-5-2026",
         "Holiday Art Fair + Open Studios",
         "4h8qacvh79nxz2y3f548k0e44g/202612061300",
         "Best for:",
@@ -59,6 +57,8 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
         "the-21st-annual-great-los-angeles-walk-celebrates-the-route-66-centennial-in-santa-monica",
         "Downtown Santa Monica Tree Lighting",
         "downtown-santa-monica-tree-lighting-ceremony",
+        "Candy Cane Drive",
+        "santa-claus-is-coming-to-town-december-5-2026",
     ):
         assert expired not in html
 
@@ -82,7 +82,7 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "7 ranked plans" in response.text
+        assert "6 ranked plans" in response.text
 
     image = client.get("/assets/articles/santa-monica-august-2026-guide.jpg")
     assert image.status_code == 200
@@ -93,8 +93,8 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 5 · Santa Monica" in response.text
-        assert "Seven current Santa Monica plans, ranked." in response.text
+        assert "Updated December 6 · Santa Monica" in response.text
+        assert "Six current Santa Monica plans, ranked." in response.text
         assert "Renegade Craft" not in response.text
         assert "Held in Trust" in response.text
         assert "Swiss Winter Village" in response.text
@@ -104,7 +104,7 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
         assert "Pier Locals' Night" not in response.text
         assert "Great Los Angeles Walk" not in response.text
         assert "Frost on Fifth" in response.text
-        assert "Candy Cane Drive" in response.text
+        assert "Candy Cane Drive" not in response.text
         assert "Holiday Art Fair + Open Studios" in response.text
         assert "free Downtown tree lighting" not in response.text
         assert "LA Times Food Bowl" not in response.text
@@ -122,7 +122,7 @@ def test_santa_monica_public_answer_is_current_and_scoped() -> None:
     )
 
     assert answer
-    assert "ranks seven December and flexible long-run plans" in answer
+    assert "ranks six December and flexible long-run plans" in answer
     assert "Renegade Craft" not in answer
     assert "Held in Trust" in answer
     assert "Swiss Winter Village" in answer
@@ -133,7 +133,7 @@ def test_santa_monica_public_answer_is_current_and_scoped() -> None:
     assert "Pier Locals' Night" not in answer
     assert "Great Los Angeles Walk" not in answer
     assert "Frost on Fifth" in answer
-    assert "Candy Cane Drive" in answer
+    assert "Candy Cane Drive" not in answer
     assert "Holiday Art Fair + Open Studios" in answer
     assert "free November 22 Downtown tree lighting" not in answer
     assert "Portraits: Faces and Waves" in answer
