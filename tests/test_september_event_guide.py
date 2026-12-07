@@ -15,14 +15,13 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "southern
 def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Forty-four Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-06"' in html
-    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 45))
+    assert "Forty Southern California holiday and winter plans" in html
+    assert 'dateModified": "2026-12-07"' in html
+    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 41))
 
     for expected in (
         'id="pershing-square-holiday-ice-rink"',
         "holidayicerinkdowntownla.com/ice-skating-downtown-la",
-        "Spider Pavilion",
         'id="samuel-oschin-air-space-center"',
         "californiasciencecenter.org/visit/get-reservations-tickets",
         "302922833",
@@ -32,12 +31,16 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "lalive.com/events/detail/holiday-ice-26-27",
         'id="marina-del-rey-holiday-boat-parade"',
         "beaches.lacounty.gov/holidayboatparade",
+        'id="long-beach-daisy-lane-parade"',
+        "visitlongbeach.com/events/daisy-lane-christmas-parade",
         'id="long-beach-peppermint-lounge"',
         "queenmary.com/seasonal-events",
         'id="marina-lights"',
         "visitmdr.com/events-marina-del-rey/marina-lights",
         'id="bob-baker-nutcracker"',
         "bobbakermarionettetheater.com/around-town/nutcracker-sierra-madre-playhouse-2026",
+        'id="kidspace-winter-frolic"',
+        "kidspacemuseum.org/event/winter-frolic-5",
         'id="a-christmas-carol-pasadena"',
         "anoisewithin.org/play/a-christmas-carol-5",
         'id="nhm-nighttales"',
@@ -47,6 +50,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         'id="santa-monica-swiss-winter-village"',
         "santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca",
         "current notice limits the weather closure to December 1",
+        'id="santa-monica-holiday-cheer-pier"',
+        "santamonicapier.org/cheeronthepier",
         'id="anaheim-disneyland-holidays"',
         "disneyland.disney.go.com/events-tours/holidays-at-the-disneyland-resort",
         'id="santa-monica-frost-on-fifth"',
@@ -59,8 +64,6 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "descansogardens.org/enchanted",
         'id="enchant-christmas-arcadia"',
         "visitpasadena.com/blog/the-best-holiday-shows-performances-and-christmas-festivities",
-        'id="long-beach-latino-comics-expo"',
-        "molaa.org/2026-latino-comics-expo",
         'id="la-zoo-lights"',
         "lazoo.org/plan-your-visit/special-experiences/zoolights",
         "lazoo.org/plan-your-visit/special-experiences/zoo-lights-faqs",
@@ -68,28 +71,18 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "thebroad.org/art/collection-exhibitions/has-myth-been-shattered",
         'id="winter-fest-oc-costa-mesa"',
         "ocfair.com/event/winter-fest-oc-2026",
-        'id="winter-in-willmore-long-beach"',
-        "willmorecity.org/events/winter-in-willmore-2",
-        'id="pasadena-holiday-look-in-home-tour"',
-        "visitpasadena.com/events/holiday-look-in-home-tour",
         'id="burbank-winter-arts-festival"',
         "burbankca.gov/calendar/-/calendar/event/4512304/0",
-        'id="santa-monica-holiday-art-fair"',
-        "4h8qacvh79nxz2y3f548k0e44g/202612061300",
         'id="long-beach-playhouse-christmas-carol"',
         "lbplayhouse.org/event/a-christmas-carol-2026",
         'id="burbank-gilmore-girls-holidays"',
         "visitburbank.com/events/gilmore-girls-holidays",
-        'id="anaheim-nutcracker-holiday-village"',
-        "anaheim.net/2767/Nutcracker-Holiday-Village-Tree-Lighting",
         'id="west-hollywood-winter-wonderland"',
         "weho.org/Home/Components/Calendar/Event/32185",
         'id="west-hollywood-winter-ice-rink"',
         "weho.org/community/recreation-services/ice-rink",
         'id="la-county-holiday-celebration"',
         "musiccenter.org/tickets-free-events/tmc-arts/l-a-county-holiday-celebration",
-        'id="pasadena-international-gem-jewelry-show"',
-        "visitpasadena.com/events/international-gem-and-jewelry-show",
         'id="long-beach-christmas-tree-lighting"',
         "visitlongbeach.com/events/visit-long-beach-christmas-tree-lighting",
         "sold out",
@@ -108,6 +101,13 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     for expired in (
         "Grand Ave Arts: All Access in Los Angeles",
         "LA Times Food Bowl in Santa Monica",
+        "Spider Pavilion",
+        "Latino Comics Expo",
+        "Winter in Willmore",
+        "Holiday Look-In-Home Tour",
+        "Holiday Art Fair + Open Studios",
+        "Nutcracker Holiday Village",
+        "International Gem &amp; Jewelry Show",
         "Scott Silven's <em>Wonders</em>",
         "Pasadena's 710 Stub Walktober",
         "Downtown Long Beach Fright Fest",
@@ -248,7 +248,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Forty-four Southern California holiday and winter plans" in response.text
+        assert "Forty Southern California holiday and winter plans" in response.text
 
     image = client.get("/assets/articles/southern-california-september-events-2026.png")
     assert image.status_code == 200
@@ -259,12 +259,13 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 6 · Holiday guide" in response.text
-        assert "Forty-four Southern California holiday and winter plans, ranked." in response.text
+        assert "Updated December 7 · Holiday guide" in response.text
+        assert "Forty Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "Heritage Holidays",
-            "Free final day at MOLAA · Dec 6",
-            "International Gem &amp; Jewelry Show",
+            "Holiday Cheer on the Santa Monica Pier",
+            "Kidspace Winter Frolic",
+            "Daisy Lane Parade",
             "Marina Lights",
             "Air and Space Center, Pershing Square rink, and NightTales",
             "Has the myth been shattered",
@@ -277,16 +278,13 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Frost on Fifth",
             "Winter Fest OC",
             "Peppermint Lounge",
-            "Holiday Look-In-Home Tour",
             "Burbank's Winter Arts Festival",
             "Winter Wonderland at El Dorado Frontier",
             "Holidays at Greystone",
-            "Holiday Art Fair",
-            "Anaheim's Nutcracker Holiday Village",
-            "Beverly Hills' Menorah Lighting",
+            "Beverly Hills' free Menorah Lighting",
             "West Hollywood's Winter Wonderland",
             "Gilmore Girls Holidays",
-            "tree lighting is sold out",
+            "sold-out tree lighting",
             "Held in Trust",
             "Enchanted Forest of Light",
             "Swiss Winter Village",
@@ -358,6 +356,12 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Aquarium Autumn Festival",
             "Little Women",
             "Holiday Craft Fair",
+            "Latino Comics Expo",
+            "Winter in Willmore",
+            "Holiday Art Fair",
+            "Anaheim's Nutcracker Holiday Village",
+            "International Gem &amp; Jewelry Show",
+            "Holiday Look-In-Home Tour",
             "Turkey Trot",
             "Home Alone",
             "Post-Turkey Harvest Hike",
@@ -401,9 +405,10 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     )
     assert general
     for current in (
-        "Forty-four Southern California holiday and winter plans",
-        "free December 6 Latino Comics Expo at MOLAA and Winter in Willmore",
-        "December 4-6 International Gem and Jewelry Show",
+        "Forty Southern California holiday and winter plans",
+        "December 12 Daisy Lane Parade",
+        "Kidspace Winter Frolic through January 10",
+        "December 10 and 17 Holiday Cheer on the Pier",
         "Holiday Ice Rink at Pershing Square",
         "NightTales",
         "Samuel Oschin Air and Space Center",
@@ -424,16 +429,13 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Swiss Winter Village",
         "Enchanted Forest of Light",
         "Winter Fest OC",
-        "December 5-6 Holiday Look-In-Home Tour",
         "December 12-13 Winter Arts Festival",
         "November 28-December 30 Winter Wonderland at El Dorado Frontier",
         "December 12-January 10 Gilmore Girls Holidays",
         "Monuments of Stillness",
         "Holidays at the Disneyland Resort",
         "nightly holiday lights",
-        "December 5-6 and 12-13 Holidays at Greystone",
-        "December 6 Holiday Art Fair + Open Studios",
-        "December 6 Nutcracker Holiday Village",
+        "remaining December 12-13 Holidays at Greystone",
         "December 12 Winter Wonderland",
         "December 11-January 3 Winter Ice Rink",
         "sold-out December 7 downtown tree lighting",
@@ -530,6 +532,12 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Montrose-Glendale Christmas Parade",
         "December 5 Snow Festival",
         "Belmont Shore Christmas Parade",
+        "Latino Comics Expo",
+        "Winter in Willmore",
+        "Holiday Art Fair + Open Studios",
+        "Nutcracker Holiday Village",
+        "International Gem and Jewelry Show",
+        "Holiday Look-In-Home Tour",
     ):
         assert expired not in general
 
@@ -565,10 +573,12 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#pasadena-mayor-tree-lighting" not in pasadena
     assert "South Lake Holidayfest" not in pasadena
     assert "#pasadena-south-lake-holidayfest" not in pasadena
-    assert "Holiday Look-In-Home Tour" in pasadena
-    assert "#pasadena-holiday-look-in-home-tour" in pasadena
-    assert "International Gem and Jewelry Show" in pasadena
-    assert "#pasadena-international-gem-jewelry-show" in pasadena
+    assert "Kidspace Winter Frolic" in pasadena
+    assert "#kidspace-winter-frolic" in pasadena
+    assert "Holiday Look-In-Home Tour" not in pasadena
+    assert "#pasadena-holiday-look-in-home-tour" not in pasadena
+    assert "International Gem and Jewelry Show" not in pasadena
+    assert "#pasadena-international-gem-jewelry-show" not in pasadena
     assert "Strange Science" not in pasadena
     assert "Second Sundays" not in pasadena
     assert "USC Pacific Asia Museum" not in pasadena
@@ -598,10 +608,12 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     long_beach = _public_review_live_query_response("What current events are covered in Long Beach?", "home_local_guide")
     assert "Rancho Voices holiday program" not in long_beach
     assert "#rancho-voices-holiday-program" not in long_beach
-    assert "Latino Comics Expo" in long_beach
-    assert "#long-beach-latino-comics-expo" in long_beach
-    assert "Winter in Willmore" in long_beach
-    assert "#winter-in-willmore-long-beach" in long_beach
+    assert "Latino Comics Expo" not in long_beach
+    assert "#long-beach-latino-comics-expo" not in long_beach
+    assert "Winter in Willmore" not in long_beach
+    assert "#winter-in-willmore-long-beach" not in long_beach
+    assert "Daisy Lane" in long_beach
+    assert "#long-beach-daisy-lane-parade" in long_beach
     assert "Long Beach Playhouse's A Christmas Carol" in long_beach
     assert "#long-beach-playhouse-christmas-carol" in long_beach
     assert "Cal Heights Neighborhood Tree Lighting" not in long_beach

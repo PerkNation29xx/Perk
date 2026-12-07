@@ -811,12 +811,12 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
     {
         "category": "Events, concerts, festivals, arts, sports, and local culture",
         "city": "Southern California",
-        "title": "Forty-four Southern California holiday and winter plans",
-        "timing": "December 6, 2026-April 4, 2027",
+        "title": "Forty Southern California holiday and winter plans",
+        "timing": "December 7, 2026-April 4, 2027",
         "route": "/articles/southern-california-september-events-2026",
         "details": (
-            "Ranked guide to the free December 6 Latino Comics Expo at MOLAA and Winter in Willmore, Pasadena's December 4-6 International Gem and Jewelry Show, December 1-31 Marina Lights, the December 12 Marina del Rey Holiday Boat Parade, the free December 20 L.A. County Holiday Celebration, the November 12-January 3 Holiday Ice Rink at Pershing Square, Natural History Museum's Spider Pavilion and November 12-January 10 NightTales experience, the newly open Samuel Oschin Air and Space Center, the November 27-January 3 LA Kings Holiday Ice Festival at L.A. LIVE, Long Beach Heritage's remaining December 8 and 13 Bembridge House holiday tours, the December 3-30 Peppermint Lounge on the Queen Mary, Long Beach Playhouse's December 5-20 A Christmas Carol, Bob Baker's November 28-January 3 Nutcracker, A Noise Within's November 28-December 24 A Christmas Carol, Santa Monica's November 5-January 18 Frost on Fifth rink, the November 20-January 10 L.A. Zoo Lights, and The Broad's free November 21-April 4 Has the myth been shattered exhibition. "
-            "Also covers Costa Mesa's November 27-January 3 Winter Fest OC; Anaheim's December 6 Nutcracker Holiday Village and November 13-January 6 Holidays at the Disneyland Resort; Long Beach's November 28-December 30 Winter Wonderland at El Dorado Frontier and sold-out December 7 downtown tree lighting for existing ticket holders; Pasadena's December 5-6 Holiday Look-In-Home Tour; Burbank's December 12-13 Winter Arts Festival and December 12-January 10 Gilmore Girls Holidays; Santa Monica's free December 6 Holiday Art Fair + Open Studios; West Hollywood's December 11-January 3 Winter Ice Rink and free December 12 Winter Wonderland; Arcadia's November 20-December 27 Enchant Christmas; Descanso Gardens' November 22-January 9 Enchanted Forest of Light; Beverly Hills' December 5-6 and 12-13 Holidays at Greystone, free December 7 Menorah Lighting, long-run Monuments of Stillness sculpture walk, and nightly holiday lights; the Lucas Museum; Pasadena's Route 66 exhibition; Santa Monica's Swiss Winter Village, whose city notice lists the closure only for December 1 and publishes Thursday-Sunday hours of 11 a.m.-10 p.m., plus Held in Trust and Portraits: Faces and Waves exhibitions; The Huntington's Laura Aguilar exhibition; the Academy Museum's The Horror Show; and Glendale's Artifacts from an Unborn Empire."
+            "Ranked guide to December 1-31 Marina Lights, the December 12 Marina del Rey Holiday Boat Parade, Long Beach's free December 12 Daisy Lane Parade, the free December 20 L.A. County Holiday Celebration, the November 12-January 3 Holiday Ice Rink at Pershing Square, Natural History Museum's November 12-January 10 NightTales experience, the newly open Samuel Oschin Air and Space Center, the November 27-January 3 LA Kings Holiday Ice Festival at L.A. LIVE, Long Beach Heritage's remaining December 8 and 13 Bembridge House holiday tours, the December 3-30 Peppermint Lounge on the Queen Mary, Long Beach Playhouse's December 5-20 A Christmas Carol, Bob Baker's November 28-January 3 Nutcracker, Kidspace Winter Frolic through January 10, A Noise Within's November 28-December 24 A Christmas Carol, Santa Monica's November 5-January 18 Frost on Fifth rink and free December 10 and 17 Holiday Cheer on the Pier, the November 20-January 10 L.A. Zoo Lights, and The Broad's free November 21-April 4 Has the myth been shattered exhibition. "
+            "Also covers Costa Mesa's November 27-January 3 Winter Fest OC; Anaheim's November 13-January 6 Holidays at the Disneyland Resort; Long Beach's November 28-December 30 Winter Wonderland at El Dorado Frontier and sold-out December 7 downtown tree lighting for existing ticket holders; Burbank's December 12-13 Winter Arts Festival and December 12-January 10 Gilmore Girls Holidays; West Hollywood's December 11-January 3 Winter Ice Rink and free December 12 Winter Wonderland; Arcadia's November 20-December 27 Enchant Christmas; Descanso Gardens' November 22-January 9 Enchanted Forest of Light; Beverly Hills' remaining December 12-13 Holidays at Greystone, free December 7 Menorah Lighting, long-run Monuments of Stillness sculpture walk, and nightly holiday lights; the Lucas Museum; Pasadena's Route 66 exhibition; Santa Monica's Swiss Winter Village, whose city notice lists the closure only for December 1 and publishes Thursday-Sunday hours of 11 a.m.-10 p.m., plus Held in Trust and Portraits: Faces and Waves exhibitions; The Huntington's Laura Aguilar exhibition; the Academy Museum's The Horror Show; and Glendale's Artifacts from an Unborn Empire."
         ),
     },
 
@@ -904,10 +904,10 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
         "category": "Concerts, coastal art, wellness, movies, markets, and local history",
         "city": "Santa Monica",
         "title": "Santa Monica December 2026 coastal events guide",
-        "timing": "December 6, 2026-March 20, 2027",
+        "timing": "December 7, 2026-March 20, 2027",
         "route": "/articles/santa-monica-august-2026-guide",
         "details": (
-            "Six current plans covering Frost on Fifth, the free December 6 Holiday Art Fair + Open Studios, the Held in Trust city-art exhibition, Swiss Winter Village at the Pier after its one-day storm closure, the Portraits: Faces and Waves photography exhibition, and the Pico farmers market."
+            "Six current plans covering Frost on Fifth, free Holiday Cheer on the Pier on December 10 and 17, the Held in Trust city-art exhibition, Swiss Winter Village at the Pier after its one-day storm closure, the Portraits: Faces and Waves photography exhibition, and the Pico farmers market."
         ),
     },
     {
@@ -1969,7 +1969,7 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
         return "\n".join(
             (
                 "D23's 2026 Anaheim convention concluded on August 16, so PerkNation no longer presents its ticket or standby guidance as active.",
-                "For current Anaheim planning, the holiday guide covers the free December 6 Nutcracker Holiday Village and Holidays at the Disneyland Resort from November 13-January 6; browse /directory?city=Anaheim for 35 local listings.",
+                "For current Anaheim planning, the holiday guide covers Holidays at the Disneyland Resort from November 13-January 6; browse /directory?city=Anaheim for 35 local listings.",
             )
         )
 
@@ -1985,8 +1985,8 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
         return "\n".join(
             (
                 "PerkNation's Labor Day Orange County event coverage concluded on September 6 and is no longer presented as current.",
-                "Current Orange County coverage includes Costa Mesa's Winter Fest OC from November 27-January 3, Anaheim's free December 6 Nutcracker Holiday Village, and Holidays at the Disneyland Resort from November 13-January 6.",
-                "Open /articles/southern-california-september-events-2026#winter-fest-oc-costa-mesa, /articles/southern-california-september-events-2026#anaheim-nutcracker-holiday-village, or /articles/southern-california-september-events-2026#anaheim-disneyland-holidays for practical guidance; browse the live directory for Anaheim, Huntington Beach, Orange, Costa Mesa, and other Orange County cities.",
+                "Current Orange County coverage includes Costa Mesa's Winter Fest OC from November 27-January 3 and Holidays at the Disneyland Resort from November 13-January 6.",
+                "Open /articles/southern-california-september-events-2026#winter-fest-oc-costa-mesa or /articles/southern-california-september-events-2026#anaheim-disneyland-holidays for practical guidance; browse the live directory for Anaheim, Huntington Beach, Orange, Costa Mesa, and other Orange County cities.",
             )
         )
 
@@ -2001,9 +2001,9 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_long_beach:
         return "\n".join(
             (
-                "The current PerkNation holiday guide includes today's free Latino Comics Expo at MOLAA and Winter in Willmore at the Bembridge House, Long Beach Heritage's remaining ticketed Bembridge House tours on December 8 and 13, Long Beach Playhouse's A Christmas Carol through December 20, the Peppermint Lounge on selected December 3-30 dates, and Winter Wonderland at El Dorado Frontier through December 30.",
-                "Latino Comics Expo combines artists, panels, workshops, cosplay, music, and vendors, with free Sunday admission and paid museum parking; Winter in Willmore combines free house tours, a market, children's activities, food, and Santa; the Heritage Holidays tours are smaller timed historic-home visits; A Christmas Carol has an age-five minimum and published effects; Peppermint Lounge is 21 and older; and Winter Wonderland is a ticketed train-and-lights outing. The December 7 Long Beach Christmas Tree Lighting is sold out and should only be part of plans for existing ticket holders.",
-                "Open /articles/southern-california-september-events-2026#long-beach-latino-comics-expo, #winter-in-willmore-long-beach, #long-beach-heritage-holidays, #long-beach-playhouse-christmas-carol, #long-beach-peppermint-lounge, #long-beach-el-dorado-winter-wonderland, or #long-beach-christmas-tree-lighting for official-source and practical guidance; each includes links into 208 Long Beach listings.",
+                "The current PerkNation holiday guide includes Long Beach Heritage's remaining ticketed Bembridge House tours on December 8 and 13, the free December 12 Daisy Lane Parade, Long Beach Playhouse's A Christmas Carol through December 20, the Peppermint Lounge on selected December 3-30 dates, and Winter Wonderland at El Dorado Frontier through December 30.",
+                "The Heritage Holidays tours are small timed historic-home visits; Daisy Lane is a free neighborhood parade with a related December 13 performance program; A Christmas Carol has an age-five minimum and published effects; Peppermint Lounge is 21 and older; and Winter Wonderland is a ticketed train-and-lights outing. The December 7 Long Beach Christmas Tree Lighting is sold out and should only be part of plans for existing ticket holders.",
+                "Open /articles/southern-california-september-events-2026#long-beach-heritage-holidays, #long-beach-daisy-lane-parade, #long-beach-playhouse-christmas-carol, #long-beach-peppermint-lounge, #long-beach-el-dorado-winter-wonderland, or #long-beach-christmas-tree-lighting for official-source and practical guidance; each includes links into 208 Long Beach listings.",
                 "For retrospective festival coverage, /articles/vans-warped-tour-long-beach-2026 includes official videos, emerging-artist portraits, and local waterfront context.",
             )
         )
@@ -2021,7 +2021,7 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
             (
                 "The current PerkNation Santa Monica guide ranks six December and flexible long-run plans:",
                 "- Frost on Fifth runs November 5-January 18 at Fifth Street and Arizona Avenue, with weekday afternoon-evening hours and noon openings on weekends and holidays; reserve a dated skating ticket.",
-                "- The free December 6 Holiday Art Fair + Open Studios lets visitors meet working artists, shop original art and handmade gifts, make a holiday craft, hear live mariachi music, and enjoy treats at the Airport Arts Center.",
+                "- Free Holiday Cheer on the Pier returns December 10 and 17 with Letters to Santa, crafts, musical story times, and Bob Baker marionette performances; the December 17 finale adds live music, Santa photos, a sand sculpture, and a decorated-car contest.",
                 "- Held in Trust brings 16 Southern California artists from the city's Art Bank Collection together through March 20, Wednesday-Saturday from 11 a.m.-5 p.m., except city holidays.",
                 "- Swiss Winter Village runs at the Pier from November 18-January 3 with more than 60 chalets, seasonal food, local creations, and an ice rink; the city's current notice lists the closure only for December 1 and publishes Thursday hours of 11 a.m.-10 p.m., but recheck operating status before traveling.",
                 "- The free Portraits: Faces and Waves exhibition offers a flexible Beach House Gallery stop through March 27, while the Pico farmers market remains a repeatable Saturday morning option.",
@@ -2059,8 +2059,8 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_pasadena and not wants_restaurants:
         return "\n".join(
             (
-                "The current PerkNation holiday guide includes the final day of the December 4-6 International Gem and Jewelry Show, A Noise Within's November 28-December 24 A Christmas Carol, Bob Baker's November 28-January 3 Nutcracker in nearby Sierra Madre, the final day of the December 5-6 Holiday Look-In-Home Tour, Pasadena Museum of History's Where History Meets the Road Route 66 exhibition, and The Huntington's Laura Aguilar: Day of the Dead exhibition.",
-                "Use the full guide for ranked best-for and practical notes: open /articles/southern-california-september-events-2026#pasadena-international-gem-jewelry-show for show hours, admission, age, parking, and transit guidance; #a-christmas-carol-pasadena for the age rule, runtime, and effects advisory; #bob-baker-nutcracker for the long-run marionette production; #pasadena-holiday-look-in-home-tour for the architecture tour's age and ticket rules; #pasadena-route-66-exhibition for a flexible history visit; or #laura-aguilar-day-of-the-dead for photography. Browse /directory?city=Pasadena for 563 local listings.",
+                "The current PerkNation holiday guide includes Kidspace Winter Frolic through January 10, A Noise Within's November 28-December 24 A Christmas Carol, Bob Baker's November 28-January 3 Nutcracker in nearby Sierra Madre, Pasadena Museum of History's Where History Meets the Road Route 66 exhibition, and The Huntington's Laura Aguilar: Day of the Dead exhibition.",
+                "Use the full guide for ranked best-for and practical notes: open /articles/southern-california-september-events-2026#kidspace-winter-frolic for included activities and the sock-skating add-on; #a-christmas-carol-pasadena for the age rule, runtime, and effects advisory; #bob-baker-nutcracker for the long-run marionette production; #pasadena-route-66-exhibition for a flexible history visit; or #laura-aguilar-day-of-the-dead for photography. Browse /directory?city=Pasadena for 563 local listings.",
             )
         )
 
