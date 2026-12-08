@@ -16,7 +16,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Forty Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-07"' in html
+    assert 'dateModified": "2026-12-08"' in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 41))
 
     for expected in (
@@ -83,14 +83,15 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "weho.org/community/recreation-services/ice-rink",
         'id="la-county-holiday-celebration"',
         "musiccenter.org/tickets-free-events/tmc-arts/l-a-county-holiday-celebration",
-        'id="long-beach-christmas-tree-lighting"',
-        "visitlongbeach.com/events/visit-long-beach-christmas-tree-lighting",
-        "sold out",
+        'id="long-beach-stella-cole-christmas-dreaming"',
+        "carpenterarts.org/event/stella-cole",
+        "only a few seats remaining",
         'id="long-beach-el-dorado-winter-wonderland"',
         "visitlongbeach.com/events/winter-wonderland-at-el-dorado-frontier",
         'id="beverly-hills-holidays-at-greystone"',
         "beverlyhills.org/1463/Holidays-at-Greystone---December-5-6-and",
-        'id="beverly-hills-menorah-lighting"',
+        'id="la-opera-celebracion-de-las-artes"',
+        "laopera.org/community-learning/performances-events-for-all-ages/celebracion-de-las-artes",
         "Best for:",
         "/directory?city=Burbank",
         "/directory?city=Pasadena",
@@ -225,6 +226,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "Snow Festival",
         "Montrose-Glendale Christmas Parade",
         "Belmont Shore Christmas Parade",
+        "Long Beach Christmas Tree Lighting",
+        "Beverly Hills Menorah Lighting",
     ):
         assert expired not in html
 
@@ -259,7 +262,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 7 · Holiday guide" in response.text
+        assert "Updated December 8 · Holiday guide" in response.text
         assert "Forty Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "Heritage Holidays",
@@ -272,6 +275,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "LA Kings Holiday Ice Festival",
             "Marina del Rey Holiday Boat Parade",
             "L.A. County Holiday Celebration",
+            "Stella Cole's December 9-10 concerts",
+            "Celebración de las Artes",
             "Free Marina del Rey waterfront parade · Dec 12",
             "Bob Baker",
             "A Christmas Carol",
@@ -281,10 +286,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Burbank's Winter Arts Festival",
             "Winter Wonderland at El Dorado Frontier",
             "Holidays at Greystone",
-            "Beverly Hills' free Menorah Lighting",
             "West Hollywood's Winter Wonderland",
             "Gilmore Girls Holidays",
-            "sold-out tree lighting",
             "Held in Trust",
             "Enchanted Forest of Light",
             "Swiss Winter Village",
@@ -388,6 +391,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Snow Festival",
             "Montrose-Glendale",
             "Belmont Shore Christmas Parade",
+            "Long Beach Christmas Tree Lighting",
+            "Beverly Hills' free Menorah Lighting",
         ):
             assert expired not in response.text
 
@@ -415,6 +420,9 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "December 1-31 Marina Lights",
         "December 12 Marina del Rey Holiday Boat Parade",
         "free December 20 L.A. County Holiday Celebration",
+        "ticket batches releasing at 10 a.m. December 8-10",
+        "Stella Cole's December 9-10 Christmas Dreaming concerts",
+        "free December 13 Celebración de las Artes",
         "LA Kings Holiday Ice Festival",
         "Long Beach Heritage's remaining December 8 and 13 Bembridge House holiday tours",
         "December 3-30 Peppermint Lounge",
@@ -438,8 +446,6 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "remaining December 12-13 Holidays at Greystone",
         "December 12 Winter Wonderland",
         "December 11-January 3 Winter Ice Rink",
-        "sold-out December 7 downtown tree lighting",
-        "December 7 Menorah Lighting",
         "city notice lists the closure only for December 1",
     ):
         assert current in general
@@ -468,6 +474,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Boo at the L.A. Zoo",
         "Halloween Horror Nights",
         "Forest Lawn Glendale",
+        "December 7 downtown tree lighting",
+        "December 7 Menorah Lighting",
         "Grand Park's final November 2 Día de los Muertos",
         "Norton Simon",
         "Adaptive Sports Festival",
@@ -630,8 +638,10 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#long-beach-el-dorado-winter-wonderland" in long_beach
     assert "Belmont Shore Christmas Parade" not in long_beach
     assert "#belmont-shore-christmas-parade" not in long_beach
-    assert "Christmas Tree Lighting" in long_beach
-    assert "#long-beach-christmas-tree-lighting" in long_beach
+    assert "Christmas Tree Lighting" not in long_beach
+    assert "#long-beach-christmas-tree-lighting" not in long_beach
+    assert "Stella Cole" in long_beach
+    assert "#long-beach-stella-cole-christmas-dreaming" in long_beach
     assert "Dreamstate" not in long_beach
     assert "#aquarium-autumn-festival" not in long_beach
     assert "Westside Night Market" not in long_beach
