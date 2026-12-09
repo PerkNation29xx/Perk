@@ -15,9 +15,9 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "southern
 def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Forty Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-08"' in html
-    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 41))
+    assert "Forty-one Southern California holiday and winter plans" in html
+    assert 'dateModified": "2026-12-09"' in html
+    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 42))
 
     for expected in (
         'id="pershing-square-holiday-ice-rink"',
@@ -33,6 +33,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "beaches.lacounty.gov/holidayboatparade",
         'id="long-beach-daisy-lane-parade"',
         "visitlongbeach.com/events/daisy-lane-christmas-parade",
+        'id="pasadena-holiday-candlelight"',
+        "pasadenasymphony-pops.org/concert/concert-holiday-candlelight-2026",
         'id="long-beach-peppermint-lounge"',
         "queenmary.com/seasonal-events",
         'id="marina-lights"',
@@ -251,7 +253,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Forty Southern California holiday and winter plans" in response.text
+        assert "Forty-one Southern California holiday and winter plans" in response.text
 
     image = client.get("/assets/articles/southern-california-september-events-2026.png")
     assert image.status_code == 200
@@ -262,8 +264,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 8 · Holiday guide" in response.text
-        assert "Forty Southern California holiday and winter plans, ranked." in response.text
+        assert "Updated December 9 · Holiday guide" in response.text
+        assert "Forty-one Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "Heritage Holidays",
             "Holiday Cheer on the Santa Monica Pier",
@@ -275,7 +277,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "LA Kings Holiday Ice Festival",
             "Marina del Rey Holiday Boat Parade",
             "L.A. County Holiday Celebration",
-            "Stella Cole's December 9-10 concerts",
+            "Stella Cole opens a two-night Long Beach run",
+            "Holiday Candlelight",
             "Celebración de las Artes",
             "Free Marina del Rey waterfront parade · Dec 12",
             "Bob Baker",
@@ -410,7 +413,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     )
     assert general
     for current in (
-        "Forty Southern California holiday and winter plans",
+        "Forty-one Southern California holiday and winter plans",
         "December 12 Daisy Lane Parade",
         "Kidspace Winter Frolic through January 10",
         "December 10 and 17 Holiday Cheer on the Pier",
@@ -420,11 +423,13 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "December 1-31 Marina Lights",
         "December 12 Marina del Rey Holiday Boat Parade",
         "free December 20 L.A. County Holiday Celebration",
-        "ticket batches releasing at 10 a.m. December 8-10",
+        "remaining ticket batches releasing at 10 a.m. December 9-10",
         "Stella Cole's December 9-10 Christmas Dreaming concerts",
         "free December 13 Celebración de las Artes",
         "LA Kings Holiday Ice Festival",
-        "Long Beach Heritage's remaining December 8 and 13 Bembridge House holiday tours",
+        "Long Beach Heritage's final December 13 Bembridge House holiday tours",
+        "Pasadena Symphony's December 11-12 Holiday Candlelight concerts",
+        "free December 13 Make, Move & Sing program",
         "December 3-30 Peppermint Lounge",
         "Long Beach Playhouse's December 5-20 A Christmas Carol",
         "Bob Baker's November 28-January 3 Nutcracker",
