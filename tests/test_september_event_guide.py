@@ -15,9 +15,9 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "southern
 def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Forty-one Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-09"' in html
-    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 42))
+    assert "Forty-two Southern California holiday and winter plans" in html
+    assert 'dateModified": "2026-12-10"' in html
+    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 43))
 
     for expected in (
         'id="pershing-square-holiday-ice-rink"',
@@ -62,6 +62,9 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "beverlyhills.org/1839/Carole-Feurerman-Monuments-of-Stillness",
         'id="beverly-hills-holiday-lights-craft-fair"',
         "beverlyhills.org/1682/Citywide-Holiday-Festivities",
+        'id="caltech-jpl-dare-mighty-things"',
+        "library.caltech.edu/archives/exhibits/dare-mighty-things",
+        "caltech.edu/campus-life-events/calendar/caltech-jpl-archival-exhibition",
         'id="descanso-enchanted-forest-of-light"',
         "descansogardens.org/enchanted",
         'id="enchant-christmas-arcadia"',
@@ -253,7 +256,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Forty-one Southern California holiday and winter plans" in response.text
+        assert "Forty-two Southern California holiday and winter plans" in response.text
 
     image = client.get("/assets/articles/southern-california-september-events-2026.png")
     assert image.status_code == 200
@@ -264,11 +267,11 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 9 · Holiday guide" in response.text
-        assert "Forty-one Southern California holiday and winter plans, ranked." in response.text
+        assert "Updated December 10 · Holiday guide" in response.text
+        assert "Forty-two Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "Heritage Holidays",
-            "Holiday Cheer on the Santa Monica Pier",
+            "Holiday Cheer returns to the Santa Monica Pier",
             "Kidspace Winter Frolic",
             "Daisy Lane Parade",
             "Marina Lights",
@@ -277,7 +280,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "LA Kings Holiday Ice Festival",
             "Marina del Rey Holiday Boat Parade",
             "L.A. County Holiday Celebration",
-            "Stella Cole opens a two-night Long Beach run",
+            "Stella Cole closes her Long Beach run tonight",
+            "Dare Mighty Things",
             "Holiday Candlelight",
             "Celebración de las Artes",
             "Free Marina del Rey waterfront parade · Dec 12",
@@ -413,7 +417,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     )
     assert general
     for current in (
-        "Forty-one Southern California holiday and winter plans",
+        "Forty-two Southern California holiday and winter plans",
         "December 12 Daisy Lane Parade",
         "Kidspace Winter Frolic through January 10",
         "December 10 and 17 Holiday Cheer on the Pier",
@@ -423,8 +427,9 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "December 1-31 Marina Lights",
         "December 12 Marina del Rey Holiday Boat Parade",
         "free December 20 L.A. County Holiday Celebration",
-        "remaining ticket batches releasing at 10 a.m. December 9-10",
-        "Stella Cole's December 9-10 Christmas Dreaming concerts",
+        "final announced ticket batch releasing at 10 a.m. December 10",
+        "Stella Cole's final December 10 Christmas Dreaming concert",
+        "Dare Mighty Things archival exhibition",
         "free December 13 Celebración de las Artes",
         "LA Kings Holiday Ice Festival",
         "Long Beach Heritage's final December 13 Bembridge House holiday tours",

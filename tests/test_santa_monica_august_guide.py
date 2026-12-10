@@ -15,7 +15,7 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Santa Monica has seven current plans" in html
-    assert 'dateModified": "2026-12-09"' in html
+    assert 'dateModified": "2026-12-10"' in html
     assert "7 ranked plans" in html
     for expected in (
         "Held in Trust",
@@ -97,7 +97,7 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 9 · Santa Monica" in response.text
+        assert "Updated December 10 · Santa Monica" in response.text
         assert "Seven current Santa Monica plans, ranked." in response.text
         assert "Renegade Craft" not in response.text
         assert "Held in Trust" in response.text
