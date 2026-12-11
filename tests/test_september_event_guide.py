@@ -15,9 +15,9 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "southern
 def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Forty-two Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-10"' in html
-    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 43))
+    assert "Forty-three Southern California holiday and winter plans" in html
+    assert 'dateModified": "2026-12-11"' in html
+    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 44))
 
     for expected in (
         'id="pershing-square-holiday-ice-rink"',
@@ -25,6 +25,9 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         'id="samuel-oschin-air-space-center"',
         "californiasciencecenter.org/visit/get-reservations-tickets",
         "302922833",
+        'id="hopscotch-west-harbor"',
+        "letshopscotch.com/losangeles",
+        "westharborla.com/happenings/hopscotch-opening-night",
         'id="long-beach-heritage-holidays"',
         "lbheritage.org/bembridge-house",
         'id="la-kings-holiday-ice-festival"',
@@ -85,12 +88,12 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         'id="west-hollywood-winter-wonderland"',
         "weho.org/Home/Components/Calendar/Event/32185",
         'id="west-hollywood-winter-ice-rink"',
+        "wehoicerink.com",
         "weho.org/community/recreation-services/ice-rink",
         'id="la-county-holiday-celebration"',
         "musiccenter.org/tickets-free-events/tmc-arts/l-a-county-holiday-celebration",
-        'id="long-beach-stella-cole-christmas-dreaming"',
-        "carpenterarts.org/event/stella-cole",
-        "only a few seats remaining",
+        'id="pasadena-la-pintoresca-tree-lighting"',
+        "cityofpasadena.net/parks-and-rec/event/annual-la-pintoresca-tree-lighting-ceremony",
         'id="long-beach-el-dorado-winter-wonderland"',
         "visitlongbeach.com/events/winter-wonderland-at-el-dorado-frontier",
         'id="beverly-hills-holidays-at-greystone"',
@@ -233,6 +236,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "Belmont Shore Christmas Parade",
         "Long Beach Christmas Tree Lighting",
         "Beverly Hills Menorah Lighting",
+        "Stella Cole",
     ):
         assert expired not in html
 
@@ -256,7 +260,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Forty-two Southern California holiday and winter plans" in response.text
+        assert "Forty-three Southern California holiday and winter plans" in response.text
 
     image = client.get("/assets/articles/southern-california-september-events-2026.png")
     assert image.status_code == 200
@@ -267,11 +271,12 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 10 · Holiday guide" in response.text
-        assert "Forty-two Southern California holiday and winter plans, ranked." in response.text
+        assert "Updated December 11 · Holiday guide" in response.text
+        assert "Forty-three Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "Heritage Holidays",
-            "Holiday Cheer returns to the Santa Monica Pier",
+            "Hopscotch opens its immersive-art space at West Harbor today",
+            "La Pintoresca tree lighting runs tonight",
             "Kidspace Winter Frolic",
             "Daisy Lane Parade",
             "Marina Lights",
@@ -280,7 +285,6 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "LA Kings Holiday Ice Festival",
             "Marina del Rey Holiday Boat Parade",
             "L.A. County Holiday Celebration",
-            "Stella Cole closes her Long Beach run tonight",
             "Dare Mighty Things",
             "Holiday Candlelight",
             "Celebración de las Artes",
@@ -400,6 +404,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Belmont Shore Christmas Parade",
             "Long Beach Christmas Tree Lighting",
             "Beverly Hills' free Menorah Lighting",
+            "Stella Cole",
         ):
             assert expired not in response.text
 
@@ -417,18 +422,19 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     )
     assert general
     for current in (
-        "Forty-two Southern California holiday and winter plans",
+        "Forty-three Southern California holiday and winter plans",
+        "Hopscotch's December 11 immersive-art opening at West Harbor",
+        "free December 11 La Pintoresca Teen Center Tree Lighting",
         "December 12 Daisy Lane Parade",
         "Kidspace Winter Frolic through January 10",
-        "December 10 and 17 Holiday Cheer on the Pier",
+        "remaining free December 17 Holiday Cheer on the Pier program",
         "Holiday Ice Rink at Pershing Square",
         "NightTales",
         "Samuel Oschin Air and Space Center",
         "December 1-31 Marina Lights",
         "December 12 Marina del Rey Holiday Boat Parade",
         "free December 20 L.A. County Holiday Celebration",
-        "final announced ticket batch releasing at 10 a.m. December 10",
-        "Stella Cole's final December 10 Christmas Dreaming concert",
+        "returned-inventory and standby guidance after its announced ticket batches",
         "Dare Mighty Things archival exhibition",
         "free December 13 Celebración de las Artes",
         "LA Kings Holiday Ice Festival",
@@ -593,6 +599,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#pasadena-south-lake-holidayfest" not in pasadena
     assert "Kidspace Winter Frolic" in pasadena
     assert "#kidspace-winter-frolic" in pasadena
+    assert "La Pintoresca Teen Center Tree Lighting" in pasadena
+    assert "#pasadena-la-pintoresca-tree-lighting" in pasadena
     assert "Holiday Look-In-Home Tour" not in pasadena
     assert "#pasadena-holiday-look-in-home-tour" not in pasadena
     assert "International Gem and Jewelry Show" not in pasadena
@@ -650,8 +658,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#belmont-shore-christmas-parade" not in long_beach
     assert "Christmas Tree Lighting" not in long_beach
     assert "#long-beach-christmas-tree-lighting" not in long_beach
-    assert "Stella Cole" in long_beach
-    assert "#long-beach-stella-cole-christmas-dreaming" in long_beach
+    assert "Stella Cole" not in long_beach
+    assert "#long-beach-stella-cole-christmas-dreaming" not in long_beach
     assert "Dreamstate" not in long_beach
     assert "#aquarium-autumn-festival" not in long_beach
     assert "Westside Night Market" not in long_beach
