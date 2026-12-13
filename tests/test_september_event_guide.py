@@ -16,7 +16,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Forty-four Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-12"' in html
+    assert 'dateModified": "2026-12-13"' in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 45))
 
     for expected in (
@@ -32,12 +32,12 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "lbheritage.org/bembridge-house",
         'id="la-kings-holiday-ice-festival"',
         "lalive.com/events/detail/holiday-ice-26-27",
-        'id="marina-del-rey-holiday-boat-parade"',
-        "beaches.lacounty.gov/holidayboatparade",
+        'id="long-beach-district-2-winter-wonderland"',
+        "visitlongbeach.com/events/winter-wonderland",
         'id="long-beach-daisy-lane-parade"',
-        "visitlongbeach.com/events/daisy-lane-christmas-parade",
-        'id="pasadena-holiday-candlelight"',
-        "pasadenasymphony-pops.org/concert/concert-holiday-candlelight-2026",
+        "visitlongbeach.com/blog/long-beach-holiday-parades",
+        'id="pasadena-castle-green-holiday-tour"',
+        "castlegreen.com/events/castle-tour",
         'id="long-beach-peppermint-lounge"',
         "queenmary.com/seasonal-events",
         'id="marina-lights"',
@@ -86,15 +86,15 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "lbplayhouse.org/event/a-christmas-carol-2026",
         'id="burbank-gilmore-girls-holidays"',
         "visitburbank.com/events/gilmore-girls-holidays",
-        'id="west-hollywood-winter-wonderland"',
-        "weho.org/Home/Components/Calendar/Event/32185",
+        'id="aquarium-holidays-long-beach"',
+        "aquariumofpacific.org/events/info/aquarium_holidays",
         'id="west-hollywood-winter-ice-rink"',
         "wehoicerink.com",
         "weho.org/community/recreation-services/ice-rink",
         'id="la-county-holiday-celebration"',
         "musiccenter.org/tickets-free-events/tmc-arts/l-a-county-holiday-celebration",
-        'id="santa-monica-mini-winter-festival"',
-        "47a9qwbxwpayayqf6gysgyme5j/202612120900",
+        'id="long-beach-nutcracker"',
+        "lbentertainmentcenter.com/events/lb-nutcracker-2026",
         'id="long-beach-el-dorado-winter-wonderland"',
         "visitlongbeach.com/events/winter-wonderland-at-el-dorado-frontier",
         'id="beverly-hills-holidays-at-greystone"',
@@ -274,25 +274,25 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 12 · Holiday guide" in response.text
+        assert "Updated December 13 · Holiday guide" in response.text
         assert "Forty-four Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "Heritage Holidays",
-            "Mini Winter Festival and SMC Glass Sale",
+            "District 2 Winter Wonderland",
             "resident tree giveaway and toy swap",
             "Hopscotch",
             "Kidspace Winter Frolic",
-            "Daisy Lane Parade",
+            "Daisy Lane performances",
             "Marina Lights",
             "Air and Space Center, Pershing Square rink, and NightTales",
             "Has the myth been shattered",
             "LA Kings Holiday Ice Festival",
-            "Marina del Rey Holiday Boat Parade",
+            "Aquarium Holidays",
             "L.A. County Holiday Celebration",
             "Dare Mighty Things",
-            "Holiday Candlelight",
+            "Castle Green Holiday Tour",
             "Celebración de las Artes",
-            "Free Marina del Rey waterfront parade · Dec 12",
+            "Free Long Beach family celebration · Dec 13",
             "Bob Baker",
             "A Christmas Carol",
             "Frost on Fifth",
@@ -301,13 +301,13 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Burbank's Winter Arts Festival",
             "Winter Wonderland at El Dorado Frontier",
             "Holidays at Greystone",
-            "West Hollywood's Winter Wonderland",
+            "Long Beach Ballet's <em>Nutcracker</em>",
             "Gilmore Girls Holidays",
             "Held in Trust",
             "Enchanted Forest of Light",
             "Swiss Winter Village",
             "WeHo Winter Ice Rink",
-            "Free Santa Monica art and market morning · Dec 12",
+            "Free Santa Monica participatory arts · Dec 13",
         ):
             assert current in response.text
         for expired in (
@@ -428,22 +428,22 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     for current in (
         "Forty-four Southern California holiday and winter plans",
         "Hopscotch's new immersive-art space at West Harbor",
-        "free December 12 Mini Winter Festival and SMC Glass Sale",
-        "December 12 Daisy Lane Parade",
+        "free December 13 District 2 Winter Wonderland",
+        "Daisy Lane performance program",
         "Kidspace Winter Frolic through January 10",
         "remaining free December 17 Holiday Cheer on the Pier program",
         "Holiday Ice Rink at Pershing Square",
         "NightTales",
         "Samuel Oschin Air and Space Center",
         "December 1-31 Marina Lights",
-        "December 12 Marina del Rey Holiday Boat Parade",
+        "Pasadena's December 13 Castle Green Holiday Tour",
         "free December 20 L.A. County Holiday Celebration",
         "returned-inventory and standby guidance after its announced ticket batches",
         "Dare Mighty Things archival exhibition",
         "free December 13 Celebración de las Artes",
         "LA Kings Holiday Ice Festival",
         "Long Beach Heritage's final December 13 Bembridge House holiday tours",
-        "Pasadena Symphony's remaining December 12 Holiday Candlelight concerts",
+        "Aquarium Holidays and Long Beach Ballet's Nutcracker through December 20",
         "free December 13 Make, Move & Sing",
         "Tree Giveaway and Toy Swap on December 19",
         "December 3-30 Peppermint Lounge",
@@ -458,14 +458,13 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Swiss Winter Village",
         "Enchanted Forest of Light",
         "Winter Fest OC",
-        "December 12-13 Winter Arts Festival",
+        "final December 13 Winter Arts Festival day",
         "November 28-December 30 Winter Wonderland at El Dorado Frontier",
         "December 12-January 10 Gilmore Girls Holidays",
         "Monuments of Stillness",
         "Holidays at the Disneyland Resort",
         "nightly holiday lights",
-        "remaining December 12-13 Holidays at Greystone",
-        "December 12 Winter Wonderland",
+        "final December 13 Holidays at Greystone day",
         "December 11-January 3 Winter Ice Rink",
         "city notice lists the closure only for December 1",
     ):
