@@ -47,8 +47,8 @@ def test_burbank_film_guide_stays_retired_while_current_burbank_guide_is_answere
     assert answer
     assert "Mayor's Tree Lighting" not in answer
     assert "#burbank-mayor-tree-lighting" not in answer
-    assert "Winter Arts Festival" in answer
-    assert "#burbank-winter-arts-festival" in answer
+    assert "Winter Arts Festival" not in answer
+    assert "#burbank-winter-arts-festival" not in answer
     assert "Gilmore Girls Holidays" in answer
     assert "#burbank-gilmore-girls-holidays" in answer
     assert "Holiday in the Park" not in answer

@@ -15,9 +15,9 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "southern
 def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Forty-four Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-13"' in html
-    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 45))
+    assert "Forty-one Southern California holiday and winter plans" in html
+    assert 'dateModified": "2026-12-14"' in html
+    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 42))
 
     for expected in (
         'id="pershing-square-holiday-ice-rink"',
@@ -28,16 +28,17 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         'id="hopscotch-west-harbor"',
         "letshopscotch.com/losangeles",
         "westharborla.com/happenings/hopscotch-opening-night",
-        'id="long-beach-heritage-holidays"',
-        "lbheritage.org/bembridge-house",
         'id="la-kings-holiday-ice-festival"',
         "lalive.com/events/detail/holiday-ice-26-27",
-        'id="long-beach-district-2-winter-wonderland"',
-        "visitlongbeach.com/events/winter-wonderland",
-        'id="long-beach-daisy-lane-parade"',
+        'id="santa-monica-win-tote-wonderland"',
+        "45cp7n3apyhra1dp7y67d5naww/202612141600",
+        'id="pasadena-magical-christmas-ballet"',
+        "pasadenacivic.visitpasadena.com/events/nutcracker-magical-christmas-ballet",
+        "nutcracker.com/buy-tickets/pasadena-ca",
+        'id="long-beach-shoreline-yacht-club-boat-parade"',
         "visitlongbeach.com/blog/long-beach-holiday-parades",
-        'id="pasadena-castle-green-holiday-tour"',
-        "castlegreen.com/events/castle-tour",
+        'id="queen-mary-gingerbread-workshops"',
+        "queenmary.com/seasonal-events",
         'id="long-beach-peppermint-lounge"',
         "queenmary.com/seasonal-events",
         'id="marina-lights"',
@@ -79,9 +80,6 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "thebroad.org/art/collection-exhibitions/has-myth-been-shattered",
         'id="winter-fest-oc-costa-mesa"',
         "ocfair.com/event/winter-fest-oc-2026",
-        'id="burbank-winter-arts-festival"',
-        "burbankca.gov/calendar/-/calendar/event/4512304/0",
-        "street-closures-for-downtown-burbank-winter-arts-festival-december-12-13",
         'id="long-beach-playhouse-christmas-carol"',
         "lbplayhouse.org/event/a-christmas-carol-2026",
         'id="burbank-gilmore-girls-holidays"',
@@ -97,10 +95,6 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "lbentertainmentcenter.com/events/lb-nutcracker-2026",
         'id="long-beach-el-dorado-winter-wonderland"',
         "visitlongbeach.com/events/winter-wonderland-at-el-dorado-frontier",
-        'id="beverly-hills-holidays-at-greystone"',
-        "beverlyhills.org/1463/Holidays-at-Greystone---December-5-6-and",
-        'id="la-opera-celebracion-de-las-artes"',
-        "laopera.org/community-learning/performances-events-for-all-ages/celebracion-de-las-artes",
         'id="santa-monica-tree-giveaway-toy-swap"',
         "santamonica.gov/blog/enjoy-a-magical-holiday-season-in-santa-monica",
         "Best for:",
@@ -263,7 +257,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Forty-four Southern California holiday and winter plans" in response.text
+        assert "Forty-one Southern California holiday and winter plans" in response.text
 
     image = client.get("/assets/articles/southern-california-september-events-2026.png")
     assert image.status_code == 200
@@ -274,15 +268,16 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 13 · Holiday guide" in response.text
-        assert "Forty-four Southern California holiday and winter plans, ranked." in response.text
+        assert "Updated December 14 · Holiday guide" in response.text
+        assert "Forty-one Southern California holiday and winter plans, ranked." in response.text
         for current in (
-            "Heritage Holidays",
-            "District 2 Winter Wonderland",
             "resident tree giveaway and toy swap",
             "Hopscotch",
             "Kidspace Winter Frolic",
-            "Daisy Lane performances",
+            "Win-tote Wonderland",
+            "Nutcracker! Magical Christmas Ballet",
+            "Shoreline Yacht Club Boat Parade",
+            "Queen Mary gingerbread workshops",
             "Marina Lights",
             "Air and Space Center, Pershing Square rink, and NightTales",
             "Has the myth been shattered",
@@ -290,24 +285,20 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Aquarium Holidays",
             "L.A. County Holiday Celebration",
             "Dare Mighty Things",
-            "Castle Green Holiday Tour",
-            "Celebración de las Artes",
-            "Free Long Beach family celebration · Dec 13",
+            "Free Long Beach harbor lights · Dec 19",
             "Bob Baker",
             "A Christmas Carol",
             "Frost on Fifth",
             "Winter Fest OC",
             "Peppermint Lounge",
-            "Burbank's Winter Arts Festival",
             "Winter Wonderland at El Dorado Frontier",
-            "Holidays at Greystone",
             "Long Beach Ballet's <em>Nutcracker</em>",
             "Gilmore Girls Holidays",
             "Held in Trust",
             "Enchanted Forest of Light",
             "Swiss Winter Village",
             "WeHo Winter Ice Rink",
-            "Free Santa Monica participatory arts · Dec 13",
+            "Free Santa Monica library craft · Dec 14",
         ):
             assert current in response.text
         for expired in (
@@ -426,25 +417,24 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     )
     assert general
     for current in (
-        "Forty-four Southern California holiday and winter plans",
+        "Forty-one Southern California holiday and winter plans",
         "Hopscotch's new immersive-art space at West Harbor",
-        "free December 13 District 2 Winter Wonderland",
-        "Daisy Lane performance program",
+        "free December 14 Win-tote Wonderland workshop",
+        "December 18 Nutcracker! Magical Christmas Ballet",
+        "free December 19 Shoreline Yacht Club Boat Parade",
+        "Queen Mary gingerbread workshops",
         "Kidspace Winter Frolic through January 10",
         "remaining free December 17 Holiday Cheer on the Pier program",
         "Holiday Ice Rink at Pershing Square",
         "NightTales",
         "Samuel Oschin Air and Space Center",
         "December 1-31 Marina Lights",
-        "Pasadena's December 13 Castle Green Holiday Tour",
         "free December 20 L.A. County Holiday Celebration",
         "returned-inventory and standby guidance after its announced ticket batches",
         "Dare Mighty Things archival exhibition",
-        "free December 13 Celebración de las Artes",
         "LA Kings Holiday Ice Festival",
-        "Long Beach Heritage's final December 13 Bembridge House holiday tours",
         "Aquarium Holidays and Long Beach Ballet's Nutcracker through December 20",
-        "free December 13 Make, Move & Sing",
+        "free Win-tote Wonderland on December 14",
         "Tree Giveaway and Toy Swap on December 19",
         "December 3-30 Peppermint Lounge",
         "Long Beach Playhouse's December 5-20 A Christmas Carol",
@@ -458,13 +448,11 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Swiss Winter Village",
         "Enchanted Forest of Light",
         "Winter Fest OC",
-        "final December 13 Winter Arts Festival day",
         "November 28-December 30 Winter Wonderland at El Dorado Frontier",
         "December 12-January 10 Gilmore Girls Holidays",
         "Monuments of Stillness",
         "Holidays at the Disneyland Resort",
         "nightly holiday lights",
-        "final December 13 Holidays at Greystone day",
         "December 11-January 3 Winter Ice Rink",
         "city notice lists the closure only for December 1",
     ):
@@ -574,12 +562,12 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "CTN Animation Expo" not in burbank
     assert "Mayor's Tree Lighting" not in burbank
     assert "Wild Creatures Walk" not in burbank
-    assert "Winter Arts Festival" in burbank
+    assert "Winter Arts Festival" not in burbank
     assert "#burbank-wild-creatures-walk" not in burbank
     assert "#burbank-art-association-fall-show" not in burbank
     assert "#ctn-animation-expo-burbank" not in burbank
     assert "#burbank-mayor-tree-lighting" not in burbank
-    assert "#burbank-winter-arts-festival" in burbank
+    assert "#burbank-winter-arts-festival" not in burbank
     assert "Gilmore Girls Holidays" in burbank
     assert "#burbank-gilmore-girls-holidays" in burbank
     assert "Winter Wine Walk" not in burbank
@@ -642,8 +630,10 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#long-beach-latino-comics-expo" not in long_beach
     assert "Winter in Willmore" not in long_beach
     assert "#winter-in-willmore-long-beach" not in long_beach
-    assert "Daisy Lane" in long_beach
-    assert "#long-beach-daisy-lane-parade" in long_beach
+    assert "Shoreline Yacht Club Boat Parade" in long_beach
+    assert "#long-beach-shoreline-yacht-club-boat-parade" in long_beach
+    assert "gingerbread workshops" in long_beach
+    assert "#queen-mary-gingerbread-workshops" in long_beach
     assert "Long Beach Playhouse's A Christmas Carol" in long_beach
     assert "#long-beach-playhouse-christmas-carol" in long_beach
     assert "Cal Heights Neighborhood Tree Lighting" not in long_beach
