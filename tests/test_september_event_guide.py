@@ -16,7 +16,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Forty-one Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-14"' in html
+    assert 'dateModified": "2026-12-15"' in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 42))
 
     for expected in (
@@ -30,8 +30,9 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "westharborla.com/happenings/hopscotch-opening-night",
         'id="la-kings-holiday-ice-festival"',
         "lalive.com/events/detail/holiday-ice-26-27",
-        'id="santa-monica-win-tote-wonderland"',
-        "45cp7n3apyhra1dp7y67d5naww/202612141600",
+        'id="olvera-street-las-posadas"',
+        "olveraevents.com/olvera-street-las-posadas",
+        "discoverlosangeles.com/things-to-do/the-best-things-to-do-in-la-this-weekend",
         'id="pasadena-magical-christmas-ballet"',
         "pasadenacivic.visitpasadena.com/events/nutcracker-magical-christmas-ballet",
         "nutcracker.com/buy-tickets/pasadena-ca",
@@ -234,6 +235,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "Long Beach Christmas Tree Lighting",
         "Beverly Hills Menorah Lighting",
         "Stella Cole",
+        "Win-tote Wonderland",
     ):
         assert expired not in html
 
@@ -268,13 +270,14 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 14 · Holiday guide" in response.text
+        assert "Updated December 15 · Holiday guide" in response.text
         assert "Forty-one Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "resident tree giveaway and toy swap",
             "Hopscotch",
             "Kidspace Winter Frolic",
-            "Win-tote Wonderland",
+            "Las Posadas",
+            "Lyric Chorus",
             "Nutcracker! Magical Christmas Ballet",
             "Shoreline Yacht Club Boat Parade",
             "Queen Mary gingerbread workshops",
@@ -298,7 +301,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Enchanted Forest of Light",
             "Swiss Winter Village",
             "WeHo Winter Ice Rink",
-            "Free Santa Monica library craft · Dec 14",
+            "Free Olvera Street tradition · Dec 16-24",
         ):
             assert current in response.text
         for expired in (
@@ -400,6 +403,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Long Beach Christmas Tree Lighting",
             "Beverly Hills' free Menorah Lighting",
             "Stella Cole",
+            "Win-tote Wonderland",
         ):
             assert expired not in response.text
 
@@ -419,7 +423,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     for current in (
         "Forty-one Southern California holiday and winter plans",
         "Hopscotch's new immersive-art space at West Harbor",
-        "free December 14 Win-tote Wonderland workshop",
+        "free December 16-24 Las Posadas",
+        "free December 17 Lyric Chorus winter concert",
         "December 18 Nutcracker! Magical Christmas Ballet",
         "free December 19 Shoreline Yacht Club Boat Parade",
         "Queen Mary gingerbread workshops",
@@ -434,7 +439,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Dare Mighty Things archival exhibition",
         "LA Kings Holiday Ice Festival",
         "Aquarium Holidays and Long Beach Ballet's Nutcracker through December 20",
-        "free Win-tote Wonderland on December 14",
+        "free December 17 Lyric Chorus winter concert",
         "Tree Giveaway and Toy Swap on December 19",
         "December 3-30 Peppermint Lounge",
         "Long Beach Playhouse's December 5-20 A Christmas Carol",
@@ -554,6 +559,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Nutcracker Holiday Village",
         "International Gem and Jewelry Show",
         "Holiday Look-In-Home Tour",
+        "Win-tote Wonderland",
     ):
         assert expired not in general
 

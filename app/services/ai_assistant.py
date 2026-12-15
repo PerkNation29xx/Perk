@@ -781,7 +781,7 @@ def _home_local_guide_context(*, db: Optional[Session]) -> str:
             "",
             "Editorial/review coverage currently surfaced for PerkNation readers:",
             "- Fashion guide: the final remaining CMC holiday sample sale on December 18, Fashion District shopping, and completed Miami Fashion Week and LA Market Week as season context.",
-            "- Events coverage: the ranked 44-plan December Southern California guide and all 32 NFL team schedules organized by AFC and NFC, with Chargers, Rams, and 49ers featured.",
+            "- Events coverage: the ranked 41-plan December Southern California guide and all 32 NFL team schedules organized by AFC and NFC, with Chargers, Rams, and 49ers featured.",
             "- Restaurant coverage: current local directory listings, Pasadena restaurant picks, and broader dining discovery.",
             "",
             "Answering rules:",
@@ -812,10 +812,10 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
         "category": "Events, concerts, festivals, arts, sports, and local culture",
         "city": "Southern California",
         "title": "Forty-one Southern California holiday and winter plans",
-        "timing": "December 14, 2026-April 4, 2027",
+        "timing": "December 15, 2026-April 4, 2027",
         "route": "/articles/southern-california-september-events-2026",
         "details": (
-            "Ranked guide to Santa Monica Library's free December 14 Win-tote Wonderland workshop, Pasadena's December 18 Nutcracker! Magical Christmas Ballet, Long Beach's free December 19 Shoreline Yacht Club Boat Parade, Queen Mary gingerbread workshops from December 19-23 and 26-30, Hopscotch's new immersive-art space at West Harbor, December 1-31 Marina Lights, and the free December 20 L.A. County Holiday Celebration with returned-inventory and standby guidance after its announced ticket batches. It also covers the November 12-January 3 Holiday Ice Rink at Pershing Square, Natural History Museum's November 12-January 10 NightTales experience, the newly open Samuel Oschin Air and Space Center, Caltech and JPL's free Dare Mighty Things archival exhibition Tuesdays-Thursdays through December 24, the November 27-January 3 LA Kings Holiday Ice Festival at L.A. LIVE, Aquarium Holidays and Long Beach Ballet's Nutcracker through December 20, the December 3-30 Peppermint Lounge on the Queen Mary, Long Beach Playhouse's December 5-20 A Christmas Carol, Bob Baker's November 28-January 3 Nutcracker, Kidspace Winter Frolic through January 10, A Noise Within's November 28-December 24 A Christmas Carol, Santa Monica's November 5-January 18 Frost on Fifth rink, the remaining free December 17 Holiday Cheer on the Pier program, and the free resident Tree Giveaway and Toy Swap on December 19, the November 20-January 10 L.A. Zoo Lights, and The Broad's free November 21-April 4 Has the myth been shattered exhibition. "
+            "Ranked guide to Olvera Street's free December 16-24 Las Posadas, Santa Monica's free December 17 Lyric Chorus winter concert, Pasadena's December 18 Nutcracker! Magical Christmas Ballet, Long Beach's free December 19 Shoreline Yacht Club Boat Parade, Queen Mary gingerbread workshops from December 19-23 and 26-30, Hopscotch's new immersive-art space at West Harbor, December 1-31 Marina Lights, and the free December 20 L.A. County Holiday Celebration with returned-inventory and standby guidance after its announced ticket batches. It also covers the November 12-January 3 Holiday Ice Rink at Pershing Square, Natural History Museum's November 12-January 10 NightTales experience, the newly open Samuel Oschin Air and Space Center, Caltech and JPL's free Dare Mighty Things archival exhibition Tuesdays-Thursdays through December 24, the November 27-January 3 LA Kings Holiday Ice Festival at L.A. LIVE, Aquarium Holidays and Long Beach Ballet's Nutcracker through December 20, the December 3-30 Peppermint Lounge on the Queen Mary, Long Beach Playhouse's December 5-20 A Christmas Carol, Bob Baker's November 28-January 3 Nutcracker, Kidspace Winter Frolic through January 10, A Noise Within's November 28-December 24 A Christmas Carol, Santa Monica's November 5-January 18 Frost on Fifth rink, the remaining free December 17 Holiday Cheer on the Pier program, and the free resident Tree Giveaway and Toy Swap on December 19, the November 20-January 10 L.A. Zoo Lights, and The Broad's free November 21-April 4 Has the myth been shattered exhibition. "
             "Also covers Costa Mesa's November 27-January 3 Winter Fest OC; Anaheim's November 13-January 6 Holidays at the Disneyland Resort; Long Beach's November 28-December 30 Winter Wonderland at El Dorado Frontier; Burbank's December 12-January 10 Gilmore Girls Holidays; West Hollywood's December 11-January 3 Winter Ice Rink; Arcadia's November 20-December 27 Enchant Christmas; Descanso Gardens' November 22-January 9 Enchanted Forest of Light; Beverly Hills' long-run Monuments of Stillness sculpture walk and nightly holiday lights; the Lucas Museum; Pasadena's Route 66 exhibition; Santa Monica's Swiss Winter Village, whose city notice lists the closure only for December 1 and publishes Thursday-Sunday hours of 11 a.m.-10 p.m., plus Held in Trust and Portraits: Faces and Waves exhibitions; The Huntington's Laura Aguilar exhibition; the Academy Museum's The Horror Show; and Glendale's Artifacts from an Unborn Empire."
         ),
     },
@@ -904,10 +904,10 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
         "category": "Concerts, coastal art, wellness, movies, markets, and local history",
         "city": "Santa Monica",
         "title": "Santa Monica December 2026 coastal events guide",
-        "timing": "December 14, 2026-March 20, 2027",
+        "timing": "December 15, 2026-March 20, 2027",
         "route": "/articles/santa-monica-august-2026-guide",
         "details": (
-            "Eight current plans covering free Win-tote Wonderland on December 14, Frost on Fifth, the remaining free Holiday Cheer on the Pier program on December 17, the free resident Tree Giveaway and Toy Swap on December 19, the Held in Trust city-art exhibition, Swiss Winter Village at the Pier, the Portraits: Faces and Waves photography exhibition, and the Pico farmers market."
+            "Eight current plans covering the free December 17 Lyric Chorus winter concert, Frost on Fifth, the remaining free Holiday Cheer on the Pier program on December 17, the free resident Tree Giveaway and Toy Swap on December 19, the Held in Trust city-art exhibition, Swiss Winter Village at the Pier, the Portraits: Faces and Waves photography exhibition, and the Pico farmers market."
         ),
     },
     {
@@ -2022,7 +2022,7 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
                 "The current PerkNation Santa Monica guide ranks eight December and flexible long-run plans:",
                 "- Frost on Fifth runs November 5-January 18 at Fifth Street and Arizona Avenue, with weekday afternoon-evening hours and noon openings on weekends and holidays; reserve a dated skating ticket.",
                 "- The remaining free Holiday Cheer on the Pier program is December 17 with Letters to Santa, crafts, musical story times, Bob Baker marionette performances, live music, Santa photos, a sand sculpture, and a decorated-car contest.",
-                "- Free Win-tote Wonderland runs December 14 from 4-5 p.m. in the Main Library Youth Activity Room for ages six and older, with tote bags offered first come, first served.",
+                "- The free Lyric Chorus winter concert runs December 17 from 11 a.m.-noon in the Main Library's MLK Jr. Auditorium, with Broadway favorites and songs of the season.",
                 "- The free resident Tree Giveaway and Toy Swap runs December 19 from 9 a.m.-noon at Ishihara Park Learning Garden, with first-come trees, gently used toy and book swapping, pancakes, and coffee.",
                 "- Held in Trust brings 16 Southern California artists from the city's Art Bank Collection together through March 20, Wednesday-Saturday from 11 a.m.-5 p.m., except city holidays.",
                 "- Swiss Winter Village runs at the Pier from November 18-January 3 with more than 60 chalets, seasonal food, local creations, and an ice rink; the city's current notice lists the closure only for December 1 and publishes Thursday hours of 11 a.m.-10 p.m., but recheck operating status before traveling.",
