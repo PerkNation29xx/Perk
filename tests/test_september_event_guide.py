@@ -15,9 +15,9 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "southern
 def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Forty-one Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-15"' in html
-    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 42))
+    assert "Forty-six Southern California holiday and winter plans" in html
+    assert 'dateModified": "2026-12-16"' in html
+    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 47))
 
     for expected in (
         'id="pershing-square-holiday-ice-rink"',
@@ -40,6 +40,16 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "visitlongbeach.com/blog/long-beach-holiday-parades",
         'id="queen-mary-gingerbread-workshops"',
         "queenmary.com/seasonal-events",
+        'id="glendale-gerald-clarke-beyond-words"',
+        "brandlibrary.org/hyper-socal",
+        'id="pasadena-first-district-holiday-celebration"',
+        "gamblehouse.org/mec-events/d1holiday",
+        'id="long-beach-handels-messiah"',
+        "visitlongbeach.com/events/handels-messiah",
+        'id="pasadena-gamble-house-holiday-open-house"',
+        "gamblehouse.org/mec-events/openhousedec",
+        'id="long-beach-kwanzaa-celebration"',
+        "visitlongbeach.com/events/african-american-cultural-center-of-long-beach-kwanzaa-celebration",
         'id="long-beach-peppermint-lounge"',
         "queenmary.com/seasonal-events",
         'id="marina-lights"',
@@ -259,7 +269,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Forty-one Southern California holiday and winter plans" in response.text
+        assert "Forty-six Southern California holiday and winter plans" in response.text
 
     image = client.get("/assets/articles/southern-california-september-events-2026.png")
     assert image.status_code == 200
@@ -270,8 +280,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 15 · Holiday guide" in response.text
-        assert "Forty-one Southern California holiday and winter plans, ranked." in response.text
+        assert "Updated December 16 · Holiday guide" in response.text
+        assert "Forty-six Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "resident tree giveaway and toy swap",
             "Hopscotch",
@@ -281,6 +291,11 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Nutcracker! Magical Christmas Ballet",
             "Shoreline Yacht Club Boat Parade",
             "Queen Mary gingerbread workshops",
+            "Gerald Clarke: Beyond Words",
+            "First District celebration",
+            "Long Beach Camerata's December 22 <em>Messiah</em>",
+            "Gamble House holiday open house",
+            "Kwanzaa celebration",
             "Marina Lights",
             "Air and Space Center, Pershing Square rink, and NightTales",
             "Has the myth been shattered",
@@ -421,13 +436,18 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     )
     assert general
     for current in (
-        "Forty-one Southern California holiday and winter plans",
+        "Forty-six Southern California holiday and winter plans",
         "Hopscotch's new immersive-art space at West Harbor",
         "free December 16-24 Las Posadas",
         "free December 17 Lyric Chorus winter concert",
         "December 18 Nutcracker! Magical Christmas Ballet",
         "free December 19 Shoreline Yacht Club Boat Parade",
         "Queen Mary gingerbread workshops",
+        "Gerald Clarke: Beyond Words exhibition from December 19-April 3",
+        "free December 20 First District Holiday Celebration",
+        "December 22 Handel's Messiah",
+        "December 26 Gamble House Holiday Open House",
+        "December 27 Kwanzaa Celebration",
         "Kidspace Winter Frolic through January 10",
         "remaining free December 17 Holiday Cheer on the Pier program",
         "Holiday Ice Rink at Pershing Square",
