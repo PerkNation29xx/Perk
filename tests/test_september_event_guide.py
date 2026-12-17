@@ -15,9 +15,9 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "southern
 def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Forty-six Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-16"' in html
-    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 47))
+    assert "Forty-nine Southern California holiday and winter plans" in html
+    assert 'dateModified": "2026-12-17"' in html
+    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 50))
 
     for expected in (
         'id="pershing-square-holiday-ice-rink"',
@@ -33,6 +33,12 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         'id="olvera-street-las-posadas"',
         "olveraevents.com/olvera-street-las-posadas",
         "discoverlosangeles.com/things-to-do/the-best-things-to-do-in-la-this-weekend",
+        'id="huntington-beach-surf-city-artisan-fair"',
+        "surfcityusa.com/event/surf-city-artisan-fair/25065",
+        'id="huntington-harbour-cruise-of-lights"',
+        "surfcityusa.com/event/the-huntington-harbour-philharmonic-committee-cruise-of-lights",
+        'id="burbank-noon-years-eve"',
+        "burbankca.gov/web/parks-recreation/special-events2",
         'id="pasadena-magical-christmas-ballet"',
         "pasadenacivic.visitpasadena.com/events/nutcracker-magical-christmas-ballet",
         "nutcracker.com/buy-tickets/pasadena-ca",
@@ -269,7 +275,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Forty-six Southern California holiday and winter plans" in response.text
+        assert "Forty-nine Southern California holiday and winter plans" in response.text
 
     image = client.get("/assets/articles/southern-california-september-events-2026.png")
     assert image.status_code == 200
@@ -280,14 +286,17 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 16 · Holiday guide" in response.text
-        assert "Forty-six Southern California holiday and winter plans, ranked." in response.text
+        assert "Updated December 17 · Holiday guide" in response.text
+        assert "Forty-nine Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "resident tree giveaway and toy swap",
             "Hopscotch",
             "Kidspace Winter Frolic",
             "Las Posadas",
             "Lyric Chorus",
+            "Surf City Artisan Fair",
+            "Cruise of Lights",
+            "Noon Year's Eve",
             "Nutcracker! Magical Christmas Ballet",
             "Shoreline Yacht Club Boat Parade",
             "Queen Mary gingerbread workshops",
@@ -436,10 +445,13 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     )
     assert general
     for current in (
-        "Forty-six Southern California holiday and winter plans",
+        "Forty-nine Southern California holiday and winter plans",
         "Hopscotch's new immersive-art space at West Harbor",
         "free December 16-24 Las Posadas",
         "free December 17 Lyric Chorus winter concert",
+        "free December 18-20 and 26-27 Surf City Artisan Fair",
+        "December 19-23 Huntington Harbour Cruise of Lights",
+        "December 31 Noon Year's Eve party",
         "December 18 Nutcracker! Magical Christmas Ballet",
         "free December 19 Shoreline Yacht Club Boat Parade",
         "Queen Mary gingerbread workshops",
@@ -596,6 +608,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#burbank-winter-arts-festival" not in burbank
     assert "Gilmore Girls Holidays" in burbank
     assert "#burbank-gilmore-girls-holidays" in burbank
+    assert "Noon Year's Eve" in burbank
+    assert "#burbank-noon-years-eve" in burbank
     assert "Winter Wine Walk" not in burbank
     assert "Holiday in the Park" not in burbank
     assert "#burbank-holiday-in-the-park" not in burbank
@@ -688,6 +702,10 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     huntington_beach = _public_review_live_query_response("What current events are covered in Huntington Beach?", "home_local_guide")
     assert "Darker Waves" not in huntington_beach
     assert "#darker-waves-huntington-beach" not in huntington_beach
+    assert "Surf City Artisan Fair" in huntington_beach
+    assert "#huntington-beach-surf-city-artisan-fair" in huntington_beach
+    assert "Huntington Harbour Cruise of Lights" in huntington_beach
+    assert "#huntington-harbour-cruise-of-lights" in huntington_beach
 
     arcadia = _public_review_live_query_response("What current events are covered in Arcadia?", "home_local_guide")
     assert "Enchant Christmas" in arcadia
