@@ -15,7 +15,7 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Santa Monica has eight current plans" in html
-    assert 'dateModified": "2026-12-17"' in html
+    assert 'dateModified": "2026-12-18"' in html
     assert "8 ranked plans" in html
     for expected in (
         "Held in Trust",
@@ -27,10 +27,8 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
         "Pico Farmers Market",
         "Frost on Fifth",
         "downtownsm.com/holiday-happenings",
-        "Holiday Cheer on the Pier",
-        "santamonicapier.org/cheeronthepier",
-        "Lyric Chorus: Songs of the Season",
-        "43xbhyz8p7ej77mj9pd7ddj2x0/202612171100",
+        "Classic Car Meet and Holiday Toy Drive",
+        "Ornament Photo Booth and Santa Postcards",
         "Tree Giveaway and Toy Swap",
         "santamonica.gov/blog/enjoy-a-magical-holiday-season-in-santa-monica",
         "Best for:",
@@ -67,6 +65,10 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
         "4h8qacvh79nxz2y3f548k0e44g/202612061300",
         "Win-tote Wonderland",
         "45cp7n3apyhra1dp7y67d5naww/202612141600",
+        "Holiday Cheer on the Pier",
+        "santamonicapier.org/cheeronthepier",
+        "Lyric Chorus: Songs of the Season",
+        "43xbhyz8p7ej77mj9pd7ddj2x0/202612171100",
     ):
         assert expired not in html
 
@@ -101,7 +103,7 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 17 · Santa Monica" in response.text
+        assert "Updated December 18 · Santa Monica" in response.text
         assert "Eight current Santa Monica plans, ranked." in response.text
         assert "Renegade Craft" not in response.text
         assert "Held in Trust" in response.text
@@ -113,8 +115,10 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
         assert "Great Los Angeles Walk" not in response.text
         assert "Frost on Fifth" in response.text
         assert "Candy Cane Drive" not in response.text
-        assert "Holiday Cheer on the Pier" in response.text
-        assert "Lyric Chorus" in response.text
+        assert "Classic Car Meet and Holiday Toy Drive" in response.text
+        assert "Ornament Photo Booth and Santa Postcards" in response.text
+        assert "Holiday Cheer on the Pier" not in response.text
+        assert "Lyric Chorus" not in response.text
         assert "Win-tote Wonderland" not in response.text
         assert "Mini Winter Festival and SMC Glass Sale" not in response.text
         assert "resident tree giveaway and toy swap" in response.text
@@ -147,10 +151,10 @@ def test_santa_monica_public_answer_is_current_and_scoped() -> None:
     assert "Great Los Angeles Walk" not in answer
     assert "Frost on Fifth" in answer
     assert "Candy Cane Drive" not in answer
-    assert "Holiday Cheer on the Pier" in answer
-    assert "remaining free Holiday Cheer on the Pier program is December 17" in answer
-    assert "Lyric Chorus" in answer
-    assert "free Lyric Chorus winter concert runs December 17" in answer
+    assert "Classic Car Meet and Holiday Toy Drive" in answer
+    assert "Ornament Photo Booth and Santa Postcards" in answer
+    assert "Holiday Cheer on the Pier" not in answer
+    assert "Lyric Chorus" not in answer
     assert "Win-tote Wonderland" not in answer
     assert "Mini Winter Festival and SMC Glass Sale" not in answer
     assert "Tree Giveaway and Toy Swap" in answer

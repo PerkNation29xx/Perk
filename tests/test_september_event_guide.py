@@ -15,9 +15,9 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "southern
 def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Forty-nine Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-17"' in html
-    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 50))
+    assert "Fifty-one Southern California holiday and winter plans" in html
+    assert 'dateModified": "2026-12-18"' in html
+    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 52))
 
     for expected in (
         'id="pershing-square-holiday-ice-rink"',
@@ -73,8 +73,9 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         'id="santa-monica-swiss-winter-village"',
         "santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca",
         "current notice limits the weather closure to December 1",
-        'id="santa-monica-holiday-cheer-pier"',
-        "santamonicapier.org/cheeronthepier",
+        'id="burbank-equestfest"',
+        "tournamentofroses.com/event/equestfest",
+        "tournamentofroses.com/equestrians-selected-for-2027-rose-parade",
         'id="anaheim-disneyland-holidays"',
         "disneyland.disney.go.com/events-tours/holidays-at-the-disneyland-resort",
         'id="santa-monica-frost-on-fifth"',
@@ -114,6 +115,10 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "visitlongbeach.com/events/winter-wonderland-at-el-dorado-frontier",
         'id="santa-monica-tree-giveaway-toy-swap"',
         "santamonica.gov/blog/enjoy-a-magical-holiday-season-in-santa-monica",
+        'id="pasadena-bandfest"',
+        "tournamentofroses.com/event/bandfest",
+        'id="los-angeles-grand-park-nyela"',
+        "grandparkla.org/nyela",
         "Best for:",
         "/directory?city=Burbank",
         "/directory?city=Pasadena",
@@ -275,7 +280,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Forty-nine Southern California holiday and winter plans" in response.text
+        assert "Fifty-one Southern California holiday and winter plans" in response.text
 
     image = client.get("/assets/articles/southern-california-september-events-2026.png")
     assert image.status_code == 200
@@ -286,14 +291,13 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 17 · Holiday guide" in response.text
-        assert "Forty-nine Southern California holiday and winter plans, ranked." in response.text
+        assert "Updated December 18 · Holiday guide" in response.text
+        assert "Fifty-one Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "resident tree giveaway and toy swap",
             "Hopscotch",
             "Kidspace Winter Frolic",
             "Las Posadas",
-            "Lyric Chorus",
             "Surf City Artisan Fair",
             "Cruise of Lights",
             "Noon Year's Eve",
@@ -305,6 +309,9 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Long Beach Camerata's December 22 <em>Messiah</em>",
             "Gamble House holiday open house",
             "Kwanzaa celebration",
+            "Equestfest",
+            "Bandfest",
+            "Grand Park NYELA",
             "Marina Lights",
             "Air and Space Center, Pershing Square rink, and NightTales",
             "Has the myth been shattered",
@@ -445,10 +452,9 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     )
     assert general
     for current in (
-        "Forty-nine Southern California holiday and winter plans",
+        "Fifty-one Southern California holiday and winter plans",
         "Hopscotch's new immersive-art space at West Harbor",
         "free December 16-24 Las Posadas",
-        "free December 17 Lyric Chorus winter concert",
         "free December 18-20 and 26-27 Surf City Artisan Fair",
         "December 19-23 Huntington Harbour Cruise of Lights",
         "December 31 Noon Year's Eve party",
@@ -460,8 +466,10 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "December 22 Handel's Messiah",
         "December 26 Gamble House Holiday Open House",
         "December 27 Kwanzaa Celebration",
+        "December 29 Equestfest",
+        "December 29-30 Bandfest",
+        "free December 31 NYELA",
         "Kidspace Winter Frolic through January 10",
-        "remaining free December 17 Holiday Cheer on the Pier program",
         "Holiday Ice Rink at Pershing Square",
         "NightTales",
         "Samuel Oschin Air and Space Center",
@@ -471,7 +479,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Dare Mighty Things archival exhibition",
         "LA Kings Holiday Ice Festival",
         "Aquarium Holidays and Long Beach Ballet's Nutcracker through December 20",
-        "free December 17 Lyric Chorus winter concert",
+        "Classic Car Meet and Holiday Toy Drive on December 19",
+        "free December 20 Ornament Photo Booth and Santa Postcards",
         "Tree Giveaway and Toy Swap on December 19",
         "December 3-30 Peppermint Lounge",
         "Long Beach Playhouse's December 5-20 A Christmas Carol",
