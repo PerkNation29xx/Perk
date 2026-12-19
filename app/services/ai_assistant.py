@@ -780,7 +780,7 @@ def _home_local_guide_context(*, db: Optional[Session]) -> str:
             "- Union, Agnes, Fishwives, Perle, Bone Kettle, Osawa, Panda Inn, and Pez Coastal Kitchen are Pasadena restaurant recommendations, not discount offers unless another promo says so.",
             "",
             "Editorial/review coverage currently surfaced for PerkNation readers:",
-            "- Fashion guide: the final remaining CMC holiday sample sale on December 18, Fashion District shopping, and completed Miami Fashion Week and LA Market Week as season context.",
+            "- Fashion guide: the completed 2026 CMC holiday sample-sale series, Fashion District shopping, and completed Miami Fashion Week and LA Market Week as season context.",
             "- Events coverage: the ranked 51-plan December Southern California guide and all 32 NFL team schedules organized by AFC and NFC, with Chargers, Rams, and 49ers featured.",
             "- Restaurant coverage: current local directory listings, Pasadena restaurant picks, and broader dining discovery.",
             "",
@@ -800,11 +800,11 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
         "category": "Fashion and shopping",
         "city": "Los Angeles, United States, and international",
         "title": "2026 Fashion Week calendar: LA, New York, Miami and the world",
-        "timing": "November 14-December 18, 2026",
+        "timing": "Completed 2026 calendar",
         "route": "/articles/la-fashion-events-2026",
         "details": (
-            "The final remaining public CMC holiday sample sale is December 18. "
-            "Completed Miami Fashion Week, Los Angeles Market Week, New York, London, Milan, and Paris dates remain in the article only as clearly labeled season context."
+            "The announced 2026 CMC holiday sample-sale series concluded December 18. "
+            "Completed Miami Fashion Week, Los Angeles Market Week, New York, London, Milan, and Paris dates remain in the article as clearly labeled season context; readers should check organizers for newly announced public dates."
         ),
     },
 
@@ -812,10 +812,10 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
         "category": "Events, concerts, festivals, arts, sports, and local culture",
         "city": "Southern California",
         "title": "Fifty-one Southern California holiday and winter plans",
-        "timing": "December 18, 2026-April 4, 2027",
+        "timing": "December 19, 2026-April 4, 2027",
         "route": "/articles/southern-california-september-events-2026",
         "details": (
-            "Ranked guide to Olvera Street's free December 16-24 Las Posadas, Huntington Beach's free December 18-20 and 26-27 Surf City Artisan Fair, the December 19-23 Huntington Harbour Cruise of Lights, Pasadena's December 18 Nutcracker! Magical Christmas Ballet, Long Beach's free December 19 Shoreline Yacht Club Boat Parade, Queen Mary gingerbread workshops from December 19-23 and 26-30, Glendale's free Gerald Clarke: Beyond Words exhibition from December 19-April 3, Pasadena's free December 20 First District Holiday Celebration, Long Beach Camerata's December 22 Handel's Messiah, the December 26 Gamble House Holiday Open House, Long Beach's December 27 Kwanzaa Celebration, Burbank's December 29 Equestfest and December 31 Noon Year's Eve party, Pasadena's December 29-30 Bandfest, Grand Park's free December 31 NYELA, Hopscotch's new immersive-art space at West Harbor, December 1-31 Marina Lights, and the free December 20 L.A. County Holiday Celebration with returned-inventory and standby guidance after its announced ticket batches. It also covers the November 12-January 3 Holiday Ice Rink at Pershing Square, Natural History Museum's November 12-January 10 NightTales experience, the newly open Samuel Oschin Air and Space Center, Caltech and JPL's free Dare Mighty Things archival exhibition Tuesdays-Thursdays through December 24, the November 27-January 3 LA Kings Holiday Ice Festival at L.A. LIVE, Aquarium Holidays and Long Beach Ballet's Nutcracker through December 20, the December 3-30 Peppermint Lounge on the Queen Mary, Long Beach Playhouse's December 5-20 A Christmas Carol, Bob Baker's November 28-January 3 Nutcracker, Kidspace Winter Frolic through January 10, A Noise Within's November 28-December 24 A Christmas Carol, Santa Monica's November 5-January 18 Frost on Fifth rink, the free resident Tree Giveaway and Toy Swap plus Classic Car Meet and Holiday Toy Drive on December 19, the free December 20 Ornament Photo Booth and Santa Postcards, the November 20-January 10 L.A. Zoo Lights, and The Broad's free November 21-April 4 Has the myth been shattered exhibition. "
+            "Ranked guide to Olvera Street's free December 16-24 Las Posadas, Huntington Beach's free December 18-20 and 26-27 Surf City Artisan Fair, the December 19-23 Huntington Harbour Cruise of Lights, Burbank's free 24-stop holiday decorating route with resident voting through December 21, Long Beach's free December 19 Shoreline Yacht Club Boat Parade, Queen Mary gingerbread workshops from December 19-23 and 26-30, Glendale's free Gerald Clarke: Beyond Words exhibition from December 19-April 3, Pasadena's free December 20 First District Holiday Celebration, Long Beach Camerata's December 22 Handel's Messiah, the December 26 Gamble House Holiday Open House, Long Beach's December 27 Kwanzaa Celebration, Burbank's December 29 Equestfest and December 31 Noon Year's Eve party, Pasadena's December 29-30 Bandfest, Grand Park's free December 31 NYELA, Hopscotch's new immersive-art space at West Harbor, December 1-31 Marina Lights, and the free December 20 L.A. County Holiday Celebration with returned-inventory and standby guidance after its announced ticket batches. It also covers the November 12-January 3 Holiday Ice Rink at Pershing Square, Natural History Museum's November 12-January 10 NightTales experience, the newly open Samuel Oschin Air and Space Center, Caltech and JPL's free Dare Mighty Things archival exhibition Tuesdays-Thursdays through December 24, the November 27-January 3 LA Kings Holiday Ice Festival at L.A. LIVE, Aquarium Holidays and Long Beach Ballet's Nutcracker through December 20, the December 3-30 Peppermint Lounge on the Queen Mary, Long Beach Playhouse's December 5-20 A Christmas Carol, Bob Baker's November 28-January 3 Nutcracker, Kidspace Winter Frolic through January 10, A Noise Within's November 28-December 24 A Christmas Carol, Santa Monica's November 5-January 18 Frost on Fifth rink, the free resident Tree Giveaway and Toy Swap plus Classic Car Meet and Holiday Toy Drive on December 19, the free December 20 Ornament Photo Booth and Santa Postcards, the November 20-January 10 L.A. Zoo Lights, and The Broad's free November 21-April 4 Has the myth been shattered exhibition. "
             "Also covers Costa Mesa's November 27-January 3 Winter Fest OC; Anaheim's November 13-January 6 Holidays at the Disneyland Resort; Long Beach's November 28-December 30 Winter Wonderland at El Dorado Frontier; Burbank's December 12-January 10 Gilmore Girls Holidays; West Hollywood's December 11-January 3 Winter Ice Rink; Arcadia's November 20-December 27 Enchant Christmas; Descanso Gardens' November 22-January 9 Enchanted Forest of Light; Beverly Hills' long-run Monuments of Stillness sculpture walk and nightly holiday lights; the Lucas Museum; Pasadena's Route 66 exhibition; Santa Monica's Swiss Winter Village, whose city notice lists the closure only for December 1 and publishes Thursday-Sunday hours of 11 a.m.-10 p.m., plus Held in Trust and Portraits: Faces and Waves exhibitions; The Huntington's Laura Aguilar exhibition; the Academy Museum's The Horror Show; and Glendale's Artifacts from an Unborn Empire."
         ),
     },
@@ -904,7 +904,7 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
         "category": "Concerts, coastal art, wellness, movies, markets, and local history",
         "city": "Santa Monica",
         "title": "Santa Monica December 2026 coastal events guide",
-        "timing": "December 18, 2026-March 20, 2027",
+        "timing": "December 19, 2026-March 20, 2027",
         "route": "/articles/santa-monica-august-2026-guide",
         "details": (
             "Eight current plans covering the free December 19 Classic Car Meet and Holiday Toy Drive, Frost on Fifth, the free December 20 Ornament Photo Booth and Santa Postcards, the free resident Tree Giveaway and Toy Swap on December 19, the Held in Trust city-art exhibition, Swiss Winter Village at the Pier, the Portraits: Faces and Waves photography exhibition, and the Pico farmers market."
@@ -2035,10 +2035,9 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_fashion and not any((wants_sports, wants_concerts, wants_restaurants)):
         return "\n".join(
             (
-                "Remaining public dates in the PerkNation 2026 Fashion Week guide:",
-                "- Final CMC holiday sample sale: December 18.",
-                "Choose a CMC sample sale for public shopping access. "
-                "Completed Miami Fashion Week and Completed Los Angeles Market Week, plus New York, London, Milan, and Paris dates, are labeled as season context. Read the rankings, access notes, and official-source links at "
+                "PerkNation's listed 2026 fashion calendar is now complete.",
+                "The final announced CMC holiday sample sale concluded December 18; check CMC directly for a newly announced public date before traveling. "
+                "Completed Miami Fashion Week and Completed Los Angeles Market Week, plus New York, London, Milan, and Paris dates, are labeled as season context. Read the rankings, access notes, and organizer links at "
                 "/articles/la-fashion-events-2026.",
             )
         )
@@ -2054,16 +2053,16 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_burbank and not wants_restaurants:
         return "\n".join(
             (
-                "Current Burbank holiday coverage includes the city's registered December 31 Noon Year's Eve party for ages four to eight and ticketed Gilmore Girls Holidays at Warner Bros. Studio Tour through January 10, closed Christmas Day.",
-                "Open /articles/southern-california-september-events-2026#burbank-noon-years-eve or #burbank-gilmore-girls-holidays for practical guidance, or browse /directory?city=Burbank for 968 local listings.",
+                "Current Burbank holiday coverage includes the city's free 24-stop holiday decorating route with resident voting through December 21, registered December 31 Noon Year's Eve party for ages four to eight, and ticketed Gilmore Girls Holidays at Warner Bros. Studio Tour through January 10, closed Christmas Day.",
+                "Open /articles/southern-california-september-events-2026#burbank-holiday-decorating-route, #burbank-noon-years-eve, or #burbank-gilmore-girls-holidays for practical guidance, or browse /directory?city=Burbank for 968 local listings.",
             )
         )
 
     if wants_pasadena and not wants_restaurants:
         return "\n".join(
             (
-                "The current PerkNation holiday guide includes the December 18 Nutcracker! Magical Christmas Ballet, Caltech and JPL's free Dare Mighty Things archival exhibition Tuesdays-Thursdays through December 24, Kidspace Winter Frolic through January 10, A Noise Within's November 28-December 24 A Christmas Carol, Bob Baker's November 28-January 3 Nutcracker in nearby Sierra Madre, Pasadena Museum of History's Where History Meets the Road Route 66 exhibition, and The Huntington's Laura Aguilar: Day of the Dead exhibition.",
-                "Use the full guide for ranked best-for and practical notes: open /articles/southern-california-september-events-2026#pasadena-magical-christmas-ballet for the 3 and 7 p.m. performances, ticket guidance, parking, and Metro planning; #caltech-jpl-dare-mighty-things for the free public hours and location; #kidspace-winter-frolic for included activities and the sock-skating add-on; #a-christmas-carol-pasadena for the age rule, runtime, and effects advisory; #bob-baker-nutcracker for the long-run marionette production; #pasadena-route-66-exhibition for a flexible history visit; or #laura-aguilar-day-of-the-dead for photography. Browse /directory?city=Pasadena for 563 local listings.",
+                "The current PerkNation holiday guide includes the free December 20 First District Holiday Celebration, Caltech and JPL's free Dare Mighty Things archival exhibition Tuesdays-Thursdays through December 24, Kidspace Winter Frolic through January 10, A Noise Within's November 28-December 24 A Christmas Carol, Bob Baker's November 28-January 3 Nutcracker in nearby Sierra Madre, Pasadena Museum of History's Where History Meets the Road Route 66 exhibition, and The Huntington's Laura Aguilar: Day of the Dead exhibition.",
+                "Use the full guide for ranked best-for and practical notes: open /articles/southern-california-september-events-2026#pasadena-first-district-holiday-celebration for the free neighborhood event; #caltech-jpl-dare-mighty-things for the free public hours and location; #kidspace-winter-frolic for included activities and the sock-skating add-on; #a-christmas-carol-pasadena for the age rule, runtime, and effects advisory; #bob-baker-nutcracker for the long-run marionette production; #pasadena-route-66-exhibition for a flexible history visit; or #laura-aguilar-day-of-the-dead for photography. Browse /directory?city=Pasadena for 563 local listings.",
             )
         )
 

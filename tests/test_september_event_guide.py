@@ -16,7 +16,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Fifty-one Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-18"' in html
+    assert 'dateModified": "2026-12-19"' in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 52))
 
     for expected in (
@@ -39,9 +39,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "surfcityusa.com/event/the-huntington-harbour-philharmonic-committee-cruise-of-lights",
         'id="burbank-noon-years-eve"',
         "burbankca.gov/web/parks-recreation/special-events2",
-        'id="pasadena-magical-christmas-ballet"',
-        "pasadenacivic.visitpasadena.com/events/nutcracker-magical-christmas-ballet",
-        "nutcracker.com/buy-tickets/pasadena-ca",
+        'id="burbank-holiday-decorating-route"',
+        "burbankca.gov/ourburbank",
         'id="long-beach-shoreline-yacht-club-boat-parade"',
         "visitlongbeach.com/blog/long-beach-holiday-parades",
         'id="queen-mary-gingerbread-workshops"',
@@ -291,7 +290,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 18 · Holiday guide" in response.text
+        assert "Updated December 19 · Holiday guide" in response.text
         assert "Fifty-one Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "resident tree giveaway and toy swap",
@@ -301,7 +300,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Surf City Artisan Fair",
             "Cruise of Lights",
             "Noon Year's Eve",
-            "Nutcracker! Magical Christmas Ballet",
+            "free 24-stop holiday decorating route",
             "Shoreline Yacht Club Boat Parade",
             "Queen Mary gingerbread workshops",
             "Gerald Clarke: Beyond Words",
@@ -458,7 +457,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "free December 18-20 and 26-27 Surf City Artisan Fair",
         "December 19-23 Huntington Harbour Cruise of Lights",
         "December 31 Noon Year's Eve party",
-        "December 18 Nutcracker! Magical Christmas Ballet",
+        "free 24-stop holiday decorating route",
         "free December 19 Shoreline Yacht Club Boat Parade",
         "Queen Mary gingerbread workshops",
         "Gerald Clarke: Beyond Words exhibition from December 19-April 3",

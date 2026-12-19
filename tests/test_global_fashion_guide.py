@@ -15,7 +15,7 @@ def test_global_fashion_guide_has_verified_calendar_rankings_and_access_notes() 
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "2026 Fashion Week calendar: LA, New York, Miami and the world" in html
-    assert 'dateModified": "2026-12-12"' in html
+    assert 'dateModified": "2026-12-19"' in html
     assert html.count('class="fashionRankCard') == 8
     assert html.count("<tr><td>") == 6
     for city, dates in (
@@ -32,10 +32,10 @@ def test_global_fashion_guide_has_verified_calendar_rankings_and_access_notes() 
     assert "Concluded October 6" in html
     assert "Concluded October 15; credentialed trade access only" in html
     assert "Concluded October 17" in html
-    assert "is December 18" in html
+    assert "final date concluded December 18" in html
     assert "November 20, plus December" not in html
     assert "November 13 and 20" not in html
-    assert "final free CMC sample-sale Friday on December 18" in html
+    assert "listed 2026 holiday series has concluded" in html
     assert "next public holiday sample sale is December 4" not in html
     assert "credentialed trade access" in html
     assert "Best for:" in html
@@ -45,7 +45,7 @@ def test_global_fashion_guide_has_verified_calendar_rankings_and_access_notes() 
     assert "generated for this guide" not in html.lower()
 
 
-def test_fashion_guide_and_homepage_card_are_live_in_both_themes() -> None:
+def test_fashion_guide_stays_live_while_expired_homepage_card_is_retired() -> None:
     client = TestClient(app)
 
     article = client.get("/articles/la-fashion-events-2026")
@@ -58,11 +58,9 @@ def test_fashion_guide_and_homepage_card_are_live_in_both_themes() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "2026 Fashion Weeks: LA, New York, Miami and the world." in response.text
-        assert "Updated December 12 · Fashion calendar" in response.text
-        assert "completed Miami Fashion Week" in response.text
-        assert "completed LA Market Week" in response.text
-        assert "final remaining public CMC holiday sample sale on December 18" in response.text
+        assert "2026 Fashion Weeks: LA, New York, Miami and the world." not in response.text
+        assert "Updated December 12 · Fashion calendar" not in response.text
+        assert "final remaining public CMC holiday sample sale on December 18" not in response.text
         assert "Follow New York starting September 10" not in response.text
         assert "Copenhagen, Tokyo" not in response.text
         assert _PUBLIC_BUILD_ID in response.text
@@ -76,7 +74,7 @@ def test_fashion_assistant_context_and_questions_cover_global_calendar() -> None
     assert answer
     assert "Completed Los Angeles Market Week" in answer
     assert "Miami" in answer
-    assert "Final CMC holiday sample sale: December 18" in answer
+    assert "final announced CMC holiday sample sale concluded December 18" in answer
     assert "New York Fashion Week: September 10-15" not in answer
     assert "Paris Fashion Week Womenswear: September 28-October 6" not in answer
     assert "/articles/la-fashion-events-2026" in answer
