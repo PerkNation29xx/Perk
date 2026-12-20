@@ -16,7 +16,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Fifty-one Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-19"' in html
+    assert 'dateModified": "2026-12-20"' in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 52))
 
     for expected in (
@@ -41,8 +41,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "burbankca.gov/web/parks-recreation/special-events2",
         'id="burbank-holiday-decorating-route"',
         "burbankca.gov/ourburbank",
-        'id="long-beach-shoreline-yacht-club-boat-parade"',
-        "visitlongbeach.com/blog/long-beach-holiday-parades",
+        'id="pasadena-decorating-places"',
+        "tournamentofroses.com/event/decorating-places",
         'id="queen-mary-gingerbread-workshops"',
         "queenmary.com/seasonal-events",
         'id="glendale-gerald-clarke-beyond-words"',
@@ -112,8 +112,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "lbentertainmentcenter.com/events/lb-nutcracker-2026",
         'id="long-beach-el-dorado-winter-wonderland"',
         "visitlongbeach.com/events/winter-wonderland-at-el-dorado-frontier",
-        'id="santa-monica-tree-giveaway-toy-swap"',
-        "santamonica.gov/blog/enjoy-a-magical-holiday-season-in-santa-monica",
+        'id="anaheim-cookies-with-the-grinch"',
+        "anaheim.net/DocumentCenter/View/7947/Haskett-Branch-Calendar",
         'id="pasadena-bandfest"',
         "tournamentofroses.com/event/bandfest",
         'id="los-angeles-grand-park-nyela"',
@@ -256,6 +256,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "Beverly Hills Menorah Lighting",
         "Stella Cole",
         "Win-tote Wonderland",
+        "Shoreline Yacht Club Boat Parade",
+        "Santa Monica Tree Giveaway and Toy Swap",
     ):
         assert expired not in html
 
@@ -290,10 +292,9 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 19 · Holiday guide" in response.text
+        assert "Updated December 20 · Holiday guide" in response.text
         assert "Fifty-one Southern California holiday and winter plans, ranked." in response.text
         for current in (
-            "resident tree giveaway and toy swap",
             "Hopscotch",
             "Kidspace Winter Frolic",
             "Las Posadas",
@@ -301,7 +302,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Cruise of Lights",
             "Noon Year's Eve",
             "free 24-stop holiday decorating route",
-            "Shoreline Yacht Club Boat Parade",
+            "Decorating Places",
+            "Cookies with the Grinch",
             "Queen Mary gingerbread workshops",
             "Gerald Clarke: Beyond Words",
             "First District celebration",
@@ -318,7 +320,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Aquarium Holidays",
             "L.A. County Holiday Celebration",
             "Dare Mighty Things",
-            "Free Long Beach harbor lights · Dec 19",
+            "Rose Parade float preview · Dec 28-30",
             "Bob Baker",
             "A Christmas Carol",
             "Frost on Fifth",
@@ -454,17 +456,18 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Fifty-one Southern California holiday and winter plans",
         "Hopscotch's new immersive-art space at West Harbor",
         "free December 16-24 Las Posadas",
-        "free December 18-20 and 26-27 Surf City Artisan Fair",
+        "free December 20 and 26-27 Surf City Artisan Fair",
         "December 19-23 Huntington Harbour Cruise of Lights",
         "December 31 Noon Year's Eve party",
         "free 24-stop holiday decorating route",
-        "free December 19 Shoreline Yacht Club Boat Parade",
         "Queen Mary gingerbread workshops",
-        "Gerald Clarke: Beyond Words exhibition from December 19-April 3",
+        "Gerald Clarke: Beyond Words exhibition through April 3",
         "free December 20 First District Holiday Celebration",
         "December 22 Handel's Messiah",
         "December 26 Gamble House Holiday Open House",
         "December 27 Kwanzaa Celebration",
+        "December 28-30 Decorating Places",
+        "December 22 Cookies with the Grinch",
         "December 29 Equestfest",
         "December 29-30 Bandfest",
         "free December 31 NYELA",
@@ -478,9 +481,9 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Dare Mighty Things archival exhibition",
         "LA Kings Holiday Ice Festival",
         "Aquarium Holidays and Long Beach Ballet's Nutcracker through December 20",
-        "Classic Car Meet and Holiday Toy Drive on December 19",
         "free December 20 Ornament Photo Booth and Santa Postcards",
-        "Tree Giveaway and Toy Swap on December 19",
+        "Route 66 centennial endpoint through December 31",
+        "Musique at La Monique on December 23 and 30",
         "December 3-30 Peppermint Lounge",
         "Long Beach Playhouse's December 5-20 A Christmas Carol",
         "Bob Baker's November 28-January 3 Nutcracker",
@@ -678,10 +681,12 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#long-beach-latino-comics-expo" not in long_beach
     assert "Winter in Willmore" not in long_beach
     assert "#winter-in-willmore-long-beach" not in long_beach
-    assert "Shoreline Yacht Club Boat Parade" in long_beach
-    assert "#long-beach-shoreline-yacht-club-boat-parade" in long_beach
+    assert "Shoreline Yacht Club Boat Parade" not in long_beach
+    assert "#long-beach-shoreline-yacht-club-boat-parade" not in long_beach
     assert "gingerbread workshops" in long_beach
     assert "#queen-mary-gingerbread-workshops" in long_beach
+    assert "Camerata's Messiah" in long_beach
+    assert "#long-beach-handels-messiah" in long_beach
     assert "Long Beach Playhouse's A Christmas Carol" in long_beach
     assert "#long-beach-playhouse-christmas-carol" in long_beach
     assert "Cal Heights Neighborhood Tree Lighting" not in long_beach

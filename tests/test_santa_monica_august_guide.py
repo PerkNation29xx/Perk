@@ -15,7 +15,7 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Santa Monica has eight current plans" in html
-    assert 'dateModified": "2026-12-19"' in html
+    assert 'dateModified": "2026-12-20"' in html
     assert "8 ranked plans" in html
     for expected in (
         "Held in Trust",
@@ -27,10 +27,11 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
         "Pico Farmers Market",
         "Frost on Fifth",
         "downtownsm.com/holiday-happenings",
-        "Classic Car Meet and Holiday Toy Drive",
+        "Route 66 Centennial endpoint",
+        "santamonica.com/event/route-66-centennial-celebration",
         "Ornament Photo Booth and Santa Postcards",
-        "Tree Giveaway and Toy Swap",
-        "santamonica.gov/blog/enjoy-a-magical-holiday-season-in-santa-monica",
+        "Musique at La Monique",
+        "santamonica.com/event/musique-at-la-monique",
         "Best for:",
         "/directory?city=Santa%20Monica",
         "/articles/southern-california-september-events-2026",
@@ -69,6 +70,8 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
         "santamonicapier.org/cheeronthepier",
         "Lyric Chorus: Songs of the Season",
         "43xbhyz8p7ej77mj9pd7ddj2x0/202612171100",
+        "Classic Car Meet and Holiday Toy Drive",
+        "Tree Giveaway and Toy Swap",
     ):
         assert expired not in html
 
@@ -103,7 +106,7 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 19 · Santa Monica" in response.text
+        assert "Updated December 20 · Santa Monica" in response.text
         assert "Eight current Santa Monica plans, ranked." in response.text
         assert "Renegade Craft" not in response.text
         assert "Held in Trust" in response.text
@@ -115,13 +118,15 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
         assert "Great Los Angeles Walk" not in response.text
         assert "Frost on Fifth" in response.text
         assert "Candy Cane Drive" not in response.text
-        assert "Classic Car Meet and Holiday Toy Drive" in response.text
+        assert "Route 66 centennial endpoint" in response.text
         assert "Ornament Photo Booth and Santa Postcards" in response.text
+        assert "Musique at La Monique" in response.text
         assert "Holiday Cheer on the Pier" not in response.text
         assert "Lyric Chorus" not in response.text
         assert "Win-tote Wonderland" not in response.text
         assert "Mini Winter Festival and SMC Glass Sale" not in response.text
-        assert "resident tree giveaway and toy swap" in response.text
+        assert "resident tree giveaway and toy swap" not in response.text
+        assert "Classic Car Meet and Holiday Toy Drive" not in response.text
         assert "Holiday Art Fair + Open Studios" not in response.text
         assert "free Downtown tree lighting" not in response.text
         assert "LA Times Food Bowl" not in response.text
@@ -151,13 +156,15 @@ def test_santa_monica_public_answer_is_current_and_scoped() -> None:
     assert "Great Los Angeles Walk" not in answer
     assert "Frost on Fifth" in answer
     assert "Candy Cane Drive" not in answer
-    assert "Classic Car Meet and Holiday Toy Drive" in answer
+    assert "Route 66 Centennial Celebration" in answer
     assert "Ornament Photo Booth and Santa Postcards" in answer
     assert "Holiday Cheer on the Pier" not in answer
     assert "Lyric Chorus" not in answer
     assert "Win-tote Wonderland" not in answer
     assert "Mini Winter Festival and SMC Glass Sale" not in answer
-    assert "Tree Giveaway and Toy Swap" in answer
+    assert "Musique at La Monique" in answer
+    assert "Tree Giveaway and Toy Swap" not in answer
+    assert "Classic Car Meet and Holiday Toy Drive" not in answer
     assert "Holiday Art Fair + Open Studios" not in answer
     assert "free November 22 Downtown tree lighting" not in answer
     assert "Portraits: Faces and Waves" in answer
