@@ -16,7 +16,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Fifty-one Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-20"' in html
+    assert 'dateModified": "2026-12-21"' in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 52))
 
     for expected in (
@@ -47,8 +47,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "queenmary.com/seasonal-events",
         'id="glendale-gerald-clarke-beyond-words"',
         "brandlibrary.org/hyper-socal",
-        'id="pasadena-first-district-holiday-celebration"',
-        "gamblehouse.org/mec-events/d1holiday",
+        'id="anaheim-holiday-bingo"',
+        "anaheim.net/DocumentCenter/View/7947/Haskett-Branch-Calendar",
         'id="long-beach-handels-messiah"',
         "visitlongbeach.com/events/handels-messiah",
         'id="pasadena-gamble-house-holiday-open-house"',
@@ -97,19 +97,19 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "thebroad.org/art/collection-exhibitions/has-myth-been-shattered",
         'id="winter-fest-oc-costa-mesa"',
         "ocfair.com/event/winter-fest-oc-2026",
-        'id="long-beach-playhouse-christmas-carol"',
-        "lbplayhouse.org/event/a-christmas-carol-2026",
+        'id="queen-mary-grinch-screening"',
+        "visitlongbeach.com/blog/queen-mary-christmas",
         'id="burbank-gilmore-girls-holidays"',
         "visitburbank.com/events/gilmore-girls-holidays",
-        'id="aquarium-holidays-long-beach"',
-        "aquariumofpacific.org/events/info/aquarium_holidays",
+        'id="burbank-holly-daze-day-camp"',
+        "burbankca.gov/web/parks-recreation/holly-daze-day-camp",
         'id="west-hollywood-winter-ice-rink"',
         "wehoicerink.com",
         "weho.org/community/recreation-services/ice-rink",
-        'id="la-county-holiday-celebration"',
-        "musiccenter.org/tickets-free-events/tmc-arts/l-a-county-holiday-celebration",
-        'id="long-beach-nutcracker"',
-        "lbentertainmentcenter.com/events/lb-nutcracker-2026",
+        'id="long-beach-morning-knockout"',
+        "visitlongbeach.com/events/the-morning-knockout-at-2nd-pch",
+        'id="santa-monica-place-holiday-performances"',
+        "santamonicaplace.com/events",
         'id="long-beach-el-dorado-winter-wonderland"',
         "visitlongbeach.com/events/winter-wonderland-at-el-dorado-frontier",
         'id="anaheim-cookies-with-the-grinch"',
@@ -258,6 +258,11 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "Win-tote Wonderland",
         "Shoreline Yacht Club Boat Parade",
         "Santa Monica Tree Giveaway and Toy Swap",
+        "First District Holiday Celebration",
+        "Aquarium Holidays",
+        "Long Beach Ballet's <em>Nutcracker</em>",
+        "Long Beach Playhouse's <em>A Christmas Carol</em>",
+        "L.A. County Holiday Celebration",
     ):
         assert expired not in html
 
@@ -292,7 +297,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 20 · Holiday guide" in response.text
+        assert "Updated December 21 · Holiday guide" in response.text
         assert "Fifty-one Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "Hopscotch",
@@ -306,7 +311,11 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Cookies with the Grinch",
             "Queen Mary gingerbread workshops",
             "Gerald Clarke: Beyond Words",
-            "First District celebration",
+            "Holiday Bingo",
+            "Grinch screening",
+            "Santa Monica Place's free music, dance, and carolers",
+            "Morning Knockout",
+            "Holly Daze Day Camp",
             "Long Beach Camerata's December 22 <em>Messiah</em>",
             "Gamble House holiday open house",
             "Kwanzaa celebration",
@@ -317,9 +326,6 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Air and Space Center, Pershing Square rink, and NightTales",
             "Has the myth been shattered",
             "LA Kings Holiday Ice Festival",
-            "Aquarium Holidays",
-            "L.A. County Holiday Celebration",
-            "Dare Mighty Things",
             "Rose Parade float preview · Dec 28-30",
             "Bob Baker",
             "A Christmas Carol",
@@ -327,7 +333,6 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Winter Fest OC",
             "Peppermint Lounge",
             "Winter Wonderland at El Dorado Frontier",
-            "Long Beach Ballet's <em>Nutcracker</em>",
             "Gilmore Girls Holidays",
             "Held in Trust",
             "Enchanted Forest of Light",
@@ -360,6 +365,10 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Boo at the L.A. Zoo",
             "Halloween Horror Nights",
             "Forest Lawn Glendale",
+            "First District celebration",
+            "Aquarium Holidays",
+            "L.A. County Holiday Celebration",
+            "Long Beach Ballet's <em>Nutcracker</em>",
             "Grand Park's final Día de los Muertos",
             "Norton Simon opens its galleries",
             "Adaptive Sports Festival",
@@ -456,13 +465,17 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Fifty-one Southern California holiday and winter plans",
         "Hopscotch's new immersive-art space at West Harbor",
         "free December 16-24 Las Posadas",
-        "free December 20 and 26-27 Surf City Artisan Fair",
-        "December 19-23 Huntington Harbour Cruise of Lights",
+        "free December 26-27 Surf City Artisan Fair",
+        "Huntington Beach's December 19-23 Cruise of Lights",
         "December 31 Noon Year's Eve party",
         "free 24-stop holiday decorating route",
         "Queen Mary gingerbread workshops",
         "Gerald Clarke: Beyond Words exhibition through April 3",
-        "free December 20 First District Holiday Celebration",
+        "free December 21 Holiday Bingo",
+        "December 21 Grinch screening",
+        "free December 21-24 holiday performances",
+        "December 21-22 Morning Knockout workouts",
+        "December 21-24 and 28-31 Holly Daze Day Camp",
         "December 22 Handel's Messiah",
         "December 26 Gamble House Holiday Open House",
         "December 27 Kwanzaa Celebration",
@@ -476,16 +489,11 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "NightTales",
         "Samuel Oschin Air and Space Center",
         "December 1-31 Marina Lights",
-        "free December 20 L.A. County Holiday Celebration",
-        "returned-inventory and standby guidance after its announced ticket batches",
         "Dare Mighty Things archival exhibition",
         "LA Kings Holiday Ice Festival",
-        "Aquarium Holidays and Long Beach Ballet's Nutcracker through December 20",
-        "free December 20 Ornament Photo Booth and Santa Postcards",
         "Route 66 centennial endpoint through December 31",
         "Musique at La Monique on December 23 and 30",
         "December 3-30 Peppermint Lounge",
-        "Long Beach Playhouse's December 5-20 A Christmas Carol",
         "Bob Baker's November 28-January 3 Nutcracker",
         "A Noise Within's November 28-December 24 A Christmas Carol",
         "Frost on Fifth",
@@ -603,6 +611,12 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "International Gem and Jewelry Show",
         "Holiday Look-In-Home Tour",
         "Win-tote Wonderland",
+        "First District Holiday Celebration",
+        "Aquarium Holidays",
+        "L.A. County Holiday Celebration",
+        "Long Beach Ballet's Nutcracker",
+        "Long Beach Playhouse's December 5-20 A Christmas Carol",
+        "Ornament Photo Booth and Santa Postcards",
     ):
         assert expired not in general
 
@@ -619,6 +633,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#burbank-winter-arts-festival" not in burbank
     assert "Gilmore Girls Holidays" in burbank
     assert "#burbank-gilmore-girls-holidays" in burbank
+    assert "Holly Daze Day Camp" in burbank
+    assert "#burbank-holly-daze-day-camp" in burbank
     assert "Noon Year's Eve" in burbank
     assert "#burbank-noon-years-eve" in burbank
     assert "Winter Wine Walk" not in burbank
@@ -687,8 +703,10 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#queen-mary-gingerbread-workshops" in long_beach
     assert "Camerata's Messiah" in long_beach
     assert "#long-beach-handels-messiah" in long_beach
-    assert "Long Beach Playhouse's A Christmas Carol" in long_beach
-    assert "#long-beach-playhouse-christmas-carol" in long_beach
+    assert "Grinch screening" in long_beach
+    assert "#queen-mary-grinch-screening" in long_beach
+    assert "Morning Knockout" in long_beach
+    assert "#long-beach-morning-knockout" in long_beach
     assert "Cal Heights Neighborhood Tree Lighting" not in long_beach
     assert "#cal-heights-neighborhood-tree-lighting" not in long_beach
     assert "Khmer Town Night Market" not in long_beach
