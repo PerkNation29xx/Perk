@@ -15,7 +15,7 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Santa Monica has eight current plans" in html
-    assert 'dateModified": "2026-12-21"' in html
+    assert 'dateModified": "2026-12-22"' in html
     assert "8 ranked plans" in html
     for expected in (
         "Held in Trust",
@@ -29,7 +29,7 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
         "downtownsm.com/holiday-happenings",
         "Route 66 Centennial endpoint",
         "santamonica.com/event/route-66-centennial-celebration",
-        "Santa Monica Place holiday performances",
+        "Santa Monica Place Beach Belles",
         "santamonicaplace.com/events",
         "Musique at La Monique",
         "santamonica.com/event/musique-at-la-monique",
@@ -108,7 +108,7 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 21 · Santa Monica" in response.text
+        assert "Updated December 22 · Santa Monica" in response.text
         assert "Eight current Santa Monica plans, ranked." in response.text
         assert "Renegade Craft" not in response.text
         assert "Held in Trust" in response.text
@@ -121,7 +121,7 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
         assert "Frost on Fifth" in response.text
         assert "Candy Cane Drive" not in response.text
         assert "Route 66 centennial endpoint" in response.text
-        assert "free Santa Monica Place music, dance, and carolers" in response.text
+        assert "free Santa Monica Place Beach Belles" in response.text
         assert "Musique at La Monique" in response.text
         assert "Holiday Cheer on the Pier" not in response.text
         assert "Lyric Chorus" not in response.text
@@ -159,7 +159,7 @@ def test_santa_monica_public_answer_is_current_and_scoped() -> None:
     assert "Frost on Fifth" in answer
     assert "Candy Cane Drive" not in answer
     assert "Route 66 Centennial Celebration" in answer
-    assert "Santa Monica Place offers free holiday music" in answer
+    assert "Santa Monica Place offers free Beach Belles" in answer
     assert "Holiday Cheer on the Pier" not in answer
     assert "Lyric Chorus" not in answer
     assert "Win-tote Wonderland" not in answer

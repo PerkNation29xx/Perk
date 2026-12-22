@@ -16,7 +16,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Fifty-one Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-21"' in html
+    assert 'dateModified": "2026-12-22"' in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 52))
 
     for expected in (
@@ -47,8 +47,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "queenmary.com/seasonal-events",
         'id="glendale-gerald-clarke-beyond-words"',
         "brandlibrary.org/hyper-socal",
-        'id="anaheim-holiday-bingo"',
-        "anaheim.net/DocumentCenter/View/7947/Haskett-Branch-Calendar",
+        'id="aquarium-solstice-sea-star-search"',
+        "aquariumofpacific.org/events/info/solstice_sea_star_search",
         'id="long-beach-handels-messiah"',
         "visitlongbeach.com/events/handels-messiah",
         'id="pasadena-gamble-house-holiday-open-house"',
@@ -97,8 +97,9 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "thebroad.org/art/collection-exhibitions/has-myth-been-shattered",
         'id="winter-fest-oc-costa-mesa"',
         "ocfair.com/event/winter-fest-oc-2026",
-        'id="queen-mary-grinch-screening"',
-        "visitlongbeach.com/blog/queen-mary-christmas",
+        'id="aquarium-night-dive-new-years-eve"',
+        "aquariumofpacific.org/events/info/newyearseve",
+        "tickets.aquariumofpacific.org/webstore/shop/viewItems.aspx",
         'id="burbank-gilmore-girls-holidays"',
         "visitburbank.com/events/gilmore-girls-holidays",
         'id="burbank-holly-daze-day-camp"',
@@ -297,7 +298,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 21 · Holiday guide" in response.text
+        assert "Updated December 22 · Holiday guide" in response.text
         assert "Fifty-one Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "Hopscotch",
@@ -311,12 +312,12 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Cookies with the Grinch",
             "Queen Mary gingerbread workshops",
             "Gerald Clarke: Beyond Words",
-            "Holiday Bingo",
-            "Grinch screening",
-            "Santa Monica Place's free music, dance, and carolers",
+            "Solstice Sea Star Search",
+            "Aquarium Night Dive",
+            "Santa Monica Place's free Beach Belles",
             "Morning Knockout",
             "Holly Daze Day Camp",
-            "Long Beach Camerata's December 22 <em>Messiah</em>",
+            "Long Beach Camerata's <em>Messiah</em>",
             "Gamble House holiday open house",
             "Kwanzaa celebration",
             "Equestfest",
@@ -342,6 +343,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
         ):
             assert current in response.text
         for expired in (
+            "Holiday Bingo",
+            "Grinch screening",
             "Grand Ave Arts",
             "LA Times Food Bowl",
             "Scott Silven",
@@ -471,10 +474,10 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "free 24-stop holiday decorating route",
         "Queen Mary gingerbread workshops",
         "Gerald Clarke: Beyond Words exhibition through April 3",
-        "free December 21 Holiday Bingo",
-        "December 21 Grinch screening",
-        "free December 21-24 holiday performances",
-        "December 21-22 Morning Knockout workouts",
+        "free registered December 22 Solstice Sea Star Search",
+        "adults-only December 31 Night Dive",
+        "free December 22-24 Beach Belles",
+        "final December 22 Morning Knockout workout",
         "December 21-24 and 28-31 Holly Daze Day Camp",
         "December 22 Handel's Messiah",
         "December 26 Gamble House Holiday Open House",
@@ -514,6 +517,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     ):
         assert current in general
     for expired in (
+        "free December 21 Holiday Bingo",
+        "December 21 Grinch screening",
         "Grand Ave Arts",
         "LA Times Food Bowl",
         "Scott Silven",
@@ -703,8 +708,12 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#queen-mary-gingerbread-workshops" in long_beach
     assert "Camerata's Messiah" in long_beach
     assert "#long-beach-handels-messiah" in long_beach
-    assert "Grinch screening" in long_beach
-    assert "#queen-mary-grinch-screening" in long_beach
+    assert "Solstice Sea Star Search" in long_beach
+    assert "#aquarium-solstice-sea-star-search" in long_beach
+    assert "Night Dive" in long_beach
+    assert "#aquarium-night-dive-new-years-eve" in long_beach
+    assert "Grinch screening" not in long_beach
+    assert "#queen-mary-grinch-screening" not in long_beach
     assert "Morning Knockout" in long_beach
     assert "#long-beach-morning-knockout" in long_beach
     assert "Cal Heights Neighborhood Tree Lighting" not in long_beach
