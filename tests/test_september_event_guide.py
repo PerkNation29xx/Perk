@@ -16,7 +16,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Fifty-one Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-22"' in html
+    assert 'dateModified": "2026-12-23"' in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 52))
 
     for expected in (
@@ -47,10 +47,10 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "queenmary.com/seasonal-events",
         'id="glendale-gerald-clarke-beyond-words"',
         "brandlibrary.org/hyper-socal",
-        'id="aquarium-solstice-sea-star-search"',
-        "aquariumofpacific.org/events/info/solstice_sea_star_search",
-        'id="long-beach-handels-messiah"',
-        "visitlongbeach.com/events/handels-messiah",
+        'id="burbank-moonlight-hike"',
+        "burbankca.gov/documents/d/parks-recreation/2026-moonlight-hikes-poster-pdf",
+        'id="los-angeles-ballet-nutcracker"',
+        "losangelesballet.org/2026-2027-season/the-nutcracker",
         'id="pasadena-gamble-house-holiday-open-house"',
         "gamblehouse.org/mec-events/openhousedec",
         'id="long-beach-kwanzaa-celebration"',
@@ -107,14 +107,15 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         'id="west-hollywood-winter-ice-rink"',
         "wehoicerink.com",
         "weho.org/community/recreation-services/ice-rink",
-        'id="long-beach-morning-knockout"',
-        "visitlongbeach.com/events/the-morning-knockout-at-2nd-pch",
+        'id="pasadena-julie-tolentino-and-never-ends"',
+        "fulcrumarts.org/program/julie-tolentino-and-never-ends",
         'id="santa-monica-place-holiday-performances"',
         "santamonicaplace.com/events",
         'id="long-beach-el-dorado-winter-wonderland"',
         "visitlongbeach.com/events/winter-wonderland-at-el-dorado-frontier",
-        'id="anaheim-cookies-with-the-grinch"',
-        "anaheim.net/DocumentCenter/View/7947/Haskett-Branch-Calendar",
+        'id="pasadena-gateway-himalayan-art"',
+        "pacificasiamuseum.usc.edu/whats-on-view",
+        "pacificasiamuseum.usc.edu/visit-us",
         'id="pasadena-bandfest"',
         "tournamentofroses.com/event/bandfest",
         'id="los-angeles-grand-park-nyela"',
@@ -162,7 +163,6 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "Floating Pumpkin Patch",
         "MOLAA Día de los Muertos Festival",
         "Coast Film &amp; Music Festival",
-        "Moonlight Hike",
         "Pasadena Trunk or Treat",
         "Fright Dive",
         "Halloween Skatefest",
@@ -298,7 +298,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 22 · Holiday guide" in response.text
+        assert "Updated December 23 · Holiday guide" in response.text
         assert "Fifty-one Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "Hopscotch",
@@ -309,15 +309,14 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Noon Year's Eve",
             "free 24-stop holiday decorating route",
             "Decorating Places",
-            "Cookies with the Grinch",
             "Queen Mary gingerbread workshops",
-            "Gerald Clarke: Beyond Words",
-            "Solstice Sea Star Search",
             "Aquarium Night Dive",
             "Santa Monica Place's free Beach Belles",
-            "Morning Knockout",
             "Holly Daze Day Camp",
-            "Long Beach Camerata's <em>Messiah</em>",
+            "Burbank's staff-led Moonlight Hike",
+            "Los Angeles Ballet's <em>Nutcracker</em>",
+            "Julie Tolentino installation",
+            "Gateway to Himalayan Art",
             "Gamble House holiday open house",
             "Kwanzaa celebration",
             "Equestfest",
@@ -342,6 +341,13 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Free Olvera Street tradition · Dec 16-24",
         ):
             assert current in response.text
+        for completed in (
+            "Cookies with the Grinch",
+            "Solstice Sea Star Search",
+            "Morning Knockout",
+            "Long Beach Camerata's <em>Messiah</em>",
+        ):
+            assert completed not in response.text
         for expired in (
             "Holiday Bingo",
             "Grinch screening",
@@ -352,7 +358,6 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Fright Fest",
             "Formula DRIFT",
             "Little Pumpkins",
-            "Moonlight Hike",
             "Trunk or Treat",
             "Fright Dive",
             "Skatefest",
@@ -380,7 +385,6 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Nature in Your Neighborhood",
             "Indie Author Day",
             "Self Help Graphics",
-            "USC Pacific Asia Museum",
             "Renegade Craft",
             "Second Sundays",
             "Huntington Beach Oktoberfest",
@@ -474,16 +478,17 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "free 24-stop holiday decorating route",
         "Queen Mary gingerbread workshops",
         "Gerald Clarke: Beyond Words exhibition through April 3",
-        "free registered December 22 Solstice Sea Star Search",
         "adults-only December 31 Night Dive",
         "free December 22-24 Beach Belles",
-        "final December 22 Morning Knockout workout",
         "December 21-24 and 28-31 Holly Daze Day Camp",
-        "December 22 Handel's Messiah",
+        "December 23 Moonlight Hike",
+        "Nutcracker through December 27",
+        "December 26 sensory-friendly matinee",
+        "free Julie Tolentino installation through January 23",
+        "Gateway to Himalayan Art through January 10",
         "December 26 Gamble House Holiday Open House",
         "December 27 Kwanzaa Celebration",
         "December 28-30 Decorating Places",
-        "December 22 Cookies with the Grinch",
         "December 29 Equestfest",
         "December 29-30 Bandfest",
         "free December 31 NYELA",
@@ -553,7 +558,6 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Nature in Your Neighborhood",
         "Indie Author Day",
         "Self Help Graphics",
-        "USC Pacific Asia Museum",
         "Renegade Craft",
         "Second Sundays",
         "Huntington Beach Oktoberfest",
@@ -622,6 +626,10 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Long Beach Ballet's Nutcracker",
         "Long Beach Playhouse's December 5-20 A Christmas Carol",
         "Ornament Photo Booth and Santa Postcards",
+        "Cookies with the Grinch",
+        "Solstice Sea Star Search",
+        "Morning Knockout",
+        "December 22 Handel's Messiah",
     ):
         assert expired not in general
 
@@ -642,6 +650,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#burbank-holly-daze-day-camp" in burbank
     assert "Noon Year's Eve" in burbank
     assert "#burbank-noon-years-eve" in burbank
+    assert "Moonlight Hike" in burbank
+    assert "#burbank-moonlight-hike" in burbank
     assert "Winter Wine Walk" not in burbank
     assert "Holiday in the Park" not in burbank
     assert "#burbank-holiday-in-the-park" not in burbank
@@ -663,6 +673,10 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#pasadena-south-lake-holidayfest" not in pasadena
     assert "Kidspace Winter Frolic" in pasadena
     assert "#kidspace-winter-frolic" in pasadena
+    assert "Julie Tolentino" in pasadena
+    assert "#pasadena-julie-tolentino-and-never-ends" in pasadena
+    assert "Gateway to Himalayan Art" in pasadena
+    assert "#pasadena-gateway-himalayan-art" in pasadena
     assert "La Pintoresca Teen Center Tree Lighting" not in pasadena
     assert "#pasadena-la-pintoresca-tree-lighting" not in pasadena
     assert "Holiday Look-In-Home Tour" not in pasadena
@@ -671,7 +685,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#pasadena-international-gem-jewelry-show" not in pasadena
     assert "Strange Science" not in pasadena
     assert "Second Sundays" not in pasadena
-    assert "USC Pacific Asia Museum" not in pasadena
+    assert "USC Pacific Asia Museum" in pasadena
     assert "Adaptive Sports Festival" not in pasadena
     assert "Bark in the Park" not in pasadena
     assert "Pasadena Fall Festival" not in pasadena
@@ -706,16 +720,16 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#long-beach-shoreline-yacht-club-boat-parade" not in long_beach
     assert "gingerbread workshops" in long_beach
     assert "#queen-mary-gingerbread-workshops" in long_beach
-    assert "Camerata's Messiah" in long_beach
-    assert "#long-beach-handels-messiah" in long_beach
-    assert "Solstice Sea Star Search" in long_beach
-    assert "#aquarium-solstice-sea-star-search" in long_beach
+    assert "Camerata's Messiah" not in long_beach
+    assert "#long-beach-handels-messiah" not in long_beach
+    assert "Solstice Sea Star Search" not in long_beach
+    assert "#aquarium-solstice-sea-star-search" not in long_beach
     assert "Night Dive" in long_beach
     assert "#aquarium-night-dive-new-years-eve" in long_beach
     assert "Grinch screening" not in long_beach
     assert "#queen-mary-grinch-screening" not in long_beach
-    assert "Morning Knockout" in long_beach
-    assert "#long-beach-morning-knockout" in long_beach
+    assert "Morning Knockout" not in long_beach
+    assert "#long-beach-morning-knockout" not in long_beach
     assert "Cal Heights Neighborhood Tree Lighting" not in long_beach
     assert "#cal-heights-neighborhood-tree-lighting" not in long_beach
     assert "Khmer Town Night Market" not in long_beach
