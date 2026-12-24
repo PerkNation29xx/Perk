@@ -16,7 +16,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Fifty-one Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-23"' in html
+    assert 'dateModified": "2026-12-24"' in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 52))
 
     for expected in (
@@ -35,8 +35,10 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "discoverlosangeles.com/things-to-do/the-best-things-to-do-in-la-this-weekend",
         'id="huntington-beach-surf-city-artisan-fair"',
         "surfcityusa.com/event/surf-city-artisan-fair/25065",
-        'id="huntington-harbour-cruise-of-lights"',
-        "surfcityusa.com/event/the-huntington-harbour-philharmonic-committee-cruise-of-lights",
+        'id="san-juan-capistrano-lights"',
+        "missionsjc.com/capistrano-lights",
+        "missionsjc.com/events/month/2026-12",
+        "/directory?q=restaurants&amp;city=Dana%20Point",
         'id="burbank-noon-years-eve"',
         "burbankca.gov/web/parks-recreation/special-events2",
         'id="burbank-holiday-decorating-route"',
@@ -47,8 +49,9 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "queenmary.com/seasonal-events",
         'id="glendale-gerald-clarke-beyond-words"',
         "brandlibrary.org/hyper-socal",
-        'id="burbank-moonlight-hike"',
-        "burbankca.gov/documents/d/parks-recreation/2026-moonlight-hikes-poster-pdf",
+        'id="anaheim-ducks-colorado-avalanche"',
+        "nhl.com/ducks/schedule",
+        "hondacenter.com/hondacenter/plan-your-visit/know-before-you-go",
         'id="los-angeles-ballet-nutcracker"',
         "losangelesballet.org/2026-2027-season/the-nutcracker",
         'id="pasadena-gamble-house-holiday-open-house"',
@@ -71,7 +74,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "4v0naphs6kscmrssg0n2ejrsce/202611041100",
         'id="santa-monica-swiss-winter-village"',
         "santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca",
-        "current notice limits the weather closure to December 1",
+        "Christmas Eve hours of 11 a.m.-6 p.m.",
         'id="burbank-equestfest"',
         "tournamentofroses.com/event/equestfest",
         "tournamentofroses.com/equestrians-selected-for-2027-rose-parade",
@@ -298,14 +301,14 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 23 · Holiday guide" in response.text
+        assert "Updated December 24 · Holiday guide" in response.text
         assert "Fifty-one Southern California holiday and winter plans, ranked." in response.text
         for current in (
             "Hopscotch",
             "Kidspace Winter Frolic",
             "Las Posadas",
             "Surf City Artisan Fair",
-            "Cruise of Lights",
+            "Capistrano Lights",
             "Noon Year's Eve",
             "free 24-stop holiday decorating route",
             "Decorating Places",
@@ -313,7 +316,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Aquarium Night Dive",
             "Santa Monica Place's free Beach Belles",
             "Holly Daze Day Camp",
-            "Burbank's staff-led Moonlight Hike",
+            "Anaheim Ducks vs. Colorado Avalanche",
             "Los Angeles Ballet's <em>Nutcracker</em>",
             "Julie Tolentino installation",
             "Gateway to Himalayan Art",
@@ -338,10 +341,19 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Enchanted Forest of Light",
             "Swiss Winter Village",
             "WeHo Winter Ice Rink",
-            "Free Olvera Street tradition · Dec 16-24",
+            "Free Olvera Street tradition · Dec 24 finale",
         ):
             assert current in response.text
+        guide_html = ARTICLE.read_text(encoding="utf-8")
+        for anchor in re.findall(
+            r'class="homeEventFeature" href="[^"]*/southern-california-september-events-2026#([^"]+)"',
+            response.text,
+        ):
+            assert f'id="{anchor}"' in guide_html
         for completed in (
+            "Moonlight Hike",
+            "Cruise of Lights",
+            "#aquarium-solstice-sea-star-search",
             "Cookies with the Grinch",
             "Solstice Sea Star Search",
             "Morning Knockout",
@@ -473,15 +485,15 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Hopscotch's new immersive-art space at West Harbor",
         "free December 16-24 Las Posadas",
         "free December 26-27 Surf City Artisan Fair",
-        "Huntington Beach's December 19-23 Cruise of Lights",
+        "Capistrano Lights on December 26-27 and 29-30",
         "December 31 Noon Year's Eve party",
         "free 24-stop holiday decorating route",
         "Queen Mary gingerbread workshops",
         "Gerald Clarke: Beyond Words exhibition through April 3",
         "adults-only December 31 Night Dive",
-        "free December 22-24 Beach Belles",
-        "December 21-24 and 28-31 Holly Daze Day Camp",
-        "December 23 Moonlight Hike",
+        "free December 24 Beach Belles",
+        "December 24 and 28-31 Holly Daze Day Camp",
+        "Anaheim Ducks vs. Colorado Avalanche on December 27 at 5 p.m.",
         "Nutcracker through December 27",
         "December 26 sensory-friendly matinee",
         "free Julie Tolentino installation through January 23",
@@ -500,7 +512,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Dare Mighty Things archival exhibition",
         "LA Kings Holiday Ice Festival",
         "Route 66 centennial endpoint through December 31",
-        "Musique at La Monique on December 23 and 30",
+        "Musique at La Monique on December 30",
         "December 3-30 Peppermint Lounge",
         "Bob Baker's November 28-January 3 Nutcracker",
         "A Noise Within's November 28-December 24 A Christmas Carol",
@@ -518,7 +530,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Holidays at the Disneyland Resort",
         "nightly holiday lights",
         "December 11-January 3 Winter Ice Rink",
-        "city notice lists the closure only for December 1",
+        "closes at 6 p.m. on Christmas Eve",
     ):
         assert current in general
     for expired in (
@@ -650,8 +662,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#burbank-holly-daze-day-camp" in burbank
     assert "Noon Year's Eve" in burbank
     assert "#burbank-noon-years-eve" in burbank
-    assert "Moonlight Hike" in burbank
-    assert "#burbank-moonlight-hike" in burbank
+    assert "Moonlight Hike" not in burbank
+    assert "#burbank-moonlight-hike" not in burbank
     assert "Winter Wine Walk" not in burbank
     assert "Holiday in the Park" not in burbank
     assert "#burbank-holiday-in-the-park" not in burbank
@@ -758,8 +770,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#darker-waves-huntington-beach" not in huntington_beach
     assert "Surf City Artisan Fair" in huntington_beach
     assert "#huntington-beach-surf-city-artisan-fair" in huntington_beach
-    assert "Huntington Harbour Cruise of Lights" in huntington_beach
-    assert "#huntington-harbour-cruise-of-lights" in huntington_beach
+    assert "Huntington Harbour Cruise of Lights" not in huntington_beach
+    assert "#huntington-harbour-cruise-of-lights" not in huntington_beach
 
     arcadia = _public_review_live_query_response("What current events are covered in Arcadia?", "home_local_guide")
     assert "Enchant Christmas" in arcadia

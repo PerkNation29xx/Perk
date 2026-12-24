@@ -812,11 +812,11 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
         "category": "Events, concerts, festivals, arts, sports, and local culture",
         "city": "Southern California",
         "title": "Fifty-one Southern California holiday and winter plans",
-        "timing": "December 23, 2026-April 4, 2027",
+        "timing": "December 24, 2026-April 4, 2027",
         "route": "/articles/southern-california-september-events-2026",
         "details": (
-            "Ranked guide to Olvera Street's free December 16-24 Las Posadas, Burbank's December 23 Moonlight Hike plus December 21-24 and 28-31 Holly Daze Day Camp and free 24-stop holiday decorating route, Santa Monica Place's free December 22-24 Beach Belles, Musique at La Monique on December 23 and 30, Huntington Beach's December 19-23 Cruise of Lights and free December 26-27 Surf City Artisan Fair, Queen Mary gingerbread workshops through December 23 and again December 26-30, Los Angeles Ballet's Nutcracker through December 27 with a December 26 sensory-friendly matinee, Fulcrum Arts' free Julie Tolentino installation through January 23, USC Pacific Asia Museum's Gateway to Himalayan Art through January 10, the Aquarium's adults-only December 31 Night Dive, Glendale's free Gerald Clarke: Beyond Words exhibition through April 3, the December 26 Gamble House Holiday Open House, Long Beach's December 27 Kwanzaa Celebration, Pasadena's December 28-30 Decorating Places and December 29-30 Bandfest, Burbank's December 29 Equestfest and December 31 Noon Year's Eve party, Grand Park's free December 31 NYELA, Hopscotch's new immersive-art space at West Harbor, and December 1-31 Marina Lights. It also covers the November 12-January 3 Holiday Ice Rink at Pershing Square, Natural History Museum's November 12-January 10 NightTales experience, the newly open Samuel Oschin Air and Space Center, Caltech and JPL's free Dare Mighty Things archival exhibition Tuesdays-Thursdays through December 24, the November 27-January 3 LA Kings Holiday Ice Festival at L.A. LIVE, the December 3-30 Peppermint Lounge on the Queen Mary, Bob Baker's November 28-January 3 Nutcracker, Kidspace Winter Frolic through January 10, A Noise Within's November 28-December 24 A Christmas Carol, Santa Monica's November 5-January 18 Frost on Fifth rink, the Route 66 centennial endpoint through December 31, the November 20-January 10 L.A. Zoo Lights, and The Broad's free November 21-April 4 Has the myth been shattered exhibition. "
-            "Also covers Costa Mesa's November 27-January 3 Winter Fest OC; Anaheim's November 13-January 6 Holidays at the Disneyland Resort; Long Beach's November 28-December 30 Winter Wonderland at El Dorado Frontier; Burbank's December 12-January 10 Gilmore Girls Holidays; West Hollywood's December 11-January 3 Winter Ice Rink; Arcadia's November 20-December 27 Enchant Christmas; Descanso Gardens' November 22-January 9 Enchanted Forest of Light; Beverly Hills' long-run Monuments of Stillness sculpture walk and nightly holiday lights; the Lucas Museum; Pasadena's Route 66 exhibition; Santa Monica's Swiss Winter Village, whose city notice lists the closure only for December 1 and publishes Thursday-Sunday hours of 11 a.m.-10 p.m., plus Held in Trust and Portraits: Faces and Waves exhibitions; The Huntington's Laura Aguilar exhibition; the Academy Museum's The Horror Show; and Glendale's Artifacts from an Unborn Empire."
+            "Ranked guide to Olvera Street's free December 16-24 Las Posadas, Burbank's December 24 and 28-31 Holly Daze Day Camp and free 24-stop holiday decorating route, Santa Monica Place's free December 24 Beach Belles, Musique at La Monique on December 30, the free December 26-27 Surf City Artisan Fair, Capistrano Lights on December 26-27 and 29-30, Anaheim Ducks vs. Colorado Avalanche on December 27 at 5 p.m., Queen Mary gingerbread workshops December 26-30, Los Angeles Ballet's Nutcracker through December 27 with a December 26 sensory-friendly matinee, Fulcrum Arts' free Julie Tolentino installation through January 23, USC Pacific Asia Museum's Gateway to Himalayan Art through January 10, the Aquarium's adults-only December 31 Night Dive, Glendale's free Gerald Clarke: Beyond Words exhibition through April 3, the December 26 Gamble House Holiday Open House, Long Beach's December 27 Kwanzaa Celebration, Pasadena's December 28-30 Decorating Places and December 29-30 Bandfest, Burbank's December 29 Equestfest and December 31 Noon Year's Eve party, Grand Park's free December 31 NYELA, Hopscotch's new immersive-art space at West Harbor, and December 1-31 Marina Lights. It also covers the November 12-January 3 Holiday Ice Rink at Pershing Square, Natural History Museum's November 12-January 10 NightTales experience, the newly open Samuel Oschin Air and Space Center, Caltech and JPL's free Dare Mighty Things archival exhibition Tuesdays-Thursdays through December 24, the November 27-January 3 LA Kings Holiday Ice Festival at L.A. LIVE, the December 3-30 Peppermint Lounge on the Queen Mary, Bob Baker's November 28-January 3 Nutcracker, Kidspace Winter Frolic through January 10, A Noise Within's November 28-December 24 A Christmas Carol, Santa Monica's November 5-January 18 Frost on Fifth rink, the Route 66 centennial endpoint through December 31, the November 20-January 10 L.A. Zoo Lights, and The Broad's free November 21-April 4 Has the myth been shattered exhibition. "
+            "Also covers Costa Mesa's November 27-January 3 Winter Fest OC; Anaheim's November 13-January 6 Holidays at the Disneyland Resort; Long Beach's November 28-December 30 Winter Wonderland at El Dorado Frontier; Burbank's December 12-January 10 Gilmore Girls Holidays; West Hollywood's December 11-January 3 Winter Ice Rink; Arcadia's November 20-December 27 Enchant Christmas; Descanso Gardens' November 22-January 9 Enchanted Forest of Light; Beverly Hills' long-run Monuments of Stillness sculpture walk and nightly holiday lights; the Lucas Museum; Pasadena's Route 66 exhibition; Santa Monica's Swiss Winter Village, which closes at 6 p.m. on Christmas Eve, plus Held in Trust and Portraits: Faces and Waves exhibitions; The Huntington's Laura Aguilar exhibition; the Academy Museum's The Horror Show; and Glendale's Artifacts from an Unborn Empire."
         ),
     },
 
@@ -904,10 +904,10 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
         "category": "Concerts, coastal art, wellness, movies, markets, and local history",
         "city": "Santa Monica",
         "title": "Santa Monica December 2026 coastal events guide",
-        "timing": "December 23, 2026-March 20, 2027",
+        "timing": "December 24, 2026-March 20, 2027",
         "route": "/articles/santa-monica-august-2026-guide",
         "details": (
-            "Eight current plans covering the Route 66 centennial endpoint through December 31, Frost on Fifth, free Santa Monica Place Beach Belles December 22-24, Musique at La Monique on December 23 and 30, the Held in Trust city-art exhibition, Swiss Winter Village at the Pier, the Portraits: Faces and Waves photography exhibition after the Beach House reopens January 4, and the Pico farmers market after its December 26 closure."
+            "Eight current plans covering the Route 66 centennial endpoint through December 31, Frost on Fifth, free Santa Monica Place Beach Belles on December 24, Musique at La Monique on December 30, the Held in Trust city-art exhibition, Swiss Winter Village at the Pier, the Portraits: Faces and Waves photography exhibition after the Beach House reopens January 4, and the Pico farmers market after its December 26 closure."
         ),
     },
     {
@@ -1953,7 +1953,7 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     wants_burbank = _contains_any(text, ("burbank", "burbank film festival"))
     wants_glendale = _contains_any(text, ("glendale", "deukmejian", "brand park"))
     wants_arcadia = _contains_any(text, ("arcadia", "626 night market", "santa anita", "arboretum"))
-    wants_orange_county = _contains_any(text, ("orange county", "anaheim", "irvine", "santa ana", "dana point", "costa mesa", "san clemente", "oc fair", "sea country festival", "corn festival", "thefitexpo"))
+    wants_orange_county = _contains_any(text, ("orange county", "anaheim", "irvine", "santa ana", "dana point", "san juan capistrano", "capistrano lights", "costa mesa", "san clemente", "oc fair", "sea country festival", "corn festival", "thefitexpo"))
     wants_santa_monica = _contains_any(text, ("santa monica", "wellness & waves", "art on ocean", "ocean way festival"))
     wants_laguna_beach = _contains_any(text, ("laguna beach", "pageant of the masters", "sawdust", "passport to the arts", "laguna art museum"))
     wants_long_beach = _contains_any(text, ("long beach", "stroll & savor", "taste of downtown", "jazz on the bay", "new blues festival"))
@@ -1985,8 +1985,8 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
         return "\n".join(
             (
                 "PerkNation's Labor Day Orange County event coverage concluded on September 6 and is no longer presented as current.",
-                "Current Orange County coverage includes Huntington Beach's final December 23 Cruise of Lights and free December 26-27 Surf City Artisan Fair, Costa Mesa's Winter Fest OC through January 3, and Holidays at the Disneyland Resort through January 6.",
-                "Open /articles/southern-california-september-events-2026#huntington-beach-surf-city-artisan-fair, /articles/southern-california-september-events-2026#huntington-harbour-cruise-of-lights, /articles/southern-california-september-events-2026#winter-fest-oc-costa-mesa, or /articles/southern-california-september-events-2026#anaheim-disneyland-holidays for practical guidance; browse the live directory for Anaheim, Huntington Beach, Orange, Costa Mesa, and other Orange County cities.",
+                "Current Orange County coverage includes Capistrano Lights on December 26-27 and 29-30, Anaheim Ducks vs. Colorado Avalanche on December 27 at 5 p.m., Huntington Beach's free December 26-27 Surf City Artisan Fair, Costa Mesa's Winter Fest OC through January 3, and Holidays at the Disneyland Resort through January 6.",
+                "Open /articles/southern-california-september-events-2026#huntington-beach-surf-city-artisan-fair, /articles/southern-california-september-events-2026#san-juan-capistrano-lights, /articles/southern-california-september-events-2026#anaheim-ducks-colorado-avalanche, /articles/southern-california-september-events-2026#winter-fest-oc-costa-mesa, or /articles/southern-california-september-events-2026#anaheim-disneyland-holidays for practical guidance; browse the live directory for Anaheim, Huntington Beach, Orange, Costa Mesa, and other Orange County cities.",
             )
         )
 
@@ -1994,15 +1994,15 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
         return "\n".join(
             (
                 "PerkNation's late-August Huntington Beach guide and 2026 Oktoberfest coverage have concluded and are no longer presented as current.",
-                "Current holiday coverage includes the ticketed Huntington Harbour Cruise of Lights through December 23 and the free Surf City Artisan Fair at Pier Plaza on December 26-27.",
-                "Open /articles/southern-california-september-events-2026#huntington-beach-surf-city-artisan-fair or #huntington-harbour-cruise-of-lights for dates, prices, best-for notes, weather and parking guidance, official sources, and links into 43 Huntington Beach listings.",
+                "Current holiday coverage includes the free Surf City Artisan Fair at Pier Plaza on December 26-27.",
+                "Open /articles/southern-california-september-events-2026#huntington-beach-surf-city-artisan-fair for dates, best-for notes, weather and parking guidance, official sources, and links into 43 Huntington Beach listings.",
             )
         )
 
     if wants_long_beach:
         return "\n".join(
             (
-                "The current PerkNation holiday guide includes Queen Mary gingerbread workshops through December 23 and again December 26-30, the December 27 Kwanzaa celebration, the Peppermint Lounge on selected dates through December 30, Winter Wonderland at El Dorado Frontier through December 30, and the Aquarium's adults-only December 31 Night Dive.",
+                "The current PerkNation holiday guide includes Queen Mary gingerbread workshops December 26-30, the December 27 Kwanzaa celebration, the Peppermint Lounge on selected dates through December 30, Winter Wonderland at El Dorado Frontier through December 30, and the Aquarium's adults-only December 31 Night Dive.",
                 "Gingerbread workshops include supplies, hot chocolate, and music; Peppermint Lounge is 21 and older; El Dorado Frontier is a ticketed train-and-lights outing; and Night Dive is an advance-purchase event for ages 18 and older.",
                 "Open /articles/southern-california-september-events-2026#queen-mary-gingerbread-workshops, #long-beach-kwanzaa-celebration, #long-beach-peppermint-lounge, #long-beach-el-dorado-winter-wonderland, or #aquarium-night-dive-new-years-eve for official-source and practical guidance; each includes links into 208 Long Beach listings.",
                 "For retrospective festival coverage, /articles/vans-warped-tour-long-beach-2026 includes official videos, emerging-artist portraits, and local waterfront context.",
@@ -2023,10 +2023,10 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
                 "The current PerkNation Santa Monica guide ranks eight December and flexible long-run plans:",
                 "- Frost on Fifth runs November 5-January 18 at Fifth Street and Arizona Avenue, with weekday afternoon-evening hours and noon openings on weekends and holidays; reserve a dated skating ticket.",
                 "- The Route 66 Centennial Celebration continues through December 31 at Santa Monica's western terminus and End of the Trail sign, making it a flexible self-guided history and photo stop.",
-                "- Santa Monica Place offers free Beach Belles dance performances December 22-23 from 3-6 p.m. and December 24 from noon-4 p.m.; the December 21 music and caroler programs have ended, and Santa photos are a separate offering.",
-                "- Musique at La Monique offers live jazz with dinner, cocktails, and wine on December 23 and 30 from 7-9:30 p.m.; confirm the selected date and restaurant terms before traveling.",
+                "- Santa Monica Place offers free Beach Belles dance performances on December 24 at noon, 1 p.m., 3 p.m., and 4 p.m. at Center Plaza. Santa photos are a separate offering.",
+                "- Musique at La Monique offers live jazz with dinner, cocktails, and wine on December 30 from 7-9:30 p.m.; confirm the selected date and restaurant terms before traveling.",
                 "- Held in Trust brings 16 Southern California artists from the city's Art Bank Collection together through March 20, Wednesday-Saturday from 11 a.m.-5 p.m., except city holidays.",
-                "- Swiss Winter Village runs at the Pier from November 18-January 3 with more than 60 chalets, seasonal food, local creations, and an ice rink; the city's current notice lists the closure only for December 1 and publishes Thursday hours of 11 a.m.-10 p.m., but recheck operating status before traveling.",
+                "- Swiss Winter Village runs at the Pier from November 18-January 3 with more than 60 chalets, seasonal food, local creations, and an ice rink; Christmas Eve hours are 11 a.m.-6 p.m. Check operating status before traveling.",
                 "- The free Portraits: Faces and Waves exhibition resumes after the Beach House reopens January 4, while the Pico farmers market remains a repeatable Saturday morning option except for the December 26 closure.",
                 "Open /articles/santa-monica-august-2026-guide for rankings, best-for notes, transit, official sources, and directory links.",
             )
@@ -2053,8 +2053,8 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_burbank and not wants_restaurants:
         return "\n".join(
             (
-                "Current Burbank holiday coverage includes the December 23 staff-led Moonlight Hike at Stough Canyon, Holly Daze Day Camp December 21-24 and 28-31, the city's free 24-stop holiday decorating route after resident voting closed, the registered December 31 Noon Year's Eve party for ages four to eight, and ticketed Gilmore Girls Holidays at Warner Bros. Studio Tour through January 10, closed Christmas Day.",
-                "Call the Nature Center for the hike time and same-day weather or safety status. Open /articles/southern-california-september-events-2026#burbank-moonlight-hike, #burbank-holly-daze-day-camp, #burbank-holiday-decorating-route, #burbank-noon-years-eve, or #burbank-gilmore-girls-holidays for practical guidance, or browse /directory?city=Burbank for 968 local listings.",
+                "Current Burbank holiday coverage includes Holly Daze Day Camp December 24 and 28-31, the city's free 24-stop holiday decorating route after resident voting closed, the registered December 31 Noon Year's Eve party for ages four to eight, and ticketed Gilmore Girls Holidays at Warner Bros. Studio Tour through January 10, closed Christmas Day.",
+                "Open /articles/southern-california-september-events-2026#burbank-holly-daze-day-camp, #burbank-holiday-decorating-route, #burbank-noon-years-eve, or #burbank-gilmore-girls-holidays for practical guidance, or browse /directory?city=Burbank for 968 local listings.",
             )
         )
 
