@@ -16,7 +16,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Fifty-one Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-24"' in html
+    assert 'dateModified": "2026-12-25"' in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 52))
 
     for expected in (
@@ -30,9 +30,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "westharborla.com/happenings/hopscotch-opening-night",
         'id="la-kings-holiday-ice-festival"',
         "lalive.com/events/detail/holiday-ice-26-27",
-        'id="olvera-street-las-posadas"',
-        "olveraevents.com/olvera-street-las-posadas",
-        "discoverlosangeles.com/things-to-do/the-best-things-to-do-in-la-this-weekend",
+        'id="arcadia-santa-anita-opening-day"',
+        "santaanita.com/event/entertainment/opening-day",
         'id="huntington-beach-surf-city-artisan-fair"',
         "surfcityusa.com/event/surf-city-artisan-fair/25065",
         'id="san-juan-capistrano-lights"',
@@ -66,15 +65,15 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "bobbakermarionettetheater.com/around-town/nutcracker-sierra-madre-playhouse-2026",
         'id="kidspace-winter-frolic"',
         "kidspacemuseum.org/event/winter-frolic-5",
-        'id="a-christmas-carol-pasadena"',
-        "anoisewithin.org/play/a-christmas-carol-5",
+        'id="los-angeles-macy-gray-blue-note"',
+        "bluenotejazz.com/la/tm-event/macy-gray-8",
         'id="nhm-nighttales"',
         "nhm.org/calendar/nighttales-museum-experience",
         'id="santa-monica-held-in-trust"',
         "4v0naphs6kscmrssg0n2ejrsce/202611041100",
         'id="santa-monica-swiss-winter-village"',
         "santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca",
-        "Christmas Eve hours of 11 a.m.-6 p.m.",
+        "Christmas Day hours of 3-9 p.m.",
         'id="burbank-equestfest"',
         "tournamentofroses.com/event/equestfest",
         "tournamentofroses.com/equestrians-selected-for-2027-rose-parade",
@@ -86,9 +85,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "beverlyhills.org/1839/Carole-Feurerman-Monuments-of-Stillness",
         'id="beverly-hills-holiday-lights-craft-fair"',
         "beverlyhills.org/1682/Citywide-Holiday-Festivities",
-        'id="caltech-jpl-dare-mighty-things"',
-        "library.caltech.edu/archives/exhibits/dare-mighty-things",
-        "caltech.edu/campus-life-events/calendar/caltech-jpl-archival-exhibition",
+        'id="pasadena-floatfest"',
+        "tournamentofroses.com/event/floatfest-a-rose-parade-showcase",
         'id="descanso-enchanted-forest-of-light"',
         "descansogardens.org/enchanted",
         'id="enchant-christmas-arcadia"',
@@ -112,8 +110,9 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "weho.org/community/recreation-services/ice-rink",
         'id="pasadena-julie-tolentino-and-never-ends"',
         "fulcrumarts.org/program/julie-tolentino-and-never-ends",
-        'id="santa-monica-place-holiday-performances"',
-        "santamonicaplace.com/events",
+        'id="santa-monica-creating-route-66"',
+        "santamonicahistory.org/exhibitions/creating-route-66",
+        "santamonicahistory.org/visit",
         'id="long-beach-el-dorado-winter-wonderland"',
         "visitlongbeach.com/events/winter-wonderland-at-el-dorado-frontier",
         'id="pasadena-gateway-himalayan-art"',
@@ -131,6 +130,10 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         assert expected in html
 
     for expired in (
+        "Las Posadas",
+        "Beach Belles",
+        "Dare Mighty Things",
+        "a-christmas-carol-pasadena",
         "Grand Ave Arts: All Access in Los Angeles",
         "LA Times Food Bowl in Santa Monica",
         "Spider Pavilion",
@@ -301,12 +304,17 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 24 · Holiday guide" in response.text
+        assert "Updated December 25 · Holiday guide" in response.text
         assert "Fifty-one Southern California holiday and winter plans, ranked." in response.text
+        assert "#arcadia-santa-anita-opening-day" in response.text
+        assert "Las Posadas" not in response.text
+        assert "Beach Belles" not in response.text
+        assert "A Christmas Carol" not in response.text
         for current in (
             "Hopscotch",
             "Kidspace Winter Frolic",
-            "Las Posadas",
+            "Santa Anita Park Opening Day",
+            "Macy Gray at Blue Note",
             "Surf City Artisan Fair",
             "Capistrano Lights",
             "Noon Year's Eve",
@@ -314,7 +322,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Decorating Places",
             "Queen Mary gingerbread workshops",
             "Aquarium Night Dive",
-            "Santa Monica Place's free Beach Belles",
+            "Creating Route 66",
             "Holly Daze Day Camp",
             "Anaheim Ducks vs. Colorado Avalanche",
             "Los Angeles Ballet's <em>Nutcracker</em>",
@@ -331,7 +339,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "LA Kings Holiday Ice Festival",
             "Rose Parade float preview · Dec 28-30",
             "Bob Baker",
-            "A Christmas Carol",
+            "Floatfest",
             "Frost on Fifth",
             "Winter Fest OC",
             "Peppermint Lounge",
@@ -341,7 +349,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Enchanted Forest of Light",
             "Swiss Winter Village",
             "WeHo Winter Ice Rink",
-            "Free Olvera Street tradition · Dec 24 finale",
+            "Arcadia season opener · Dec 26",
         ):
             assert current in response.text
         guide_html = ARTICLE.read_text(encoding="utf-8")
@@ -483,7 +491,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     for current in (
         "Fifty-one Southern California holiday and winter plans",
         "Hopscotch's new immersive-art space at West Harbor",
-        "free December 16-24 Las Posadas",
+        "Santa Anita Park Opening Day in Arcadia on December 26",
         "free December 26-27 Surf City Artisan Fair",
         "Capistrano Lights on December 26-27 and 29-30",
         "December 31 Noon Year's Eve party",
@@ -491,8 +499,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Queen Mary gingerbread workshops",
         "Gerald Clarke: Beyond Words exhibition through April 3",
         "adults-only December 31 Night Dive",
-        "free December 24 Beach Belles",
-        "December 24 and 28-31 Holly Daze Day Camp",
+        "Creating Route 66 at Santa Monica History Museum after it reopens January 2",
+        "December 28-31 Holly Daze Day Camp",
         "Anaheim Ducks vs. Colorado Avalanche on December 27 at 5 p.m.",
         "Nutcracker through December 27",
         "December 26 sensory-friendly matinee",
@@ -509,13 +517,13 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "NightTales",
         "Samuel Oschin Air and Space Center",
         "December 1-31 Marina Lights",
-        "Dare Mighty Things archival exhibition",
+        "January 1-3 Floatfest",
         "LA Kings Holiday Ice Festival",
         "Route 66 centennial endpoint through December 31",
         "Musique at La Monique on December 30",
         "December 3-30 Peppermint Lounge",
         "Bob Baker's November 28-January 3 Nutcracker",
-        "A Noise Within's November 28-December 24 A Christmas Carol",
+        "Macy Gray at Blue Note Los Angeles on December 26-27",
         "Frost on Fifth",
         "L.A. Zoo Lights",
         "Has the myth been shattered",
@@ -530,10 +538,14 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Holidays at the Disneyland Resort",
         "nightly holiday lights",
         "December 11-January 3 Winter Ice Rink",
-        "closes at 6 p.m. on Christmas Eve",
+        "lists Christmas Day hours of 3-9 p.m.",
     ):
         assert current in general
     for expired in (
+        "Las Posadas",
+        "Beach Belles",
+        "Dare Mighty Things",
+        "A Noise Within",
         "free December 21 Holiday Bingo",
         "December 21 Grinch screening",
         "Grand Ave Arts",
@@ -675,8 +687,11 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     pasadena = _public_review_live_query_response("What current events are covered in Pasadena?", "home_local_guide")
     assert "Old Pasadena Holiday Passport" not in pasadena
     assert "#old-pasadena-holiday-passport" not in pasadena
-    assert "A Christmas Carol" in pasadena
-    assert "#a-christmas-carol-pasadena" in pasadena
+    assert "January 1-3 Floatfest" in pasadena
+    assert "#pasadena-floatfest" in pasadena
+    assert "A Christmas Carol" not in pasadena
+    assert "Dare Mighty Things" not in pasadena
+    assert "#a-christmas-carol-pasadena" not in pasadena
     assert "Bob Baker" in pasadena
     assert "#bob-baker-nutcracker" in pasadena
     assert "Mayor's Holiday Tree Lighting" not in pasadena
@@ -774,6 +789,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#huntington-harbour-cruise-of-lights" not in huntington_beach
 
     arcadia = _public_review_live_query_response("What current events are covered in Arcadia?", "home_local_guide")
+    assert "Santa Anita Park Opening Day on December 26" in arcadia
+    assert "#arcadia-santa-anita-opening-day" in arcadia
     assert "Enchant Christmas" in arcadia
     assert "#enchant-christmas-arcadia" in arcadia
     assert "December 3 Tree Lighting" not in arcadia
