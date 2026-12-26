@@ -15,12 +15,21 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "southern
 def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Fifty-one Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-25"' in html
-    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 52))
+    assert "Fifty-five Southern California holiday and winter plans" in html
+    assert 'dateModified": "2026-12-26"' in html
+    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 56))
 
     for expected in (
         'id="pershing-square-holiday-ice-rink"',
+        'id="glendale-california-visionaries"',
+        "museum.forestlawn.com/pages/california-visionaries",
+        'id="pasadena-manet-norton-simon"',
+        "nortonsimon.org/about/press/news-archive-2026/making-history-manets-execution",
+        'id="long-beach-queen-mary-nye-masquerade"',
+        "queenmary.com/new-years-eve-celebrations.htm",
+        'id="los-angeles-art-show-2027"',
+        "laconventioncenter.com/events/detail/la-art-show-2027",
+        'href="/articles/santa-monica-august-2026-guide#santa-monica-farmers-markets"',
         "holidayicerinkdowntownla.com/ice-skating-downtown-la",
         'id="samuel-oschin-air-space-center"',
         "californiasciencecenter.org/visit/get-reservations-tickets",
@@ -73,7 +82,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "4v0naphs6kscmrssg0n2ejrsce/202611041100",
         'id="santa-monica-swiss-winter-village"',
         "santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca",
-        "Christmas Day hours of 3-9 p.m.",
+        "weekends 11 a.m.-10 p.m.",
         'id="burbank-equestfest"',
         "tournamentofroses.com/event/equestfest",
         "tournamentofroses.com/equestrians-selected-for-2027-rose-parade",
@@ -293,7 +302,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Fifty-one Southern California holiday and winter plans" in response.text
+        assert "Fifty-five Southern California holiday and winter plans" in response.text
 
     image = client.get("/assets/articles/southern-california-september-events-2026.png")
     assert image.status_code == 200
@@ -304,9 +313,15 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 25 · Holiday guide" in response.text
-        assert "Fifty-one Southern California holiday and winter plans, ranked." in response.text
-        assert "#arcadia-santa-anita-opening-day" in response.text
+        assert "Updated December 26 · Holiday guide" in response.text
+        assert "Fifty-five Southern California holiday and winter plans, ranked." in response.text
+        assert re.search(
+            r'href="(?:/white)?/articles/southern-california-september-events-2026'
+            r'#long-beach-queen-mary-nye-masquerade"[^>]*>\s*<img[^>]+>\s*'
+            r'<span><small>Long Beach masquerade',
+            response.text,
+        )
+        assert "Christmas Day picks" not in response.text
         assert "Las Posadas" not in response.text
         assert "Beach Belles" not in response.text
         assert "A Christmas Carol" not in response.text
@@ -349,7 +364,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Enchanted Forest of Light",
             "Swiss Winter Village",
             "WeHo Winter Ice Rink",
-            "Arcadia season opener · Dec 26",
+            "Long Beach masquerade · Dec 31",
         ):
             assert current in response.text
         guide_html = ARTICLE.read_text(encoding="utf-8")
@@ -489,7 +504,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     )
     assert general
     for current in (
-        "Fifty-one Southern California holiday and winter plans",
+        "Fifty-five Southern California holiday and winter plans",
         "Hopscotch's new immersive-art space at West Harbor",
         "Santa Anita Park Opening Day in Arcadia on December 26",
         "free December 26-27 Surf City Artisan Fair",
@@ -538,7 +553,11 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Holidays at the Disneyland Resort",
         "nightly holiday lights",
         "December 11-January 3 Winter Ice Rink",
-        "lists Christmas Day hours of 3-9 p.m.",
+        "with 11 a.m.-10 p.m. weekend hours",
+        "California Visionaries exhibition through February 7",
+        "Manet exhibition at the Norton Simon Museum through March 1",
+        "Queen Mary Masquerade on December 31",
+        "January 6-10 LA Art Show",
     ):
         assert current in general
     for expired in (
@@ -575,7 +594,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "December 7 downtown tree lighting",
         "December 7 Menorah Lighting",
         "Grand Park's final November 2 Día de los Muertos",
-        "Norton Simon",
+        "Norton Simon Museum Free First Friday",
         "Adaptive Sports Festival",
         "Corita Day Festival",
         "Community Cleanup Day",

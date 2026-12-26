@@ -781,7 +781,7 @@ def _home_local_guide_context(*, db: Optional[Session]) -> str:
             "",
             "Editorial/review coverage currently surfaced for PerkNation readers:",
             "- Fashion guide: the completed 2026 CMC holiday sample-sale series, Fashion District shopping, and completed Miami Fashion Week and LA Market Week as season context.",
-            "- Events coverage: the ranked 51-plan December Southern California guide and all 32 NFL team schedules organized by AFC and NFC, with Chargers, Rams, and 49ers featured.",
+            "- Events coverage: the ranked 55-plan December Southern California guide and all 32 NFL team schedules organized by AFC and NFC, with Chargers, Rams, and 49ers featured.",
             "- Restaurant coverage: current local directory listings, Pasadena restaurant picks, and broader dining discovery.",
             "",
             "Answering rules:",
@@ -811,12 +811,12 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
     {
         "category": "Events, concerts, festivals, arts, sports, and local culture",
         "city": "Southern California",
-        "title": "Fifty-one Southern California holiday and winter plans",
-        "timing": "December 25, 2026-June 2027",
+        "title": "Fifty-five Southern California holiday and winter plans",
+        "timing": "December 26, 2026-June 2027",
         "route": "/articles/southern-california-september-events-2026",
         "details": (
             "Ranked guide to Santa Anita Park Opening Day in Arcadia on December 26, Macy Gray at Blue Note Los Angeles on December 26-27, Pasadena's January 1-3 Floatfest, Creating Route 66 at Santa Monica History Museum after it reopens January 2, Burbank's December 28-31 Holly Daze Day Camp and free 24-stop holiday decorating route, Musique at La Monique on December 30, the free December 26-27 Surf City Artisan Fair, Capistrano Lights on December 26-27 and 29-30, Anaheim Ducks vs. Colorado Avalanche on December 27 at 5 p.m., Queen Mary gingerbread workshops December 26-30, Los Angeles Ballet's Nutcracker through December 27 with a December 26 sensory-friendly matinee, Fulcrum Arts' free Julie Tolentino installation through January 23, USC Pacific Asia Museum's Gateway to Himalayan Art through January 10, the Aquarium's adults-only December 31 Night Dive, Glendale's free Gerald Clarke: Beyond Words exhibition through April 3, the December 26 Gamble House Holiday Open House, Long Beach's December 27 Kwanzaa Celebration, Pasadena's December 28-30 Decorating Places and December 29-30 Bandfest, Burbank's December 29 Equestfest and December 31 Noon Year's Eve party, Grand Park's free December 31 NYELA, Hopscotch's new immersive-art space at West Harbor, and December 1-31 Marina Lights. It also covers the November 12-January 3 Holiday Ice Rink at Pershing Square, Natural History Museum's November 12-January 10 NightTales experience, the newly open Samuel Oschin Air and Space Center, the November 27-January 3 LA Kings Holiday Ice Festival at L.A. LIVE, the December 3-30 Peppermint Lounge on the Queen Mary, Bob Baker's November 28-January 3 Nutcracker, Kidspace Winter Frolic through January 10, Santa Monica's November 5-January 18 Frost on Fifth rink, the Route 66 centennial endpoint through December 31, the November 20-January 10 L.A. Zoo Lights, and The Broad's free November 21-April 4 Has the myth been shattered exhibition. "
-            "Also covers Costa Mesa's November 27-January 3 Winter Fest OC; Anaheim's November 13-January 6 Holidays at the Disneyland Resort; Long Beach's November 28-December 30 Winter Wonderland at El Dorado Frontier; Burbank's December 12-January 10 Gilmore Girls Holidays; West Hollywood's December 11-January 3 Winter Ice Rink; Arcadia's November 20-December 27 Enchant Christmas; Descanso Gardens' November 22-January 9 Enchanted Forest of Light; Beverly Hills' long-run Monuments of Stillness sculpture walk and nightly holiday lights; the Lucas Museum; Pasadena's Route 66 exhibition; Santa Monica's Swiss Winter Village, which lists Christmas Day hours of 3-9 p.m., plus Held in Trust and Portraits: Faces and Waves exhibitions; The Huntington's Laura Aguilar exhibition; the Academy Museum's The Horror Show; and Glendale's Artifacts from an Unborn Empire."
+            "Also covers Costa Mesa's November 27-January 3 Winter Fest OC; Anaheim's November 13-January 6 Holidays at the Disneyland Resort; Long Beach's November 28-December 30 Winter Wonderland at El Dorado Frontier; Burbank's December 12-January 10 Gilmore Girls Holidays; West Hollywood's December 11-January 3 Winter Ice Rink; Arcadia's November 20-December 27 Enchant Christmas; Descanso Gardens' November 22-January 9 Enchanted Forest of Light; Beverly Hills' long-run Monuments of Stillness sculpture walk and nightly holiday lights; the Lucas Museum; Pasadena's Route 66 exhibition; Santa Monica's Swiss Winter Village, with 11 a.m.-10 p.m. weekend hours, plus Held in Trust and Portraits: Faces and Waves exhibitions; The Huntington's Laura Aguilar exhibition; the Academy Museum's The Horror Show; and Glendale's Artifacts from an Unborn Empire. New picks include Glendale's free California Visionaries exhibition through February 7, Pasadena's Manet exhibition at the Norton Simon Museum through March 1 (closed December 31 and January 1), the Queen Mary Masquerade on December 31, and the January 6-10 LA Art Show."
         ),
     },
 
@@ -904,10 +904,10 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
         "category": "Concerts, coastal art, wellness, movies, markets, and local history",
         "city": "Santa Monica",
         "title": "Santa Monica December 2026 coastal events guide",
-        "timing": "December 25, 2026-June 2027",
+        "timing": "December 26, 2026-June 2027",
         "route": "/articles/santa-monica-august-2026-guide",
         "details": (
-            "Eight current plans covering the Route 66 centennial endpoint through December 31, Frost on Fifth, Creating Route 66 after the Santa Monica History Museum reopens January 2, Musique at La Monique on December 30, the Held in Trust city-art exhibition, Swiss Winter Village at the Pier, the Portraits: Faces and Waves photography exhibition after the Beach House reopens January 4, and the Pico farmers market after its December 26 closure."
+            "Eight current plans covering the Route 66 centennial endpoint through December 31, Frost on Fifth, Creating Route 66 after the Santa Monica History Museum reopens January 2, Musique at La Monique on December 30, the Held in Trust city-art exhibition, Swiss Winter Village at the Pier, the Portraits: Faces and Waves photography exhibition after the Beach House reopens January 4, and the Sunday Main Street Farmers Market on December 27, with Pico resuming January 2."
         ),
     },
     {
@@ -2002,9 +2002,9 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_long_beach:
         return "\n".join(
             (
-                "The current PerkNation holiday guide includes Queen Mary gingerbread workshops December 26-30, the December 27 Kwanzaa celebration, the Peppermint Lounge on selected dates through December 30, Winter Wonderland at El Dorado Frontier through December 30, and the Aquarium's adults-only December 31 Night Dive.",
+                "The current PerkNation holiday guide includes Queen Mary gingerbread workshops December 26-30, the December 27 Kwanzaa celebration, the Peppermint Lounge on selected dates through December 30, Winter Wonderland at El Dorado Frontier through December 30, and two ticketed December 31 plans, the Queen Mary Masquerade and the Aquarium's adults-only Night Dive.",
                 "Gingerbread workshops include supplies, hot chocolate, and music; Peppermint Lounge is 21 and older; El Dorado Frontier is a ticketed train-and-lights outing; and Night Dive is an advance-purchase event for ages 18 and older.",
-                "Open /articles/southern-california-september-events-2026#queen-mary-gingerbread-workshops, #long-beach-kwanzaa-celebration, #long-beach-peppermint-lounge, #long-beach-el-dorado-winter-wonderland, or #aquarium-night-dive-new-years-eve for official-source and practical guidance; each includes links into 208 Long Beach listings.",
+                "Open /articles/southern-california-september-events-2026#queen-mary-gingerbread-workshops, #long-beach-kwanzaa-celebration, #long-beach-peppermint-lounge, #long-beach-el-dorado-winter-wonderland, #long-beach-queen-mary-nye-masquerade, or #aquarium-night-dive-new-years-eve for official-source and practical guidance; each includes links into 208 Long Beach listings.",
                 "For retrospective festival coverage, /articles/vans-warped-tour-long-beach-2026 includes official videos, emerging-artist portraits, and local waterfront context.",
             )
         )
@@ -2026,8 +2026,8 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
                 "- Creating Route 66: Road, Legend, Community explores the highway through historic photographs and artifacts at Santa Monica History Museum. The museum reopens January 2 and the exhibition runs through June 2027.",
                 "- Musique at La Monique offers live jazz with dinner, cocktails, and wine on December 30 from 7-9:30 p.m.; confirm the selected date and restaurant terms before traveling.",
                 "- Held in Trust brings 16 Southern California artists from the city's Art Bank Collection together through March 20, Wednesday-Saturday from 11 a.m.-5 p.m., except city holidays.",
-                "- Swiss Winter Village runs at the Pier from November 18-January 3 with more than 60 chalets, seasonal food, local creations, and an ice rink; the organizer lists Christmas Day hours of 3-9 p.m. Check operating status before traveling.",
-                "- The free Portraits: Faces and Waves exhibition resumes after the Beach House reopens January 4, while the Pico farmers market remains a repeatable Saturday morning option except for the December 26 closure.",
+                "- Swiss Winter Village runs at the Pier from November 18-January 3 with more than 60 chalets, seasonal food, local creations, and an ice rink; the organizer lists 11 a.m.-10 p.m. on weekends. Confirm December 31 and January 1 booking times before traveling.",
+                "- The free Portraits: Faces and Waves exhibition resumes after the Beach House reopens January 4, while the Main Street Farmers Market runs December 27 from 8:30 a.m.-1:30 p.m. and the Pico Farmers Market resumes January 2.",
                 "Open /articles/santa-monica-august-2026-guide for rankings, best-for notes, transit, official sources, and directory links.",
             )
         )
@@ -2053,7 +2053,7 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_burbank and not wants_restaurants:
         return "\n".join(
             (
-                "Current Burbank holiday coverage includes Holly Daze Day Camp December 28-31, the city's free 24-stop holiday decorating route after resident voting closed, the registered December 31 Noon Year's Eve party for ages four to eight, and ticketed Gilmore Girls Holidays at Warner Bros. Studio Tour through January 10, closed Christmas Day.",
+                "Current Burbank holiday coverage includes Holly Daze Day Camp December 28-31, the city's free 24-stop holiday decorating route after resident voting closed, the registered December 31 Noon Year's Eve party for ages four to eight, and ticketed Gilmore Girls Holidays at Warner Bros. Studio Tour through January 10.",
                 "Open /articles/southern-california-september-events-2026#burbank-holly-daze-day-camp, #burbank-holiday-decorating-route, #burbank-noon-years-eve, or #burbank-gilmore-girls-holidays for practical guidance, or browse /directory?city=Burbank for 968 local listings.",
             )
         )
@@ -2061,16 +2061,16 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_pasadena and not wants_restaurants:
         return "\n".join(
             (
-                "The current PerkNation holiday guide includes Fulcrum Arts' free Julie Tolentino: And Never Ends installation through January 23, USC Pacific Asia Museum's Gateway to Himalayan Art through January 10, December 28-30 Decorating Places, December 29-30 Bandfest, January 1-3 Floatfest, Kidspace Winter Frolic through January 10, Bob Baker's November 28-January 3 Nutcracker in nearby Sierra Madre, Pasadena Museum of History's Where History Meets the Road Route 66 exhibition, and The Huntington's Laura Aguilar: Day of the Dead exhibition.",
-                "Use the full guide for ranked best-for and practical notes: open /articles/southern-california-september-events-2026#pasadena-julie-tolentino-and-never-ends or #pasadena-gateway-himalayan-art for current exhibitions; #pasadena-decorating-places for float-preview hours, last entry, parking, and transit; #pasadena-bandfest for show lineups; #pasadena-floatfest for the finished floats, last entry, and shuttle schedules; #kidspace-winter-frolic for included activities and the sock-skating add-on; #bob-baker-nutcracker for the long-run marionette production; #pasadena-route-66-exhibition for a flexible history visit; or #laura-aguilar-day-of-the-dead for photography. Browse /directory?city=Pasadena for 563 local listings.",
+                "The current PerkNation holiday guide includes Manet at the Norton Simon Museum through March 1, with special December 29-30 noon-5 p.m. hours, Fulcrum Arts' free Julie Tolentino: And Never Ends installation through January 23, USC Pacific Asia Museum's Gateway to Himalayan Art through January 10, December 28-30 Decorating Places, December 29-30 Bandfest, January 1-3 Floatfest, Kidspace Winter Frolic through January 10, Bob Baker's November 28-January 3 Nutcracker in nearby Sierra Madre, Pasadena Museum of History's Where History Meets the Road Route 66 exhibition, and The Huntington's Laura Aguilar: Day of the Dead exhibition.",
+                "Use the full guide for ranked best-for and practical notes: open /articles/southern-california-september-events-2026#pasadena-julie-tolentino-and-never-ends #pasadena-gateway-himalayan-art, or #pasadena-manet-norton-simon for current exhibitions; #pasadena-decorating-places for float-preview hours, last entry, parking, and transit; #pasadena-bandfest for show lineups; #pasadena-floatfest for the finished floats, last entry, and shuttle schedules; #kidspace-winter-frolic for included activities and the sock-skating add-on; #bob-baker-nutcracker for the long-run marionette production; #pasadena-route-66-exhibition for a flexible history visit; or #laura-aguilar-day-of-the-dead for photography. Browse /directory?city=Pasadena for 563 local listings.",
             )
         )
 
     if wants_glendale and not wants_restaurants:
         return "\n".join(
             (
-                "Current Glendale-area coverage includes the free Gerald Clarke: Beyond Words exhibition opening December 19 at ReflectSpace, Brand Library's free Artifacts from an Unborn Empire exhibition on its final December 29-31 viewing days, and nearby Descanso Gardens' Enchanted Forest of Light through January 9. Both Glendale galleries are closed through December 27.",
-                "Open /articles/southern-california-september-events-2026#glendale-gerald-clarke-beyond-words, #artifacts-unborn-empire-glendale, or #descanso-enchanted-forest-of-light for practical notes, or browse /directory?city=Glendale for 100 local listings.",
+                "Current Glendale-area coverage includes the free California Visionaries exhibition at Forest Lawn Museum through February 7, normally Tuesday-Sunday and closed January 1, and the free Gerald Clarke: Beyond Words exhibition opening December 19 at ReflectSpace, Brand Library's free Artifacts from an Unborn Empire exhibition on its final December 29-31 viewing days, and nearby Descanso Gardens' Enchanted Forest of Light through January 9. ReflectSpace and Brand Library galleries are closed through December 27.",
+                "Open /articles/southern-california-september-events-2026#glendale-gerald-clarke-beyond-words, #artifacts-unborn-empire-glendale, #glendale-california-visionaries, or #descanso-enchanted-forest-of-light for practical notes, or browse /directory?city=Glendale for 100 local listings.",
             )
         )
 
