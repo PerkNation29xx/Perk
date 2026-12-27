@@ -16,7 +16,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Fifty-five Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-26"' in html
+    assert 'dateModified": "2026-12-27"' in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 56))
 
     for expected in (
@@ -39,8 +39,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "westharborla.com/happenings/hopscotch-opening-night",
         'id="la-kings-holiday-ice-festival"',
         "lalive.com/events/detail/holiday-ice-26-27",
-        'id="arcadia-santa-anita-opening-day"',
-        "santaanita.com/event/entertainment/opening-day",
+        'id="arcadia-la-county-arboretum"',
+        "arboretum.org/visit/",
         'id="huntington-beach-surf-city-artisan-fair"',
         "surfcityusa.com/event/surf-city-artisan-fair/25065",
         'id="san-juan-capistrano-lights"',
@@ -62,8 +62,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "hondacenter.com/hondacenter/plan-your-visit/know-before-you-go",
         'id="los-angeles-ballet-nutcracker"',
         "losangelesballet.org/2026-2027-season/the-nutcracker",
-        'id="pasadena-gamble-house-holiday-open-house"',
-        "gamblehouse.org/mec-events/openhousedec",
+        'id="anaheim-jurassic-quest"',
+        "jurassicquest.com/events/ZY0Q1P",
         'id="long-beach-kwanzaa-celebration"',
         "visitlongbeach.com/events/african-american-cultural-center-of-long-beach-kwanzaa-celebration",
         'id="long-beach-peppermint-lounge"',
@@ -74,8 +74,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "bobbakermarionettetheater.com/around-town/nutcracker-sierra-madre-playhouse-2026",
         'id="kidspace-winter-frolic"',
         "kidspacemuseum.org/event/winter-frolic-5",
-        'id="los-angeles-macy-gray-blue-note"',
-        "bluenotejazz.com/la/tm-event/macy-gray-8",
+        'id="los-angeles-yasiin-bey-blue-note"',
+        "bluenotejazz.com/la/shows/",
         'id="nhm-nighttales"',
         "nhm.org/calendar/nighttales-museum-experience",
         'id="santa-monica-held-in-trust"',
@@ -139,6 +139,9 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         assert expected in html
 
     for expired in (
+        "Santa Anita Park Opening Day",
+        "Gamble House Holiday Open House",
+        "December 26 sensory-friendly matinee",
         "Las Posadas",
         "Beach Belles",
         "Dare Mighty Things",
@@ -313,7 +316,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 26 · Holiday guide" in response.text
+        assert "Updated December 27 · Holiday guide" in response.text
         assert "Fifty-five Southern California holiday and winter plans, ranked." in response.text
         assert re.search(
             r'href="(?:/white)?/articles/southern-california-september-events-2026'
@@ -321,6 +324,9 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             r'<span><small>Long Beach masquerade',
             response.text,
         )
+        assert "Santa Anita Park Opening Day" not in response.text
+        assert "Gamble House holiday open house" not in response.text
+        assert "December 26 sensory-friendly matinee" not in response.text
         assert "Christmas Day picks" not in response.text
         assert "Las Posadas" not in response.text
         assert "Beach Belles" not in response.text
@@ -328,8 +334,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
         for current in (
             "Hopscotch",
             "Kidspace Winter Frolic",
-            "Santa Anita Park Opening Day",
-            "Macy Gray at Blue Note",
+            "yasiin bey at Blue Note",
             "Surf City Artisan Fair",
             "Capistrano Lights",
             "Noon Year's Eve",
@@ -343,7 +348,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Los Angeles Ballet's <em>Nutcracker</em>",
             "Julie Tolentino installation",
             "Gateway to Himalayan Art",
-            "Gamble House holiday open house",
+            "Jurassic Quest in Anaheim",
             "Kwanzaa celebration",
             "Equestfest",
             "Bandfest",
@@ -506,9 +511,9 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     for current in (
         "Fifty-five Southern California holiday and winter plans",
         "Hopscotch's new immersive-art space at West Harbor",
-        "Santa Anita Park Opening Day in Arcadia on December 26",
-        "free December 26-27 Surf City Artisan Fair",
-        "Capistrano Lights on December 26-27 and 29-30",
+        "the L.A. County Arboretum in Arcadia",
+        "free December 27 Surf City Artisan Fair",
+        "Capistrano Lights on December 27 and 29-30",
         "December 31 Noon Year's Eve party",
         "free 24-stop holiday decorating route",
         "Queen Mary gingerbread workshops",
@@ -517,11 +522,10 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Creating Route 66 at Santa Monica History Museum after it reopens January 2",
         "December 28-31 Holly Daze Day Camp",
         "Anaheim Ducks vs. Colorado Avalanche on December 27 at 5 p.m.",
-        "Nutcracker through December 27",
-        "December 26 sensory-friendly matinee",
+        "final Nutcracker performance December 27 at 2 p.m.",
         "free Julie Tolentino installation through January 23",
         "Gateway to Himalayan Art through January 10",
-        "December 26 Gamble House Holiday Open House",
+        "Jurassic Quest at the Anaheim Convention Center December 30-31 and January 2-3",
         "December 27 Kwanzaa Celebration",
         "December 28-30 Decorating Places",
         "December 29 Equestfest",
@@ -538,7 +542,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Musique at La Monique on December 30",
         "December 3-30 Peppermint Lounge",
         "Bob Baker's November 28-January 3 Nutcracker",
-        "Macy Gray at Blue Note Los Angeles on December 26-27",
+        "yasiin bey at Blue Note Los Angeles on December 27-28",
         "Frost on Fifth",
         "L.A. Zoo Lights",
         "Has the myth been shattered",
@@ -561,6 +565,9 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     ):
         assert current in general
     for expired in (
+        "Santa Anita Park Opening Day",
+        "Gamble House Holiday Open House",
+        "December 26 sensory-friendly matinee",
         "Las Posadas",
         "Beach Belles",
         "Dare Mighty Things",
@@ -808,8 +815,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#huntington-harbour-cruise-of-lights" not in huntington_beach
 
     arcadia = _public_review_live_query_response("What current events are covered in Arcadia?", "home_local_guide")
-    assert "Santa Anita Park Opening Day on December 26" in arcadia
-    assert "#arcadia-santa-anita-opening-day" in arcadia
+    assert "the L.A. County Arboretum, open 9 a.m.-5 p.m." in arcadia
+    assert "#arcadia-la-county-arboretum" in arcadia
     assert "Enchant Christmas" in arcadia
     assert "#enchant-christmas-arcadia" in arcadia
     assert "December 3 Tree Lighting" not in arcadia
