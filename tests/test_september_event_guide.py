@@ -16,7 +16,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Fifty-five Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-27"' in html
+    assert 'dateModified": "2026-12-28"' in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 56))
 
     for expected in (
@@ -41,8 +41,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "lalive.com/events/detail/holiday-ice-26-27",
         'id="arcadia-la-county-arboretum"',
         "arboretum.org/visit/",
-        'id="huntington-beach-surf-city-artisan-fair"',
-        "surfcityusa.com/event/surf-city-artisan-fair/25065",
+        'id="huntington-beach-surf-city-splash"',
+        "thelocalhb.com/surf-city-splash",
         'id="san-juan-capistrano-lights"',
         "missionsjc.com/capistrano-lights",
         "missionsjc.com/events/month/2026-12",
@@ -57,15 +57,15 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "queenmary.com/seasonal-events",
         'id="glendale-gerald-clarke-beyond-words"',
         "brandlibrary.org/hyper-socal",
-        'id="anaheim-ducks-colorado-avalanche"',
+        'id="anaheim-ducks-new-year-home-games"',
         "nhl.com/ducks/schedule",
         "hondacenter.com/hondacenter/plan-your-visit/know-before-you-go",
-        'id="los-angeles-ballet-nutcracker"',
-        "losangelesballet.org/2026-2027-season/the-nutcracker",
+        'id="pasadena-rose-parade-2027"',
+        "tournamentofroses.com/about/parade-day-guide",
         'id="anaheim-jurassic-quest"',
         "jurassicquest.com/events/ZY0Q1P",
-        'id="long-beach-kwanzaa-celebration"',
-        "visitlongbeach.com/events/african-american-cultural-center-of-long-beach-kwanzaa-celebration",
+        'id="long-beach-disney-on-ice-jump-in"',
+        "visitlongbeach.com/events/disney-on-ice-presents-jump-in",
         'id="long-beach-peppermint-lounge"',
         "queenmary.com/seasonal-events",
         'id="marina-lights"',
@@ -98,8 +98,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "tournamentofroses.com/event/floatfest-a-rose-parade-showcase",
         'id="descanso-enchanted-forest-of-light"',
         "descansogardens.org/enchanted",
-        'id="enchant-christmas-arcadia"',
-        "visitpasadena.com/blog/the-best-holiday-shows-performances-and-christmas-festivities",
+        'id="west-hollywood-night-window-david-smith"',
+        "hauserwirth.com/locations/40274-west-hollywood",
         'id="la-zoo-lights"',
         "lazoo.org/plan-your-visit/special-experiences/zoolights",
         "lazoo.org/plan-your-visit/special-experiences/zoo-lights-faqs",
@@ -139,6 +139,12 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         assert expected in html
 
     for expired in (
+        'id="huntington-beach-surf-city-artisan-fair"',
+        'id="anaheim-ducks-colorado-avalanche"',
+        'id="los-angeles-ballet-nutcracker"',
+        'id="long-beach-kwanzaa-celebration"',
+        'id="enchant-christmas-arcadia"',
+        "December 27 and 28",
         "Santa Anita Park Opening Day",
         "Gamble House Holiday Open House",
         "December 26 sensory-friendly matinee",
@@ -316,7 +322,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 27 · Holiday guide" in response.text
+        assert "Updated December 28 · Holiday guide" in response.text
         assert "Fifty-five Southern California holiday and winter plans, ranked." in response.text
         assert re.search(
             r'href="(?:/white)?/articles/southern-california-september-events-2026'
@@ -335,7 +341,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Hopscotch",
             "Kidspace Winter Frolic",
             "yasiin bey at Blue Note",
-            "Surf City Artisan Fair",
+            "Surf City Splash",
             "Capistrano Lights",
             "Noon Year's Eve",
             "free 24-stop holiday decorating route",
@@ -344,12 +350,12 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Aquarium Night Dive",
             "Creating Route 66",
             "Holly Daze Day Camp",
-            "Anaheim Ducks vs. Colorado Avalanche",
-            "Los Angeles Ballet's <em>Nutcracker</em>",
+            "Ducks home matinee",
+            "Pasadena Rose Parade · Jan 1",
             "Julie Tolentino installation",
             "Gateway to Himalayan Art",
             "Jurassic Quest in Anaheim",
-            "Kwanzaa celebration",
+            "Disney On Ice",
             "Equestfest",
             "Bandfest",
             "Grand Park NYELA",
@@ -379,6 +385,12 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
         ):
             assert f'id="{anchor}"' in guide_html
         for completed in (
+            "Surf City Artisan Fair",
+            "Colorado Avalanche",
+            "Los Angeles Ballet",
+            "Kwanzaa",
+            "Enchant Christmas",
+            "Dec 27 and 29-30",
             "Moonlight Hike",
             "Cruise of Lights",
             "#aquarium-solstice-sea-star-search",
@@ -512,8 +524,8 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Fifty-five Southern California holiday and winter plans",
         "Hopscotch's new immersive-art space at West Harbor",
         "the L.A. County Arboretum in Arcadia",
-        "free December 27 Surf City Artisan Fair",
-        "Capistrano Lights on December 27 and 29-30",
+        "January 2 Surf City Splash",
+        "Capistrano Lights on December 29-30",
         "December 31 Noon Year's Eve party",
         "free 24-stop holiday decorating route",
         "Queen Mary gingerbread workshops",
@@ -521,12 +533,12 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "adults-only December 31 Night Dive",
         "Creating Route 66 at Santa Monica History Museum after it reopens January 2",
         "December 28-31 Holly Daze Day Camp",
-        "Anaheim Ducks vs. Colorado Avalanche on December 27 at 5 p.m.",
-        "final Nutcracker performance December 27 at 2 p.m.",
+        "Anaheim Ducks home games December 29 and January 1 and 3",
+        "January 1 Rose Parade",
         "free Julie Tolentino installation through January 23",
         "Gateway to Himalayan Art through January 10",
         "Jurassic Quest at the Anaheim Convention Center December 30-31 and January 2-3",
-        "December 27 Kwanzaa Celebration",
+        "Disney On Ice: Jump In! in Long Beach December 31-January 3",
         "December 28-30 Decorating Places",
         "December 29 Equestfest",
         "December 29-30 Bandfest",
@@ -542,11 +554,11 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Musique at La Monique on December 30",
         "December 3-30 Peppermint Lounge",
         "Bob Baker's November 28-January 3 Nutcracker",
-        "yasiin bey at Blue Note Los Angeles on December 27-28",
+        "yasiin bey at Blue Note Los Angeles on December 28",
         "Frost on Fifth",
         "L.A. Zoo Lights",
         "Has the myth been shattered",
-        "Enchant Christmas",
+        "free Night Window exhibition reopening January 2",
         "Held in Trust",
         "Swiss Winter Village",
         "Enchanted Forest of Light",
@@ -809,16 +821,16 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     huntington_beach = _public_review_live_query_response("What current events are covered in Huntington Beach?", "home_local_guide")
     assert "Darker Waves" not in huntington_beach
     assert "#darker-waves-huntington-beach" not in huntington_beach
-    assert "Surf City Artisan Fair" in huntington_beach
-    assert "#huntington-beach-surf-city-artisan-fair" in huntington_beach
+    assert "Surf City Splash" in huntington_beach
+    assert "#huntington-beach-surf-city-splash" in huntington_beach
     assert "Huntington Harbour Cruise of Lights" not in huntington_beach
     assert "#huntington-harbour-cruise-of-lights" not in huntington_beach
 
     arcadia = _public_review_live_query_response("What current events are covered in Arcadia?", "home_local_guide")
     assert "the L.A. County Arboretum, open 9 a.m.-5 p.m." in arcadia
     assert "#arcadia-la-county-arboretum" in arcadia
-    assert "Enchant Christmas" in arcadia
-    assert "#enchant-christmas-arcadia" in arcadia
+    assert "Enchant Christmas" not in arcadia
+    assert "#enchant-christmas-arcadia" not in arcadia
     assert "December 3 Tree Lighting" not in arcadia
     assert "#arcadia-tree-lighting" not in arcadia
     assert "December 5 Snow Festival" not in arcadia

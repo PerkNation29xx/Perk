@@ -14,9 +14,9 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "santa-mo
 def test_santa_monica_guide_is_current_and_reader_facing() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Santa Monica has eight current plans" in html
-    assert 'dateModified": "2026-12-27"' in html
-    assert "8 ranked plans" in html
+    assert "Santa Monica has nine current plans" in html
+    assert 'dateModified": "2026-12-28"' in html
+    assert "9 ranked plans" in html
     for expected in (
         "Held in Trust",
         "4v0naphs6kscmrssg0n2ejrsce/202611041100",
@@ -27,10 +27,10 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
         "Portraits: Faces and Waves",
         "Pico Farmers Market",
         'id="santa-monica-farmers-markets"',
-        "Sunday Main Street Farmers Market on December 27",
+        "Main Street Farmers Market on January 3",
         "santamonica.com/event/pico-farmers-market/2027-01-02",
         "/articles/dine-la-winter-2027#santa-monica",
-        "santamonica.com/event/main-street-farmers-market/2026-12-27",
+        "santamonica.com/event/main-street-farmers-market/2027-01-03",
         "Frost on Fifth",
         "downtownsm.com/holiday-happenings",
         "Route 66 Centennial endpoint",
@@ -39,6 +39,8 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
         "santamonicahistory.org/exhibitions/creating-route-66",
         "Musique at La Monique",
         "santamonica.com/event/musique-at-la-monique",
+        'id="santa-monica-playhouse-new-years-eve"',
+        "santamonicaplayhouse.com/nye2026.html",
         "Best for:",
         "/directory?city=Santa%20Monica",
         "/articles/southern-california-september-events-2026",
@@ -46,6 +48,7 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
         assert expected in html
 
     for expired in (
+        "main-street-farmers-market/2026-12-27",
         "Beach Belles",
         "LA Times Food Bowl",
         "Scott Silven",
@@ -104,7 +107,7 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "8 ranked plans" in response.text
+        assert "9 ranked plans" in response.text
 
     image = client.get("/assets/articles/santa-monica-august-2026-guide.jpg")
     assert image.status_code == 200
@@ -115,8 +118,10 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 27 · Santa Monica" in response.text
-        assert "Eight current Santa Monica plans, ranked." in response.text
+        assert "Updated December 28 · Santa Monica" in response.text
+        assert "Nine current Santa Monica plans, ranked." in response.text
+        assert "#santa-monica-playhouse-new-years-eve" in response.text
+        assert "Main Street Farmers Market on December 27" not in response.text
         assert "Renegade Craft" not in response.text
         assert "Held in Trust" in response.text
         assert "Swiss Winter Village" in response.text
@@ -154,7 +159,7 @@ def test_santa_monica_public_answer_is_current_and_scoped() -> None:
     )
 
     assert answer
-    assert "ranks eight December and flexible long-run plans" in answer
+    assert "ranks nine New Year's and winter plans" in answer
     assert "Renegade Craft" not in answer
     assert "Held in Trust" in answer
     assert "Swiss Winter Village" in answer
@@ -180,7 +185,8 @@ def test_santa_monica_public_answer_is_current_and_scoped() -> None:
     assert "free November 22 Downtown tree lighting" not in answer
     assert "Portraits: Faces and Waves" in answer
     assert "Pico Farmers Market resumes January 2" in answer
-    assert "Main Street Farmers Market runs December 27" in answer
+    assert "Main Street Farmers Market runs January 3" in answer
+    assert "Santa Monica Playhouse New Year's Eve Musical Revue" in answer
     assert "LA Times Food Bowl" not in answer
     assert "Scott Silven" not in answer
     assert "Ghosts of the Miles" not in answer
