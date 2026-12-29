@@ -16,7 +16,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Fifty-five Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-28"' in html
+    assert 'dateModified": "2026-12-29"' in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 56))
 
     for expected in (
@@ -74,8 +74,11 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "bobbakermarionettetheater.com/around-town/nutcracker-sierra-madre-playhouse-2026",
         'id="kidspace-winter-frolic"',
         "kidspacemuseum.org/event/winter-frolic-5",
-        'id="los-angeles-yasiin-bey-blue-note"',
-        "bluenotejazz.com/la/shows/",
+        'id="los-angeles-little-tokyo-oshogatsu"',
+        "littletokyola.org/holidays",
+        "tournamentofroses.com/where-to-watch/",
+        "visitlongbeach.com/blog/ring-in-the-new-year-in-long-beach/",
+        "vendor village runs January 2–3",
         'id="nhm-nighttales"',
         "nhm.org/calendar/nighttales-museum-experience",
         'id="santa-monica-held-in-trust"',
@@ -322,7 +325,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 28 · Holiday guide" in response.text
+        assert "Updated December 29 · Holiday guide" in response.text
         assert "Fifty-five Southern California holiday and winter plans, ranked." in response.text
         assert re.search(
             r'href="(?:/white)?/articles/southern-california-september-events-2026'
@@ -333,6 +336,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
         assert "Santa Anita Park Opening Day" not in response.text
         assert "Gamble House holiday open house" not in response.text
         assert "December 26 sensory-friendly matinee" not in response.text
+        assert "yasiin bey" not in response.text
         assert "Christmas Day picks" not in response.text
         assert "Las Posadas" not in response.text
         assert "Beach Belles" not in response.text
@@ -340,7 +344,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
         for current in (
             "Hopscotch",
             "Kidspace Winter Frolic",
-            "yasiin bey at Blue Note",
+            "Oshogatsu in Little Tokyo",
             "Surf City Splash",
             "Capistrano Lights",
             "Noon Year's Eve",
@@ -363,7 +367,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Air and Space Center, Pershing Square rink, and NightTales",
             "Has the myth been shattered",
             "LA Kings Holiday Ice Festival",
-            "Rose Parade float preview · Dec 28-30",
+            "Rose Parade float preview · Dec 29-30",
             "Bob Baker",
             "Floatfest",
             "Frost on Fifth",
@@ -539,7 +543,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Gateway to Himalayan Art through January 10",
         "Jurassic Quest at the Anaheim Convention Center December 30-31 and January 2-3",
         "Disney On Ice: Jump In! in Long Beach December 31-January 3",
-        "December 28-30 Decorating Places",
+        "December 29-30 Decorating Places",
         "December 29 Equestfest",
         "December 29-30 Bandfest",
         "free December 31 NYELA",
@@ -554,7 +558,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Musique at La Monique on December 30",
         "December 3-30 Peppermint Lounge",
         "Bob Baker's November 28-January 3 Nutcracker",
-        "yasiin bey at Blue Note Los Angeles on December 28",
+        "Oshogatsu in Little Tokyo on January 1",
         "Frost on Fifth",
         "L.A. Zoo Lights",
         "Has the myth been shattered",

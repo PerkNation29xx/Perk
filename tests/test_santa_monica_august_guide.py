@@ -14,9 +14,9 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "santa-mo
 def test_santa_monica_guide_is_current_and_reader_facing() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Santa Monica has nine current plans" in html
-    assert 'dateModified": "2026-12-28"' in html
-    assert "9 ranked plans" in html
+    assert "Santa Monica has ten current plans" in html
+    assert 'dateModified": "2026-12-29"' in html
+    assert "10 ranked plans" in html
     for expected in (
         "Held in Trust",
         "4v0naphs6kscmrssg0n2ejrsce/202611041100",
@@ -41,6 +41,9 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
         "santamonica.com/event/musique-at-la-monique",
         'id="santa-monica-playhouse-new-years-eve"',
         "santamonicaplayhouse.com/nye2026.html",
+        'id="santa-monica-the-crow-new-years-eve"',
+        "eventbrite.com/e/2001406336228",
+        "eventbrite.com/e/2001636225834",
         "Best for:",
         "/directory?city=Santa%20Monica",
         "/articles/southern-california-september-events-2026",
@@ -107,7 +110,7 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "9 ranked plans" in response.text
+        assert "10 ranked plans" in response.text
 
     image = client.get("/assets/articles/santa-monica-august-2026-guide.jpg")
     assert image.status_code == 200
@@ -118,8 +121,8 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 28 · Santa Monica" in response.text
-        assert "Nine current Santa Monica plans, ranked." in response.text
+        assert "Updated December 29 · Santa Monica" in response.text
+        assert "Ten current Santa Monica plans, ranked." in response.text
         assert "#santa-monica-playhouse-new-years-eve" in response.text
         assert "Main Street Farmers Market on December 27" not in response.text
         assert "Renegade Craft" not in response.text
@@ -159,7 +162,7 @@ def test_santa_monica_public_answer_is_current_and_scoped() -> None:
     )
 
     assert answer
-    assert "ranks nine New Year's and winter plans" in answer
+    assert "ranks ten New Year's and winter plans" in answer
     assert "Renegade Craft" not in answer
     assert "Held in Trust" in answer
     assert "Swiss Winter Village" in answer
@@ -187,6 +190,7 @@ def test_santa_monica_public_answer_is_current_and_scoped() -> None:
     assert "Pico Farmers Market resumes January 2" in answer
     assert "Main Street Farmers Market runs January 3" in answer
     assert "Santa Monica Playhouse New Year's Eve Musical Revue" in answer
+    assert "The Crow hosts 5 p.m. family improv" in answer
     assert "LA Times Food Bowl" not in answer
     assert "Scott Silven" not in answer
     assert "Ghosts of the Miles" not in answer
