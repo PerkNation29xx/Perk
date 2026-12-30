@@ -1854,8 +1854,14 @@ def _should_return_live_query_directly(message: str, role_context: str) -> bool:
     )
 
 
+def _is_new_years_eve_cancellation_query(text: str) -> bool:
+    return _contains_any(text, ("nyela", "marina del rey fireworks", "fireworks & glow party")) or (
+        "grand park" in text and _contains_any(text, ("new year", "countdown", "canceled", "cancelled"))
+    )
+
+
 def _is_public_review_query(text: str) -> bool:
-    return _contains_any(
+    return _is_new_years_eve_cancellation_query(text) or _contains_any(
         text,
         (
             "fashion event",
@@ -1949,9 +1955,7 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
             "Open /articles/dine-la-winter-2027 to compare menus, prices, meal periods, and reservations."
         )
 
-    if _contains_any(text, ("nyela", "marina del rey fireworks", "fireworks & glow party")) or (
-        "grand park" in text and _contains_any(text, ("new year", "countdown", "canceled", "cancelled"))
-    ):
+    if _is_new_years_eve_cancellation_query(text):
         return (
             "Gloria Molina Grand Park's NYELA and the Marina del Rey Fireworks & Glow Party "
             "on December 31 were canceled because of the storm forecast. "

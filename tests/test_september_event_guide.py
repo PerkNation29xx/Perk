@@ -3,6 +3,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
+from app.core.config import settings
 from app.main import app
 from app.services.ai_assistant import _public_review_live_query_response
 
@@ -852,6 +853,22 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#arcadia-tree-lighting" not in arcadia
     assert "December 5 Snow Festival" not in arcadia
     assert "#arcadia-snow-festival" not in arcadia
+
+
+def test_new_years_eve_cancellations_use_editorial_answer_in_public_chat(monkeypatch) -> None:
+    monkeypatch.setattr(settings, "ai_enabled", True)
+    client = TestClient(app)
+    questions = (
+        ("public", "Is NYELA canceled?"),
+        ("home_local_guide", "Are the Grand Park New Year’s Eve plans still on?"),
+        ("public", "Are the Marina del Rey fireworks still on?"),
+    )
+    for context, message in questions:
+        response = client.post("/v1/ai/chat", json={"context": context, "message": message, "page_path": "/"})
+        assert response.status_code == 200
+        answer = response.json()["answer"]
+        assert "were canceled because of the storm forecast" in answer
+        assert "#los-angeles-grand-park-nyela" in answer
 
 
 def test_current_city_counts_match_live_facet_context() -> None:
