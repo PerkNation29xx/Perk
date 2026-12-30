@@ -16,7 +16,10 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Fifty-five Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-29"' in html
+    assert 'dateModified": "2026-12-30"' in html
+    assert "Equestfest" not in html
+    assert "vs. Toronto" not in html
+    assert "best free all-ages Los Angeles countdown" not in html
     assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 56))
 
     for expected in (
@@ -86,9 +89,10 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         'id="santa-monica-swiss-winter-village"',
         "santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca",
         "weekends 11 a.m.-10 p.m.",
-        'id="burbank-equestfest"',
-        "tournamentofroses.com/event/equestfest",
-        "tournamentofroses.com/equestrians-selected-for-2027-rose-parade",
+        'id="los-angeles-christopher-cross-nye"',
+        "laphil.com/events/instances/a7cmq0ay",
+        'id="costa-mesa-salute-to-vienna"',
+        "salutetovienna.com/concerts/costa-mesa",
         'id="anaheim-disneyland-holidays"',
         "disneyland.disney.go.com/events-tours/holidays-at-the-disneyland-resort",
         'id="santa-monica-frost-on-fifth"',
@@ -133,7 +137,9 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         'id="pasadena-bandfest"',
         "tournamentofroses.com/event/bandfest",
         'id="los-angeles-grand-park-nyela"',
-        "grandparkla.org/nyela",
+        "pressroom.musiccenter.org/news-releases/gloria-molina-grand-park-cancels",
+        "beaches.lacounty.gov/2026-marina-del-rey-nye-fireworks-glow-party-canceled",
+        "New Year’s Eve weather and cancellations",
         "Best for:",
         "/directory?city=Burbank",
         "/directory?city=Pasadena",
@@ -325,12 +331,12 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 29 · Holiday guide" in response.text
+        assert "Updated December 30 · Holiday guide" in response.text
         assert "Fifty-five Southern California holiday and winter plans, ranked." in response.text
         assert re.search(
             r'href="(?:/white)?/articles/southern-california-september-events-2026'
-            r'#long-beach-queen-mary-nye-masquerade"[^>]*>\s*<img[^>]+>\s*'
-            r'<span><small>Long Beach masquerade',
+            r'#long-beach-disney-on-ice-jump-in"[^>]*>\s*<img[^>]+>\s*'
+            r'<span><small>Long Beach family show',
             response.text,
         )
         assert "Santa Anita Park Opening Day" not in response.text
@@ -360,14 +366,15 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Gateway to Himalayan Art",
             "Jurassic Quest in Anaheim",
             "Disney On Ice",
-            "Equestfest",
             "Bandfest",
-            "Grand Park NYELA",
+            "Grand Park NYELA and the Marina del Rey fireworks are canceled.",
+            "Christopher Cross at Walt Disney Concert Hall",
+            "Salute to Vienna",
             "Marina Lights",
             "Air and Space Center, Pershing Square rink, and NightTales",
             "Has the myth been shattered",
             "LA Kings Holiday Ice Festival",
-            "Rose Parade float preview · Dec 29-30",
+            "Rose Parade float preview · Dec 30",
             "Bob Baker",
             "Floatfest",
             "Frost on Fifth",
@@ -379,7 +386,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
             "Enchanted Forest of Light",
             "Swiss Winter Village",
             "WeHo Winter Ice Rink",
-            "Long Beach masquerade · Dec 31",
+            "Long Beach family show · Dec 31",
         ):
             assert current in response.text
         guide_html = ARTICLE.read_text(encoding="utf-8")
@@ -524,12 +531,17 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "home_local_guide",
     )
     assert general
+    assert "Equestfest" not in general
+    assert "free December 31 NYELA" not in general
+    cancellation = _public_review_live_query_response("Is NYELA canceled?", "home_local_guide")
+    assert cancellation and "were canceled" in cancellation
+    assert "#los-angeles-grand-park-nyela" in cancellation
     for current in (
         "Fifty-five Southern California holiday and winter plans",
         "Hopscotch's new immersive-art space at West Harbor",
         "the L.A. County Arboretum in Arcadia",
         "January 2 Surf City Splash",
-        "Capistrano Lights on December 29-30",
+        "Capistrano Lights on December 30",
         "December 31 Noon Year's Eve party",
         "free 24-stop holiday decorating route",
         "Queen Mary gingerbread workshops",
@@ -537,16 +549,17 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "adults-only December 31 Night Dive",
         "Creating Route 66 at Santa Monica History Museum after it reopens January 2",
         "December 28-31 Holly Daze Day Camp",
-        "Anaheim Ducks home games December 29 and January 1 and 3",
+        "Anaheim Ducks home games January 1 and 3",
         "January 1 Rose Parade",
         "free Julie Tolentino installation through January 23",
         "Gateway to Himalayan Art through January 10",
         "Jurassic Quest at the Anaheim Convention Center December 30-31 and January 2-3",
         "Disney On Ice: Jump In! in Long Beach December 31-January 3",
-        "December 29-30 Decorating Places",
-        "December 29 Equestfest",
-        "December 29-30 Bandfest",
-        "free December 31 NYELA",
+        "December 30 Decorating Places",
+        "December 30 Bandfest",
+        "Grand Park NYELA and the Marina del Rey Fireworks & Glow Party are canceled",
+        "Christopher Cross at Walt Disney Concert Hall",
+        "Salute to Vienna in Costa Mesa",
         "Kidspace Winter Frolic through January 10",
         "Holiday Ice Rink at Pershing Square",
         "NightTales",
