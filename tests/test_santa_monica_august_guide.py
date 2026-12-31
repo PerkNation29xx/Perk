@@ -15,16 +15,16 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Santa Monica has ten current plans" in html
-    assert 'dateModified": "2026-12-30"' in html
+    assert 'dateModified": "2026-12-31"' in html
     assert "10 ranked plans" in html
     for expected in (
         "Held in Trust",
         "4v0naphs6kscmrssg0n2ejrsce/202611041100",
         "Swiss Winter Village",
         "weather.gov/lox",
-        "email the address on your Fever booking",
+        "the email address on your Fever booking",
         "santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca",
-        "weekends 11 a.m.-10 p.m.",
+        "Closed December 31 and January 1.",
         "Reopens January 2 and runs through June 2027",
         "Portraits: Faces and Waves",
         "Pico Farmers Market",
@@ -40,6 +40,7 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
         "Creating Route 66: Road, Legend, Community",
         "santamonicahistory.org/exhibitions/creating-route-66",
         "Musique at La Monique",
+        "January 6, 7–9:30 p.m.",
         "santamonica.com/event/musique-at-la-monique",
         'id="santa-monica-playhouse-new-years-eve"',
         "santamonicaplayhouse.com/nye2026.html",
@@ -123,7 +124,7 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 30 · Santa Monica" in response.text
+        assert "Updated December 31 · Santa Monica" in response.text
         assert "Ten current Santa Monica plans, ranked." in response.text
         assert "#santa-monica-playhouse-new-years-eve" in response.text
         assert "Main Street Farmers Market on December 27" not in response.text
@@ -169,6 +170,7 @@ def test_santa_monica_public_answer_is_current_and_scoped() -> None:
     assert "Held in Trust" in answer
     assert "Swiss Winter Village" in answer
     assert "11 a.m.-10 p.m. on weekends" in answer
+    assert "closed December 31 and January 1" in answer
     assert "Veterans Day" not in answer
     assert "Art in Motion" not in answer
     assert "Regent Santa Monica Beach" not in answer

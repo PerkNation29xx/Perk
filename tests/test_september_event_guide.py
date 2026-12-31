@@ -16,12 +16,17 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "southern
 def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Fifty-five Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-30"' in html
+    assert "Fifty-one Southern California holiday and winter plans" in html
+    assert 'dateModified": "2026-12-31"' in html
+    for expired in (
+        "Capistrano Lights", "Decorating Places", "Bandfest", "Gingerbread House Holiday Workshops",
+        "Peppermint Lounge", "Winter Wonderland at El Dorado Frontier", "Rose Parade is scheduled for 8 a.m.",
+    ):
+        assert expired not in html
     assert "Equestfest" not in html
     assert "vs. Toronto" not in html
     assert "best free all-ages Los Angeles countdown" not in html
-    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 56))
+    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 52))
 
     for expected in (
         'id="pershing-square-holiday-ice-rink"',
@@ -47,40 +52,40 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "arboretum.org/visit/",
         'id="huntington-beach-surf-city-splash"',
         "thelocalhb.com/surf-city-splash",
-        'id="san-juan-capistrano-lights"',
-        "missionsjc.com/capistrano-lights",
-        "missionsjc.com/events/month/2026-12",
-        "/directory?q=restaurants&amp;city=Dana%20Point",
         'id="burbank-noon-years-eve"',
         "burbankca.gov/web/parks-recreation/special-events2",
         'id="burbank-holiday-decorating-route"',
         "burbankca.gov/ourburbank",
-        'id="pasadena-decorating-places"',
-        "tournamentofroses.com/event/decorating-places",
-        'id="queen-mary-gingerbread-workshops"',
-        "queenmary.com/seasonal-events",
         'id="glendale-gerald-clarke-beyond-words"',
         "brandlibrary.org/hyper-socal",
         'id="anaheim-ducks-new-year-home-games"',
         "nhl.com/ducks/schedule",
         "hondacenter.com/hondacenter/plan-your-visit/know-before-you-go",
         'id="pasadena-rose-parade-2027"',
-        "tournamentofroses.com/about/parade-day-guide",
+        "Pasadena Rose Parade postponed",
+        "Floatfest schedule pending",
+        "tournamentofroses.com/weather-updates",
+        "pasadenacenter.visitpasadena.com/events/annual-events/floatfest/",
+        'id="los-angeles-academy-museum-marilyn-monroe"',
+        "academymuseum.org/exhibitions/marilyn-monroe-hollywood-icon",
+        'id="long-beach-aquarium-daytime"',
+        "aquariumofpacific.org/visit/prices_hours",
+        'id="los-angeles-christmas-carol-goes-wrong"',
+        'id="beverly-hills-the-heiress-greystone"',
+        "theatre40.org/productions/the-heiress-at-greystone-mansion",
+        "Closed December 31 and January 1.",
         'id="anaheim-jurassic-quest"',
         "jurassicquest.com/events/ZY0Q1P",
         'id="long-beach-disney-on-ice-jump-in"',
         "visitlongbeach.com/events/disney-on-ice-presents-jump-in",
-        'id="long-beach-peppermint-lounge"',
-        "queenmary.com/seasonal-events",
         'id="marina-lights"',
-        "visitmdr.com/events-marina-del-rey/marina-lights",
+        "visitmdr.com/annual-events/marina-lights",
         'id="bob-baker-nutcracker"',
         "bobbakermarionettetheater.com/around-town/nutcracker-sierra-madre-playhouse-2026",
         'id="kidspace-winter-frolic"',
         "kidspacemuseum.org/event/winter-frolic-5",
         'id="los-angeles-little-tokyo-oshogatsu"',
         "littletokyola.org/holidays",
-        "tournamentofroses.com/where-to-watch/",
         "visitlongbeach.com/blog/ring-in-the-new-year-in-long-beach/",
         "vendor village runs January 2–3",
         'id="nhm-nighttales"',
@@ -89,7 +94,7 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "4v0naphs6kscmrssg0n2ejrsce/202611041100",
         'id="santa-monica-swiss-winter-village"',
         "santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca",
-        "weekends 11 a.m.-10 p.m.",
+        "January 2–3, 11 a.m.–10 p.m., weather permitting.",
         'id="los-angeles-christopher-cross-nye"',
         "laphil.com/events/instances/a7cmq0ay",
         'id="costa-mesa-salute-to-vienna"',
@@ -103,7 +108,6 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         'id="beverly-hills-holiday-lights-craft-fair"',
         "beverlyhills.org/1682/Citywide-Holiday-Festivities",
         'id="pasadena-floatfest"',
-        "tournamentofroses.com/event/floatfest-a-rose-parade-showcase",
         'id="descanso-enchanted-forest-of-light"',
         "descansogardens.org/enchanted",
         'id="west-hollywood-night-window-david-smith"',
@@ -130,17 +134,13 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         'id="santa-monica-creating-route-66"',
         "santamonicahistory.org/exhibitions/creating-route-66",
         "santamonicahistory.org/visit",
-        'id="long-beach-el-dorado-winter-wonderland"',
-        "visitlongbeach.com/events/winter-wonderland-at-el-dorado-frontier",
         'id="pasadena-gateway-himalayan-art"',
         "pacificasiamuseum.usc.edu/whats-on-view",
         "pacificasiamuseum.usc.edu/visit-us",
-        'id="pasadena-bandfest"',
-        "tournamentofroses.com/event/bandfest",
         'id="los-angeles-grand-park-nyela"',
         "pressroom.musiccenter.org/news-releases/gloria-molina-grand-park-cancels",
         "beaches.lacounty.gov/2026-marina-del-rey-nye-fireworks-glow-party-canceled",
-        "New Year’s Eve weather and cancellations",
+        "New Year’s storm closures and schedule changes",
         "Best for:",
         "/directory?city=Burbank",
         "/directory?city=Pasadena",
@@ -321,7 +321,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Fifty-five Southern California holiday and winter plans" in response.text
+        assert "Fifty-one Southern California holiday and winter plans" in response.text
 
     image = client.get("/assets/articles/southern-california-september-events-2026.png")
     assert image.status_code == 200
@@ -332,8 +332,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 30 · Holiday guide" in response.text
-        assert "Fifty-five Southern California holiday and winter plans, ranked." in response.text
+        assert "Updated December 31 · Holiday guide" in response.text
+        assert "Fifty-one Southern California holiday and winter plans, ranked." in response.text
         assert re.search(
             r'href="(?:/white)?/articles/southern-california-september-events-2026'
             r'#long-beach-disney-on-ice-jump-in"[^>]*>\s*<img[^>]+>\s*'
@@ -349,47 +349,20 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
         assert "Beach Belles" not in response.text
         assert "A Christmas Carol" not in response.text
         for current in (
-            "Hopscotch",
-            "Kidspace Winter Frolic",
-            "Oshogatsu in Little Tokyo",
-            "Surf City Splash",
-            "Capistrano Lights",
-            "Noon Year's Eve",
-            "free 24-stop holiday decorating route",
-            "Decorating Places",
-            "Queen Mary gingerbread workshops",
-            "Aquarium Night Dive",
-            "Creating Route 66",
-            "Holly Daze Day Camp",
-            "Ducks home matinee",
-            "Pasadena Rose Parade · Jan 1",
-            "Julie Tolentino installation",
-            "Gateway to Himalayan Art",
-            "Jurassic Quest in Anaheim",
-            "Disney On Ice",
-            "Bandfest",
-            "Grand Park NYELA and the Marina del Rey fireworks are canceled.",
+            "The Pasadena Rose Parade has been postponed.",
+            "New Year’s storm closures and schedule changes",
             "Christopher Cross at Walt Disney Concert Hall",
-            "Salute to Vienna",
-            "Marina Lights",
-            "Air and Space Center, Pershing Square rink, and NightTales",
-            "Has the myth been shattered",
-            "LA Kings Holiday Ice Festival",
-            "Rose Parade float preview · Dec 30",
-            "Bob Baker",
-            "Floatfest",
-            "Frost on Fifth",
-            "Winter Fest OC",
-            "Peppermint Lounge",
-            "Winter Wonderland at El Dorado Frontier",
-            "Gilmore Girls Holidays",
-            "Held in Trust",
-            "Enchanted Forest of Light",
-            "Swiss Winter Village",
-            "WeHo Winter Ice Rink",
             "Long Beach family show · Dec 31",
+            "Pasadena Rose Parade · Postponed",
+            "The Academy Museum opens at noon",
+            "Aquarium of the Pacific opens at 9 a.m.",
+            "Surf City Splash",
+            "Floatfest",
         ):
             assert current in response.text
+        for expired in ("Capistrano Lights", "Decorating Places", "Bandfest", "Peppermint Lounge",
+                        "Queen Mary gingerbread workshops", "Winter Wonderland at El Dorado Frontier"):
+            assert expired not in response.text
         guide_html = ARTICLE.read_text(encoding="utf-8")
         for anchor in re.findall(
             r'class="homeEventFeature" href="[^"]*/southern-california-september-events-2026#([^"]+)"',
@@ -538,26 +511,22 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert cancellation and "were canceled" in cancellation
     assert "#los-angeles-grand-park-nyela" in cancellation
     for current in (
-        "Fifty-five Southern California holiday and winter plans",
+        "Fifty-one Southern California holiday and winter plans",
         "Hopscotch's new immersive-art space at West Harbor",
         "the L.A. County Arboretum in Arcadia",
         "January 2 Surf City Splash",
-        "Capistrano Lights on December 30",
         "December 31 Noon Year's Eve party",
         "free 24-stop holiday decorating route",
-        "Queen Mary gingerbread workshops",
         "Gerald Clarke: Beyond Words exhibition through April 3",
         "adults-only December 31 Night Dive",
         "Creating Route 66 at Santa Monica History Museum after it reopens January 2",
-        "December 28-31 Holly Daze Day Camp",
+        "December 31 Holly Daze Day Camp",
         "Anaheim Ducks home games January 1 and 3",
-        "January 1 Rose Parade",
+        "Rose Parade postponement",
         "free Julie Tolentino installation through January 23",
         "Gateway to Himalayan Art through January 10",
-        "Jurassic Quest at the Anaheim Convention Center December 30-31 and January 2-3",
+        "Jurassic Quest at the Anaheim Convention Center December 31 and January 2-3",
         "Disney On Ice: Jump In! in Long Beach December 31-January 3",
-        "December 30 Decorating Places",
-        "December 30 Bandfest",
         "Grand Park NYELA and the Marina del Rey Fireworks & Glow Party are canceled",
         "Christopher Cross at Walt Disney Concert Hall",
         "Salute to Vienna in Costa Mesa",
@@ -565,12 +534,11 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Holiday Ice Rink at Pershing Square",
         "NightTales",
         "Samuel Oschin Air and Space Center",
-        "December 1-31 Marina Lights",
-        "January 1-3 Floatfest",
+        "December 7-31 Marina Lights",
+        "pending Floatfest schedule",
         "LA Kings Holiday Ice Festival",
         "Route 66 centennial endpoint through December 31",
-        "Musique at La Monique on December 30",
-        "December 3-30 Peppermint Lounge",
+        "Musique at La Monique on January 6",
         "Bob Baker's November 28-January 3 Nutcracker",
         "Oshogatsu in Little Tokyo on January 1",
         "Frost on Fifth",
@@ -581,7 +549,6 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Swiss Winter Village",
         "Enchanted Forest of Light",
         "Winter Fest OC",
-        "November 28-December 30 Winter Wonderland at El Dorado Frontier",
         "December 12-January 10 Gilmore Girls Holidays",
         "Monuments of Stillness",
         "Holidays at the Disneyland Resort",
@@ -743,7 +710,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     pasadena = _public_review_live_query_response("What current events are covered in Pasadena?", "home_local_guide")
     assert "Old Pasadena Holiday Passport" not in pasadena
     assert "#old-pasadena-holiday-passport" not in pasadena
-    assert "January 1-3 Floatfest" in pasadena
+    assert "January 1 Rose Parade has been postponed" in pasadena
     assert "#pasadena-floatfest" in pasadena
     assert "A Christmas Carol" not in pasadena
     assert "Dare Mighty Things" not in pasadena
@@ -801,12 +768,13 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#winter-in-willmore-long-beach" not in long_beach
     assert "Shoreline Yacht Club Boat Parade" not in long_beach
     assert "#long-beach-shoreline-yacht-club-boat-parade" not in long_beach
-    assert "gingerbread workshops" in long_beach
-    assert "#queen-mary-gingerbread-workshops" in long_beach
+    assert "gingerbread workshops" not in long_beach
+    assert "#queen-mary-gingerbread-workshops" not in long_beach
     assert "Camerata's Messiah" not in long_beach
     assert "#long-beach-handels-messiah" not in long_beach
     assert "Solstice Sea Star Search" not in long_beach
     assert "#aquarium-solstice-sea-star-search" not in long_beach
+    assert "Aquarium of the Pacific opens at 9 a.m. on January 1" in long_beach
     assert "Night Dive" in long_beach
     assert "#aquarium-night-dive-new-years-eve" in long_beach
     assert "Grinch screening" not in long_beach
@@ -819,12 +787,12 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#khmer-town-night-market-long-beach" not in long_beach
     assert "Long Beach Turkey Trot" not in long_beach
     assert "#long-beach-turkey-trot" not in long_beach
-    assert "Peppermint Lounge" in long_beach
-    assert "#long-beach-peppermint-lounge" in long_beach
+    assert "Peppermint Lounge" not in long_beach
+    assert "#long-beach-peppermint-lounge" not in long_beach
     assert "Small Business Saturday" not in long_beach
     assert "#belmont-shore-small-business-saturday" not in long_beach
-    assert "Winter Wonderland at El Dorado Frontier" in long_beach
-    assert "#long-beach-el-dorado-winter-wonderland" in long_beach
+    assert "Winter Wonderland at El Dorado Frontier" not in long_beach
+    assert "#long-beach-el-dorado-winter-wonderland" not in long_beach
     assert "Belmont Shore Christmas Parade" not in long_beach
     assert "#belmont-shore-christmas-parade" not in long_beach
     assert "Christmas Tree Lighting" not in long_beach
@@ -869,6 +837,17 @@ def test_new_years_eve_cancellations_use_editorial_answer_in_public_chat(monkeyp
         answer = response.json()["answer"]
         assert "were canceled because of the storm forecast" in answer
         assert "#los-angeles-grand-park-nyela" in answer
+
+    event_changes = (
+        ("When is the Rose Parade?", "January 2 is the proposed date", "#pasadena-rose-parade-2027"),
+        ("Is Swiss Winter Village open on New Year’s Day?", "closed December 31 and January 1", "#santa-monica-swiss-winter-village"),
+        ("When is Oshogatsu?", "at Weller Court and Japanese Village Plaza", "#los-angeles-little-tokyo-oshogatsu"),
+    )
+    for message, status, anchor in event_changes:
+        response = client.post("/v1/ai/chat", json={"context": "public", "message": message, "page_path": "/"})
+        assert response.status_code == 200
+        assert status in response.json()["answer"]
+        assert anchor in response.json()["answer"]
 
 
 def test_current_city_counts_match_live_facet_context() -> None:
