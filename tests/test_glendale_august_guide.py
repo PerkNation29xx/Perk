@@ -92,12 +92,11 @@ def test_glendale_guide_is_cross_linked_and_available_to_public_answers() -> Non
     assert "Armenian Film Festival" not in answer
     assert "Glendale Tech Week" not in answer
     assert "Glendale International Film Festival" not in answer
-    assert "Artifacts from an Unborn Empire" in answer
+    assert "Gerald Clarke: Beyond Words" in answer
     assert "Forest Lawn Glendale" not in answer
-    assert "#artifacts-unborn-empire-glendale" in answer
+    assert "#glendale-gerald-clarke-beyond-words" in answer
     assert "Jewel City Concert Series" not in answer
-    assert "Artifacts from an Unborn Empire" in answer
-    assert "#artifacts-unborn-empire-glendale" in answer
+    assert "Artifacts from an Unborn Empire" not in answer
     assert "Southern California Open chess tournament" not in answer
     assert "Brand Summer Concert Series finale today" not in answer
     assert "Classic Film Under the Stars" not in answer

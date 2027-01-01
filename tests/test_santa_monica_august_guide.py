@@ -15,7 +15,7 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
     assert "Santa Monica has ten current plans" in html
-    assert 'dateModified": "2026-12-31"' in html
+    assert 'dateModified": "2027-01-01"' in html
     assert "10 ranked plans" in html
     for expected in (
         "Held in Trust",
@@ -24,29 +24,29 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
         "weather.gov/lox",
         "the email address on your Fever booking",
         "santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca",
-        "Closed December 31 and January 1.",
+        "Closed January 1.",
         "Reopens January 2 and runs through June 2027",
         "Portraits: Faces and Waves",
         "Pico Farmers Market",
         'id="santa-monica-farmers-markets"',
-        "Main Street Farmers Market on January 3",
+        "Main Street on Sunday, January 3.",
         "santamonica.com/event/pico-farmers-market/2027-01-02",
         "/articles/dine-la-winter-2027#santa-monica",
         "santamonica.com/event/main-street-farmers-market/2027-01-03",
         "Frost on Fifth",
         "downtownsm.com/holiday-happenings",
-        "Route 66 Centennial endpoint",
+        "Route 66 End of the Trail sign",
         "santamonica.com/event/route-66-centennial-celebration",
         "Creating Route 66: Road, Legend, Community",
         "santamonicahistory.org/exhibitions/creating-route-66",
         "Musique at La Monique",
         "January 6, 7–9:30 p.m.",
         "santamonica.com/event/musique-at-la-monique",
-        'id="santa-monica-playhouse-new-years-eve"',
-        "santamonicaplayhouse.com/nye2026.html",
-        'id="santa-monica-the-crow-new-years-eve"',
-        "eventbrite.com/e/2001406336228",
-        "eventbrite.com/e/2001636225834",
+        'id="santa-monica-papille-gustative-brunch"',
+        "papillegustativela.com/",
+        'id="santa-monica-marion-davies-guest-house"',
+        "santamonica.gov/places/cultural-venue/marion-davies-guest-house",
+        "tour-of-the-marion-davies-guest-house/2027-01-10/",
         "Best for:",
         "/directory?city=Santa%20Monica",
         "/articles/southern-california-september-events-2026",
@@ -54,6 +54,8 @@ def test_santa_monica_guide_is_current_and_reader_facing() -> None:
         assert expected in html
 
     for expired in (
+        "santa-monica-playhouse-new-years-eve",
+        "santa-monica-the-crow-new-years-eve",
         "main-street-farmers-market/2026-12-27",
         "Beach Belles",
         "LA Times Food Bowl",
@@ -124,12 +126,13 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 31 · Santa Monica" in response.text
+        assert "Updated January 1 · Santa Monica" in response.text
         assert "Ten current Santa Monica plans, ranked." in response.text
-        assert "#santa-monica-playhouse-new-years-eve" in response.text
+        assert "#santa-monica-papille-gustative-brunch" in response.text
+        assert "#santa-monica-marion-davies-guest-house" in response.text
+        assert "#santa-monica-the-crow-new-years-eve" not in response.text
         assert "Main Street Farmers Market on December 27" not in response.text
         assert "Renegade Craft" not in response.text
-        assert "Held in Trust" in response.text
         assert "Swiss Winter Village" in response.text
         assert "Veterans Day" not in response.text
         assert "Art in Motion" not in response.text
@@ -138,7 +141,6 @@ def test_santa_monica_routes_homepages_image_and_sitemap() -> None:
         assert "Great Los Angeles Walk" not in response.text
         assert "Frost on Fifth" in response.text
         assert "Candy Cane Drive" not in response.text
-        assert "Route 66 centennial endpoint" in response.text
         assert "Creating Route 66" in response.text
         assert "Beach Belles" not in response.text
         assert "Musique at La Monique" in response.text
@@ -165,12 +167,12 @@ def test_santa_monica_public_answer_is_current_and_scoped() -> None:
     )
 
     assert answer
-    assert "ranks ten New Year's and winter plans" in answer
+    assert "ranks ten winter plans" in answer
     assert "Renegade Craft" not in answer
     assert "Held in Trust" in answer
     assert "Swiss Winter Village" in answer
     assert "11 a.m.-10 p.m. on weekends" in answer
-    assert "closed December 31 and January 1" in answer
+    assert "closed January 1" in answer
     assert "Veterans Day" not in answer
     assert "Art in Motion" not in answer
     assert "Regent Santa Monica Beach" not in answer
@@ -178,7 +180,7 @@ def test_santa_monica_public_answer_is_current_and_scoped() -> None:
     assert "Great Los Angeles Walk" not in answer
     assert "Frost on Fifth" in answer
     assert "Candy Cane Drive" not in answer
-    assert "Route 66 Centennial Celebration" in answer
+    assert "Route 66 End of the Trail sign" in answer
     assert "The museum reopens January 2" in answer
     assert "Beach Belles" not in answer
     assert "Holiday Cheer on the Pier" not in answer
@@ -193,8 +195,8 @@ def test_santa_monica_public_answer_is_current_and_scoped() -> None:
     assert "Portraits: Faces and Waves" in answer
     assert "Pico Farmers Market resumes January 2" in answer
     assert "Main Street Farmers Market runs January 3" in answer
-    assert "Santa Monica Playhouse New Year's Eve Musical Revue" in answer
-    assert "The Crow hosts 5 p.m. family improv" in answer
+    assert "Papille Gustative offers live music brunch January 2-3" in answer
+    assert "Marion Davies Guest House has free walk-up tours January 10" in answer
     assert "LA Times Food Bowl" not in answer
     assert "Scott Silven" not in answer
     assert "Ghosts of the Miles" not in answer

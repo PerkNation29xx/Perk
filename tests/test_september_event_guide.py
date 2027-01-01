@@ -16,17 +16,20 @@ IMAGE = ROOT / "app" / "web" / "home_portal" / "assets" / "articles" / "southern
 def test_fall_guide_is_current_substantial_and_source_backed() -> None:
     html = ARTICLE.read_text(encoding="utf-8")
 
-    assert "Fifty-one Southern California holiday and winter plans" in html
-    assert 'dateModified": "2026-12-31"' in html
+    assert "Forty-eight Southern California holiday and winter plans" in html
+    assert 'dateModified": "2027-01-01"' in html
     for expired in (
         "Capistrano Lights", "Decorating Places", "Bandfest", "Gingerbread House Holiday Workshops",
-        "Peppermint Lounge", "Winter Wonderland at El Dorado Frontier", "Rose Parade is scheduled for 8 a.m.",
+        "Peppermint Lounge", "Winter Wonderland at El Dorado Frontier",
+        "Holly Daze Day Camp", "Night Dive", "Queen Mary New Year's Eve Masquerade",
+        "Marina Lights", "Christopher Cross", "Artifacts from an Unborn Empire",
+        "January 2 is the proposed date", "Floatfest schedule pending",
     ):
         assert expired not in html
     assert "Equestfest" not in html
     assert "vs. Toronto" not in html
     assert "best free all-ages Los Angeles countdown" not in html
-    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 52))
+    assert [int(value) for value in re.findall(r'<h2 id="[^"]+">(\d+)\.', html)] == list(range(1, 49))
 
     for expected in (
         'id="pershing-square-holiday-ice-rink"',
@@ -34,8 +37,10 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "museum.forestlawn.com/pages/california-visionaries",
         'id="pasadena-manet-norton-simon"',
         "nortonsimon.org/about/press/news-archive-2026/making-history-manets-execution",
-        'id="long-beach-queen-mary-nye-masquerade"',
-        "queenmary.com/new-years-eve-celebrations.htm",
+        'id="long-beach-downtown-draws"',
+        "lbma.org/events/events-downtown-draws",
+        'id="long-beach-anime-los-angeles"',
+        "animelosangeles.org/locations/event-hours-and-schedules/",
         'id="los-angeles-art-show-2027"',
         "laconventioncenter.com/events/detail/la-art-show-2027",
         'href="/articles/santa-monica-august-2026-guide#santa-monica-farmers-markets"',
@@ -52,8 +57,6 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "arboretum.org/visit/",
         'id="huntington-beach-surf-city-splash"',
         "thelocalhb.com/surf-city-splash",
-        'id="burbank-noon-years-eve"',
-        "burbankca.gov/web/parks-recreation/special-events2",
         'id="burbank-holiday-decorating-route"',
         "burbankca.gov/ourburbank",
         'id="glendale-gerald-clarke-beyond-words"',
@@ -62,10 +65,10 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "nhl.com/ducks/schedule",
         "hondacenter.com/hondacenter/plan-your-visit/know-before-you-go",
         'id="pasadena-rose-parade-2027"',
-        "Pasadena Rose Parade postponed",
-        "Floatfest schedule pending",
-        "tournamentofroses.com/weather-updates",
-        "pasadenacenter.visitpasadena.com/events/annual-events/floatfest/",
+        "Saturday, January 2 at 8 a.m. in Pasadena.",
+        "January 2, 1–5 p.m., and January 3, 9 a.m.–4 p.m.",
+        "tournamentofroses.com/event/rose-parade/",
+        "tournamentofroses.com/event/tickets/",
         'id="los-angeles-academy-museum-marilyn-monroe"',
         "academymuseum.org/exhibitions/marilyn-monroe-hollywood-icon",
         'id="long-beach-aquarium-daytime"',
@@ -73,20 +76,17 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         'id="los-angeles-christmas-carol-goes-wrong"',
         'id="beverly-hills-the-heiress-greystone"',
         "theatre40.org/productions/the-heiress-at-greystone-mansion",
-        "Closed December 31 and January 1.",
+        "Closed January 1 due to rain.",
         'id="anaheim-jurassic-quest"',
         "jurassicquest.com/events/ZY0Q1P",
         'id="long-beach-disney-on-ice-jump-in"',
         "visitlongbeach.com/events/disney-on-ice-presents-jump-in",
-        'id="marina-lights"',
-        "visitmdr.com/annual-events/marina-lights",
         'id="bob-baker-nutcracker"',
         "bobbakermarionettetheater.com/around-town/nutcracker-sierra-madre-playhouse-2026",
         'id="kidspace-winter-frolic"',
         "kidspacemuseum.org/event/winter-frolic-5",
         'id="los-angeles-little-tokyo-oshogatsu"',
         "littletokyola.org/holidays",
-        "visitlongbeach.com/blog/ring-in-the-new-year-in-long-beach/",
         "vendor village runs January 2–3",
         'id="nhm-nighttales"',
         "nhm.org/calendar/nighttales-museum-experience",
@@ -94,9 +94,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "4v0naphs6kscmrssg0n2ejrsce/202611041100",
         'id="santa-monica-swiss-winter-village"',
         "santamonica.gov/events/4wx2fvcbp85r6xfewhcdhex9ca",
-        "January 2–3, 11 a.m.–10 p.m., weather permitting.",
-        'id="los-angeles-christopher-cross-nye"',
-        "laphil.com/events/instances/a7cmq0ay",
+        "January 2–3, 11 a.m.–10 p.m.",
+        "swisswintervillage.com/santa-monica/activities/",
         'id="costa-mesa-salute-to-vienna"',
         "salutetovienna.com/concerts/costa-mesa",
         'id="anaheim-disneyland-holidays"',
@@ -119,13 +118,8 @@ def test_fall_guide_is_current_substantial_and_source_backed() -> None:
         "thebroad.org/art/collection-exhibitions/has-myth-been-shattered",
         'id="winter-fest-oc-costa-mesa"',
         "ocfair.com/event/winter-fest-oc-2026",
-        'id="aquarium-night-dive-new-years-eve"',
-        "aquariumofpacific.org/events/info/newyearseve",
-        "tickets.aquariumofpacific.org/webstore/shop/viewItems.aspx",
         'id="burbank-gilmore-girls-holidays"',
         "visitburbank.com/events/gilmore-girls-holidays",
-        'id="burbank-holly-daze-day-camp"',
-        "burbankca.gov/web/parks-recreation/holly-daze-day-camp",
         'id="west-hollywood-winter-ice-rink"',
         "wehoicerink.com",
         "weho.org/community/recreation-services/ice-rink",
@@ -321,7 +315,7 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     ):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Fifty-one Southern California holiday and winter plans" in response.text
+        assert "Forty-eight Southern California holiday and winter plans" in response.text
 
     image = client.get("/assets/articles/southern-california-september-events-2026.png")
     assert image.status_code == 200
@@ -332,8 +326,8 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
     for route in ("/", "/white/"):
         response = client.get(route)
         assert response.status_code == 200
-        assert "Updated December 31 · Holiday guide" in response.text
-        assert "Fifty-one Southern California holiday and winter plans, ranked." in response.text
+        assert "Updated January 1 · Winter guide" in response.text
+        assert "Forty-eight Southern California holiday and winter plans, ranked." in response.text
         assert re.search(
             r'href="(?:/white)?/articles/southern-california-september-events-2026'
             r'#long-beach-disney-on-ice-jump-in"[^>]*>\s*<img[^>]+>\s*'
@@ -349,13 +343,12 @@ def test_fall_guide_routes_homepages_image_and_sitemap() -> None:
         assert "Beach Belles" not in response.text
         assert "A Christmas Carol" not in response.text
         for current in (
-            "The Pasadena Rose Parade has been postponed.",
-            "New Year’s storm closures and schedule changes",
-            "Christopher Cross at Walt Disney Concert Hall",
-            "Long Beach family show · Dec 31",
-            "Pasadena Rose Parade · Postponed",
-            "The Academy Museum opens at noon",
-            "Aquarium of the Pacific opens at 9 a.m.",
+            "Pasadena Rose Parade is confirmed for January 2 at 8 a.m.",
+            "storm closures and schedule changes",
+            "Long Beach family show · Jan 1–3",
+            "Pasadena Rose Parade · Jan 2",
+            "Academy Museum’s noon opening",
+            "Aquarium of the Pacific",
             "Surf City Splash",
             "Floatfest",
         ):
@@ -511,33 +504,29 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert cancellation and "were canceled" in cancellation
     assert "#los-angeles-grand-park-nyela" in cancellation
     for current in (
-        "Fifty-one Southern California holiday and winter plans",
+        "Forty-eight Southern California holiday and winter plans",
         "Hopscotch's new immersive-art space at West Harbor",
         "the L.A. County Arboretum in Arcadia",
         "January 2 Surf City Splash",
-        "December 31 Noon Year's Eve party",
         "free 24-stop holiday decorating route",
         "Gerald Clarke: Beyond Words exhibition through April 3",
-        "adults-only December 31 Night Dive",
         "Creating Route 66 at Santa Monica History Museum after it reopens January 2",
-        "December 31 Holly Daze Day Camp",
         "Anaheim Ducks home games January 1 and 3",
-        "Rose Parade postponement",
+        "January 2 Rose Parade and January 2-3 Floatfest",
         "free Julie Tolentino installation through January 23",
         "Gateway to Himalayan Art through January 10",
-        "Jurassic Quest at the Anaheim Convention Center December 31 and January 2-3",
-        "Disney On Ice: Jump In! in Long Beach December 31-January 3",
-        "Grand Park NYELA and the Marina del Rey Fireworks & Glow Party are canceled",
-        "Christopher Cross at Walt Disney Concert Hall",
+        "Jurassic Quest at the Anaheim Convention Center January 2-3",
+        "Disney On Ice: Jump In! in Long Beach January 1-3",
+        "Grand Park NYELA and the Marina del Rey Fireworks & Glow Party were canceled",
         "Salute to Vienna in Costa Mesa",
         "Kidspace Winter Frolic through January 10",
         "Holiday Ice Rink at Pershing Square",
         "NightTales",
         "Samuel Oschin Air and Space Center",
-        "December 7-31 Marina Lights",
-        "pending Floatfest schedule",
+        "Downtown Draws January 3",
+        "Animé Los Angeles January 7-10",
         "LA Kings Holiday Ice Festival",
-        "Route 66 centennial endpoint through December 31",
+        "year-round Route 66 End of the Trail sign",
         "Musique at La Monique on January 6",
         "Bob Baker's November 28-January 3 Nutcracker",
         "Oshogatsu in Little Tokyo on January 1",
@@ -553,11 +542,10 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
         "Monuments of Stillness",
         "Holidays at the Disneyland Resort",
         "nightly holiday lights",
-        "December 11-January 3 Winter Ice Rink",
+        "Winter Ice Rink, closed January 1 and scheduled January 2-3",
         "with 11 a.m.-10 p.m. weekend hours",
         "California Visionaries exhibition through February 7",
         "Manet exhibition at the Norton Simon Museum through March 1",
-        "Queen Mary Masquerade on December 31",
         "January 6-10 LA Art Show",
     ):
         assert current in general
@@ -693,10 +681,10 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "#burbank-winter-arts-festival" not in burbank
     assert "Gilmore Girls Holidays" in burbank
     assert "#burbank-gilmore-girls-holidays" in burbank
-    assert "Holly Daze Day Camp" in burbank
-    assert "#burbank-holly-daze-day-camp" in burbank
-    assert "Noon Year's Eve" in burbank
-    assert "#burbank-noon-years-eve" in burbank
+    assert "Holly Daze Day Camp" not in burbank
+    assert "#burbank-holly-daze-day-camp" not in burbank
+    assert "Noon Year's Eve" not in burbank
+    assert "#burbank-noon-years-eve" not in burbank
     assert "Moonlight Hike" not in burbank
     assert "#burbank-moonlight-hike" not in burbank
     assert "Winter Wine Walk" not in burbank
@@ -710,7 +698,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     pasadena = _public_review_live_query_response("What current events are covered in Pasadena?", "home_local_guide")
     assert "Old Pasadena Holiday Passport" not in pasadena
     assert "#old-pasadena-holiday-passport" not in pasadena
-    assert "January 1 Rose Parade has been postponed" in pasadena
+    assert "Rose Parade is confirmed for January 2 at 8 a.m." in pasadena
     assert "#pasadena-floatfest" in pasadena
     assert "A Christmas Carol" not in pasadena
     assert "Dare Mighty Things" not in pasadena
@@ -747,7 +735,7 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     glendale = _public_review_live_query_response("What current events are covered in Glendale?", "home_local_guide")
     assert "Clothing Swap and Repair Café" not in glendale
     assert "#glendale-clothing-swap-repair-cafe" not in glendale
-    assert "Artifacts from an Unborn Empire" in glendale
+    assert "Artifacts from an Unborn Empire" not in glendale
     assert "Post-Turkey Harvest Hike" not in glendale
     assert "#glendale-post-turkey-harvest-hike" not in glendale
     assert "City Hall tree lighting" not in glendale
@@ -775,8 +763,9 @@ def test_public_answers_use_only_current_fall_recommendations() -> None:
     assert "Solstice Sea Star Search" not in long_beach
     assert "#aquarium-solstice-sea-star-search" not in long_beach
     assert "Aquarium of the Pacific opens at 9 a.m. on January 1" in long_beach
-    assert "Night Dive" in long_beach
-    assert "#aquarium-night-dive-new-years-eve" in long_beach
+    assert "Night Dive" not in long_beach
+    assert "#long-beach-downtown-draws" in long_beach
+    assert "#long-beach-anime-los-angeles" in long_beach
     assert "Grinch screening" not in long_beach
     assert "#queen-mary-grinch-screening" not in long_beach
     assert "Morning Knockout" not in long_beach
@@ -839,8 +828,10 @@ def test_new_years_eve_cancellations_use_editorial_answer_in_public_chat(monkeyp
         assert "#los-angeles-grand-park-nyela" in answer
 
     event_changes = (
-        ("When is the Rose Parade?", "January 2 is the proposed date", "#pasadena-rose-parade-2027"),
-        ("Is Swiss Winter Village open on New Year’s Day?", "closed December 31 and January 1", "#santa-monica-swiss-winter-village"),
+        ("When is the Rose Parade?", "January 2 at 8 a.m. Pacific", "#pasadena-rose-parade-2027"),
+        ("Is Swiss Winter Village open on New Year’s Day?", "closed January 1", "#santa-monica-swiss-winter-village"),
+        ("When is Floatfest?", "January 2 from 1-5 p.m. and January 3 from 9 a.m.-4 p.m.", "#pasadena-floatfest"),
+        ("Is the WeHo Winter Ice Rink open today?", "closed January 1 due to rain", "#west-hollywood-winter-ice-rink"),
         ("When is Oshogatsu?", "at Weller Court and Japanese Village Plaza", "#los-angeles-little-tokyo-oshogatsu"),
     )
     for message, status, anchor in event_changes:

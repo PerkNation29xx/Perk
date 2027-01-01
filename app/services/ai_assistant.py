@@ -781,7 +781,7 @@ def _home_local_guide_context(*, db: Optional[Session]) -> str:
             "",
             "Editorial/review coverage currently surfaced for PerkNation readers:",
             "- Fashion guide: the completed 2026 CMC holiday sample-sale series, Fashion District shopping, and completed Miami Fashion Week and LA Market Week as season context.",
-            "- Events coverage: the ranked 51-plan Southern California winter guide and all 32 NFL team schedules organized by AFC and NFC, with Chargers, Rams, and 49ers featured.",
+            "- Events coverage: the ranked 48-plan Southern California winter guide and all 32 NFL team schedules organized by AFC and NFC, with Chargers, Rams, and 49ers featured.",
             "- Restaurant coverage: current local directory listings, Pasadena restaurant picks, and broader dining discovery.",
             "",
             "Answering rules:",
@@ -811,12 +811,12 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
     {
         "category": "Events, concerts, festivals, arts, sports, and local culture",
         "city": "Southern California",
-        "title": "Fifty-one Southern California holiday and winter plans",
-        "timing": "December 31, 2026-June 2027",
+        "title": "Forty-eight Southern California holiday and winter plans",
+        "timing": "January-June 2027",
         "route": "/articles/southern-california-september-events-2026",
         "details": (
-            "Ranked guide to the L.A. County Arboretum in Arcadia, Oshogatsu in Little Tokyo on January 1, Pasadena's Rose Parade postponement and pending Floatfest schedule, Creating Route 66 at Santa Monica History Museum after it reopens January 2, Burbank's December 31 Holly Daze Day Camp and free 24-stop holiday decorating route, Musique at La Monique on January 6, Huntington Beach's January 2 Surf City Splash and January 2-3 vendor village, Anaheim Ducks home games January 1 and 3, Fulcrum Arts' free Julie Tolentino installation through January 23, USC Pacific Asia Museum's Gateway to Himalayan Art through January 10, the Aquarium's adults-only December 31 Night Dive, Glendale's free Gerald Clarke: Beyond Words exhibition through April 3, Jurassic Quest at the Anaheim Convention Center December 31 and January 2-3, Disney On Ice: Jump In! in Long Beach December 31-January 3, Burbank's December 31 Noon Year's Eve party, Christopher Cross at Walt Disney Concert Hall on December 31 and Salute to Vienna in Costa Mesa on January 3, Hopscotch's new immersive-art space at West Harbor, and December 7-31 Marina Lights. It also covers the November 12-January 3 Holiday Ice Rink at Pershing Square, Natural History Museum's November 12-January 10 NightTales experience, the newly open Samuel Oschin Air and Space Center, the November 27-January 3 LA Kings Holiday Ice Festival at L.A. LIVE, Bob Baker's November 28-January 3 Nutcracker, Kidspace Winter Frolic through January 10, Santa Monica's November 5-January 18 Frost on Fifth rink, the Route 66 centennial endpoint through December 31, the November 20-January 10 L.A. Zoo Lights, and The Broad's free November 21-April 4 Has the myth been shattered exhibition. "
-            "Also covers Costa Mesa's November 27-January 3 Winter Fest OC; Anaheim's November 13-January 6 Holidays at the Disneyland Resort; Burbank's December 12-January 10 Gilmore Girls Holidays; West Hollywood's December 11-January 3 Winter Ice Rink; West Hollywood's free Night Window exhibition reopening January 2 through January 16; Descanso Gardens' November 22-January 9 Enchanted Forest of Light; Beverly Hills' long-run Monuments of Stillness sculpture walk and nightly holiday lights; the Lucas Museum; Pasadena's Route 66 exhibition; Santa Monica's Swiss Winter Village, closed December 31 and January 1 and scheduled January 2-3 with 11 a.m.-10 p.m. weekend hours, plus Held in Trust and Portraits: Faces and Waves exhibitions; The Huntington's Laura Aguilar exhibition; the Academy Museum's The Horror Show; and Glendale's Artifacts from an Unborn Empire. New picks include Glendale's free California Visionaries exhibition through February 7, Pasadena's Manet exhibition at the Norton Simon Museum through March 1 (closed December 31 and January 1), the Queen Mary Masquerade on December 31, the January 6-10 LA Art Show, the Academy Museum’s noon New Year’s Day opening and Marilyn Monroe exhibition, Long Beach’s daytime Aquarium of the Pacific, Christmas Carol Goes Wrong at the Ahmanson, and The Heiress inside Greystone Mansion. Grand Park NYELA and the Marina del Rey Fireworks & Glow Party are canceled. Check organizer updates and weather alerts for outdoor events."
+            "Ranked guide to the L.A. County Arboretum in Arcadia, closed January 1 due to rain, Oshogatsu in Little Tokyo on January 1, the January 2 Rose Parade and January 2-3 Floatfest, Creating Route 66 at Santa Monica History Museum after it reopens January 2, Burbank's free 24-stop holiday decorating route, Musique at La Monique on January 6, Huntington Beach's January 2 Surf City Splash and January 2-3 vendor village, Anaheim Ducks home games January 1 and 3, Fulcrum Arts' free Julie Tolentino installation through January 23, USC Pacific Asia Museum's Gateway to Himalayan Art through January 10, Glendale's free Gerald Clarke: Beyond Words exhibition through April 3, Jurassic Quest at the Anaheim Convention Center January 2-3, Disney On Ice: Jump In! in Long Beach January 1-3, Downtown Draws January 3, Animé Los Angeles January 7-10, Salute to Vienna in Costa Mesa January 3, and Hopscotch's new immersive-art space at West Harbor. It also covers the Holiday Ice Rink at Pershing Square, Natural History Museum's NightTales experience, the Samuel Oschin Air and Space Center, the LA Kings Holiday Ice Festival, Bob Baker's November 28-January 3 Nutcracker, Kidspace Winter Frolic through January 10, Santa Monica's Frost on Fifth and year-round Route 66 End of the Trail sign, L.A. Zoo Lights, and The Broad's free Has the myth been shattered exhibition. "
+            "Also covers Costa Mesa's Winter Fest OC; Anaheim's Holidays at the Disneyland Resort; Burbank's December 12-January 10 Gilmore Girls Holidays; West Hollywood's Winter Ice Rink, closed January 1 and scheduled January 2-3, and free Night Window exhibition reopening January 2; Descanso Gardens' Enchanted Forest of Light; Beverly Hills' Monuments of Stillness sculpture walk and nightly holiday lights; the Lucas Museum; Pasadena's Route 66 exhibition; Santa Monica's Swiss Winter Village, reopening January 2 with 11 a.m.-10 p.m. weekend hours, plus Held in Trust and Portraits: Faces and Waves exhibitions; The Huntington's Laura Aguilar exhibition; the Academy Museum's The Horror Show and Marilyn Monroe exhibition; the free California Visionaries exhibition through February 7; the Manet exhibition at the Norton Simon Museum through March 1, closed January 1; the January 6-10 LA Art Show; Long Beach’s daytime Aquarium of the Pacific; Christmas Carol Goes Wrong at the Ahmanson; and The Heiress inside Greystone Mansion. Grand Park NYELA and the Marina del Rey Fireworks & Glow Party were canceled. Check the venue for any further weather changes."
         ),
     },
 
@@ -903,11 +903,11 @@ _PUBLIC_REVIEW_COVERAGE_ITEMS = (
     {
         "category": "Concerts, coastal art, wellness, movies, markets, and local history",
         "city": "Santa Monica",
-        "title": "Santa Monica New Year's and winter events guide",
-        "timing": "December 31, 2026-June 2027",
+        "title": "Santa Monica winter events guide",
+        "timing": "January-June 2027",
         "route": "/articles/santa-monica-august-2026-guide",
         "details": (
-            "Ten current plans covering The Crow’s 5 p.m. family improv and 8 p.m. stand-up on December 31, the Santa Monica Playhouse New Year's Eve Musical Revue at 7 and 10:30 p.m. on December 31, the Route 66 centennial endpoint through December 31, Frost on Fifth, Creating Route 66 after the Santa Monica History Museum reopens January 2, Musique at La Monique on January 6, the Held in Trust city-art exhibition, Swiss Winter Village at the Pier, closed December 31 and January 1, and the Portraits: Faces and Waves photography exhibition after the Beach House reopens January 4, and the Sunday Main Street Farmers Market on January 3, with the January 2 Pico Farmers Market at Virginia Avenue Park from 8 a.m.-1 p.m."
+            "Ten current winter plans covering the year-round Route 66 End of the Trail sign, Frost on Fifth, Creating Route 66 after the Santa Monica History Museum reopens January 2, Papille Gustative’s live music brunch January 2-3, free Marion Davies Guest House tours January 10, Musique at La Monique January 6, Held in Trust, Swiss Winter Village at the Pier reopening January 2, Portraits: Faces and Waves after the Beach House reopens January 4, and January 2-3 farmers markets in Pico and on Main Street."
         ),
     },
     {
@@ -1932,6 +1932,9 @@ def _is_public_review_query(text: str) -> bool:
             "floatfest",
             "swiss winter village",
             "oshogatsu",
+            "weho winter ice rink",
+            "west hollywood ice rink",
+            "west hollywood winter ice rink",
             "restaurant review",
             "restaurant reviews",
             "restaurants listed",
@@ -1961,17 +1964,25 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
 
     if _contains_any(text, ("rose parade", "floatfest")):
         return (
-            "The Tournament of Roses postponed the January 1 Rose Parade because of the storm. "
-            "January 2 is the proposed date, with an official update due at noon Pacific on December 31. "
-            "Check the organizer’s weather notice for confirmation and new Floatfest times. "
-            "See /articles/southern-california-september-events-2026#pasadena-rose-parade-2027."
+            "The Pasadena Rose Parade is confirmed for Saturday, January 2 at 8 a.m. Pacific. "
+            "Floatfest runs January 2 from 1-5 p.m. and January 3 from 9 a.m.-4 p.m. "
+            "See /articles/southern-california-september-events-2026#pasadena-rose-parade-2027 for parade details "
+            "or /articles/southern-california-september-events-2026#pasadena-floatfest for Floatfest tickets."
         )
 
     if "swiss winter village" in text:
         return (
-            "Swiss Winter Village at the Santa Monica Pier is closed December 31 and January 1 because of weather. "
-            "The remaining dates are January 2 and 3, weather permitting. "
+            "Swiss Winter Village at the Santa Monica Pier is closed January 1 because of weather. "
+            "The organizer announced a January 2 reopening, with 11 a.m.-10 p.m. hours January 2 and 3. "
             "See /articles/santa-monica-august-2026-guide#santa-monica-swiss-winter-village for venue updates and indoor alternatives."
+        )
+
+    if _contains_any(text, ("weho winter ice rink", "west hollywood ice rink", "west hollywood winter ice rink")):
+        return (
+            "The WeHo Winter Ice Rink is closed January 1 due to rain. "
+            "The remaining sessions are scheduled January 2-3, starting at noon each day. "
+            "Check the rink’s booking page for availability and weather updates. "
+            "See /articles/southern-california-september-events-2026#west-hollywood-winter-ice-rink."
         )
 
     if "oshogatsu" in text:
@@ -2028,7 +2039,7 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
         return "\n".join(
             (
                 "Nisei Week's 2026 Little Tokyo festival concluded on August 23, so PerkNation no longer presents its event guide as active.",
-                "For current Los Angeles planning, browse /directory?city=Los%20Angeles for 61 listings or open /articles/southern-california-september-events-2026 for current December and winter events.",
+                "For current Los Angeles planning, browse /directory?city=Los%20Angeles for 61 listings or open /articles/southern-california-september-events-2026 for current January and winter events.",
             )
         )
 
@@ -2036,7 +2047,7 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
         return "\n".join(
             (
                 "PerkNation's Labor Day Orange County event coverage concluded on September 6 and is no longer presented as current.",
-                "Current Orange County coverage includes Anaheim Ducks home games January 1 and 3, Huntington Beach's January 2 Surf City Splash and January 2-3 vendor village, Jurassic Quest at the Anaheim Convention Center December 31 and January 2-3, Costa Mesa's Winter Fest OC through January 3 and Salute to Vienna at 3 p.m. January 3, and Holidays at the Disneyland Resort through January 6.",
+                "Current Orange County coverage includes Anaheim Ducks home games January 1 and 3, Huntington Beach's January 2 Surf City Splash and January 2-3 vendor village, Jurassic Quest at the Anaheim Convention Center January 2-3, Costa Mesa's Winter Fest OC through January 3 and Salute to Vienna at 3 p.m. January 3, and Holidays at the Disneyland Resort through January 6.",
                 "Open /articles/southern-california-september-events-2026#huntington-beach-surf-city-splash, /articles/southern-california-september-events-2026#anaheim-ducks-new-year-home-games, /articles/southern-california-september-events-2026#anaheim-jurassic-quest, /articles/southern-california-september-events-2026#winter-fest-oc-costa-mesa, /articles/southern-california-september-events-2026#costa-mesa-salute-to-vienna, or /articles/southern-california-september-events-2026#anaheim-disneyland-holidays for practical guidance; browse the live directory for Anaheim, Huntington Beach, Orange, Costa Mesa, and other Orange County cities.",
             )
         )
@@ -2053,9 +2064,9 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_long_beach:
         return "\n".join(
             (
-                "Disney On Ice: Jump In! runs at Long Beach Arena December 31-January 3. The Aquarium of the Pacific opens at 9 a.m. on January 1. December 31 evening options include the Queen Mary Masquerade and the Aquarium's adults-only Night Dive. Confirm the Queen Mary's fireworks before traveling to an outdoor viewing spot.",
-                "Night Dive is an advance-purchase event for ages 18 and older. The daytime aquarium has indoor Pacific galleries and daily presentations.",
-                "Open /articles/southern-california-september-events-2026#long-beach-aquarium-daytime, #long-beach-disney-on-ice-jump-in, #long-beach-queen-mary-nye-masquerade, or #aquarium-night-dive-new-years-eve for practical guidance and links into 208 Long Beach listings.",
+                "Disney On Ice: Jump In! runs at Long Beach Arena January 1-3. The Aquarium of the Pacific opens at 9 a.m. on January 1.",
+                "Downtown Draws is free January 3 at LBMA Downtown. Animé Los Angeles runs January 7-10 at the Long Beach Convention Center with panels, cosplay and an artist hall.",
+                "Open /articles/southern-california-september-events-2026#long-beach-aquarium-daytime, #long-beach-disney-on-ice-jump-in, #long-beach-downtown-draws, or #long-beach-anime-los-angeles for practical guidance and links into 208 Long Beach listings.",
                 "For retrospective festival coverage, /articles/vans-warped-tour-long-beach-2026 includes official videos, emerging-artist portraits, and local waterfront context.",
             )
         )
@@ -2071,15 +2082,15 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_santa_monica and not wants_restaurants:
         return "\n".join(
             (
-                "The current PerkNation Santa Monica guide ranks ten New Year's and winter plans:",
+                "The current PerkNation Santa Monica guide ranks ten winter plans:",
                 "- Frost on Fifth runs November 5-January 18 at Fifth Street and Arizona Avenue, with weekday afternoon-evening hours and noon openings on weekends and holidays; reserve a dated skating ticket and check the outdoor rink's status before traveling.",
-                "- The Route 66 Centennial Celebration continues through December 31 at Santa Monica's western terminus and End of the Trail sign, making it a flexible self-guided history and photo stop.",
+                "- The Route 66 End of the Trail sign is a year-round history and photo stop at Santa Monica Pier.",
                 "- Creating Route 66: Road, Legend, Community explores the highway through historic photographs and artifacts at Santa Monica History Museum. The museum reopens January 2 and the exhibition runs through June 2027.",
-                "- The Santa Monica Playhouse New Year's Eve Musical Revue offers a 7 p.m. family show and 10:30 p.m. midnight show on December 31. See /articles/santa-monica-august-2026-guide#santa-monica-playhouse-new-years-eve for booking guidance.",
-                "- The Crow hosts 5 p.m. family improv and 8 p.m. stand-up on December 31 at Bergamot Station. See /articles/santa-monica-august-2026-guide#santa-monica-the-crow-new-years-eve for tickets.",
+                "- Papille Gustative offers live music brunch January 2-3 from 11 a.m.-2 p.m. on Main Street. See /articles/santa-monica-august-2026-guide#santa-monica-papille-gustative-brunch for reservations and market pairing.",
+                "- Marion Davies Guest House has free walk-up tours January 10 from noon to 2 p.m. See /articles/santa-monica-august-2026-guide#santa-monica-marion-davies-guest-house for details.",
                 "- Musique at La Monique offers live jazz with dinner, cocktails, and wine on January 6 from 7-9:30 p.m.; confirm the selected date and restaurant terms before traveling.",
                 "- Held in Trust brings 16 Southern California artists from the city's Art Bank Collection together through March 20, Wednesday-Saturday from 11 a.m.-5 p.m., except city holidays.",
-                "- Swiss Winter Village at the Pier is closed December 31 and January 1. For January 2-3, the organizer lists 11 a.m.-10 p.m. on weekends. Check the venue and your booking email before traveling.",
+                "- Swiss Winter Village at the Pier is closed January 1. The organizer announced a January 2 reopening and lists 11 a.m.-10 p.m. on weekends. Check the venue and your booking email before traveling.",
                 "- The free Portraits: Faces and Waves exhibition resumes after the Beach House reopens January 4, while the Main Street Farmers Market runs January 3 from 8:30 a.m.-1:30 p.m. and the Pico Farmers Market resumes January 2 at Virginia Avenue Park from 8 a.m.-1 p.m.",
                 "Open /articles/santa-monica-august-2026-guide for rankings, best-for notes, transit, official sources, and directory links.",
             )
@@ -2106,15 +2117,15 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_burbank and not wants_restaurants:
         return "\n".join(
             (
-                "Current Burbank holiday coverage includes the final Holly Daze Day Camp day December 31, the city's free 24-stop holiday decorating route after resident voting closed, the registered December 31 Noon Year's Eve party for ages four to eight, and ticketed Gilmore Girls Holidays at Warner Bros. Studio Tour through January 10.",
-                "Open /articles/southern-california-september-events-2026#burbank-holly-daze-day-camp, #burbank-holiday-decorating-route, #burbank-noon-years-eve, or #burbank-gilmore-girls-holidays for practical guidance, or browse /directory?city=Burbank for 968 local listings.",
+                "Current Burbank holiday coverage includes ticketed Gilmore Girls Holidays at Warner Bros. Studio Tour through January 10 and the city's free 24-stop holiday decorating route. Individual displays may wind down after New Year's.",
+                "Open /articles/southern-california-september-events-2026#burbank-gilmore-girls-holidays or #burbank-holiday-decorating-route for practical guidance, or browse /directory?city=Burbank for 968 local listings.",
             )
         )
 
     if wants_pasadena and not wants_restaurants:
         return "\n".join(
             (
-                "The January 1 Rose Parade has been postponed. January 2 is the proposed date pending the Tournament of Roses update at noon Pacific on December 31. Check for revised Floatfest times before traveling. The guide also covers Manet at the Norton Simon Museum through March 1, Fulcrum Arts' free Julie Tolentino installation through January 23, USC Pacific Asia Museum's Gateway to Himalayan Art through January 10, Kidspace Winter Frolic through January 10, Bob Baker's Nutcracker in Sierra Madre, Pasadena Museum of History's Route 66 exhibition, and The Huntington's Laura Aguilar exhibition.",
+                "The Rose Parade is confirmed for January 2 at 8 a.m. and Floatfest opens that afternoon at 1 p.m. The Rose Bowl Game is still January 1 at 5 p.m. The guide also covers Manet at the Norton Simon Museum through March 1, Fulcrum Arts' free Julie Tolentino installation through January 23, USC Pacific Asia Museum's Gateway to Himalayan Art through January 10, Kidspace Winter Frolic through January 10, Bob Baker's Nutcracker in Sierra Madre, Pasadena Museum of History's Route 66 exhibition, and The Huntington's Laura Aguilar exhibition.",
                 "See /articles/southern-california-september-events-2026#pasadena-rose-parade-2027 for the parade notice and #pasadena-floatfest for Floatfest guidance. For exhibitions see #pasadena-julie-tolentino-and-never-ends, #pasadena-gateway-himalayan-art, #pasadena-manet-norton-simon, #pasadena-route-66-exhibition, or #laura-aguilar-day-of-the-dead. For families see #kidspace-winter-frolic or #bob-baker-nutcracker. Browse /directory?city=Pasadena for 563 local listings.",
             )
         )
@@ -2122,8 +2133,8 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
     if wants_glendale and not wants_restaurants:
         return "\n".join(
             (
-                "Current Glendale-area coverage includes the free California Visionaries exhibition at Forest Lawn Museum through February 7, normally Tuesday-Sunday and closed January 1, and the free Gerald Clarke: Beyond Words exhibition opening December 19 at ReflectSpace, Brand Library's free Artifacts from an Unborn Empire exhibition on its final December 31 viewing day, and nearby Descanso Gardens' Enchanted Forest of Light through January 9. ReflectSpace closes at 5 p.m. December 31 and is closed January 1-3.",
-                "Open /articles/southern-california-september-events-2026#glendale-gerald-clarke-beyond-words, #artifacts-unborn-empire-glendale, #glendale-california-visionaries, or #descanso-enchanted-forest-of-light for practical notes, or browse /directory?city=Glendale for 100 local listings.",
+                "Current Glendale-area coverage includes the free California Visionaries exhibition at Forest Lawn Museum through February 7, normally Tuesday-Sunday and closed January 1, the free Gerald Clarke: Beyond Words exhibition at ReflectSpace, closed January 1-3, and nearby Descanso Gardens’ Enchanted Forest of Light through January 9.",
+                "Open /articles/southern-california-september-events-2026#glendale-gerald-clarke-beyond-words, #glendale-california-visionaries, or #descanso-enchanted-forest-of-light for practical notes, or browse /directory?city=Glendale for 100 local listings.",
             )
         )
 
@@ -2131,7 +2142,7 @@ def _public_review_live_query_response(text: str, role_context: str) -> Optional
         return "\n".join(
             (
                 "The Los Angeles County Arboretum's October 25 Día de los Muertos program has concluded and is no longer presented as active.",
-                "Current Arcadia coverage includes the L.A. County Arboretum, open 9 a.m.-5 p.m. with last entry at 4:30 p.m. and tickets available online. Santa Anita Park canceled live racing December 31 and January 1.",
+                "Current Arcadia coverage includes the L.A. County Arboretum, open 9 a.m.-5 p.m. with last entry at 4:30 p.m. on its regular schedule. The garden is closed January 1 due to rain. Santa Anita Park canceled live racing January 1 and lists racing January 2-3. Check the track’s calendar before traveling.",
                 "Open /articles/southern-california-september-events-2026#arcadia-la-county-arboretum for planning notes and official-source links, or browse /directory?city=Arcadia for 40 local listings.",
             )
         )
